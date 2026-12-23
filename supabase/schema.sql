@@ -1,0 +1,112 @@
+-- Pal Verify database schema. Run in Supabase SQL Editor.
+create extension if not exists pgcrypto;
+
+create table if not exists public.company_codes (
+  code text primary key,
+  company_name text not null,
+  active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  email text,
+  full_name text,
+  role text not null default 'company' check (role in ('admin','company','supervisor','verifier')),
+  company_name text,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.cases (
+  id uuid primary key default gen_random_uuid(),
+  case_number text,
+  customer_name text not null,
+  phone text,
+  type text not null,
+  address text,
+  notes text,
+  status text not null default 'Pending' check(status in ('Pending','In Progress','Completed','Rejected')),
+  created_by uuid not null references public.profiles(id),
+  assigned_to uuid references public.profiles(id),
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.attendance (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id),
+  action text not null check(action in ('Check In','Check Out')),
+  marked_at timestamptz not null default now(),
+  created_at timestamptz not null default now()
+);
+
+create or replace function public.handle_new_user()
+returns trigger language plpgsql security definer set search_path=public as $$
+declare requested text; entered_code text; company text;
+begin
+  requested := coalesce(new.raw_user_meta_data->>'requested_role','company');
+  entered_code := new.raw_user_meta_data->>'company_code';
+  if requested not in ('company','verifier') then requested := 'company'; end if;
+  if requested = 'company' then
+    select company_name into company from public.company_codes where code=entered_code and active=true;
+    if company is null then raise exception 'Invalid or inactive company pass/code'; end if;
+  end if;
+  insert into public.profiles(id,email,full_name,role,company_name)
+  values(new.id,new.email,coalesce(new.raw_user_meta_data->>'full_name',split_part(new.email,'@',1)),requested,company);
+  return new;
+end; $$;
+
+drop trigger if exists on_auth_user_created_pal_verify on auth.users;
+create trigger on_auth_user_created_pal_verify after insert on auth.users
+for each row execute procedure public.handle_new_user();
+
+alter table public.profiles enable row level security;
+alter table public.cases enable row level security;
+alter table public.attendance enable row level security;
+alter table public.company_codes enable row level security;
+
+create or replace function public.current_role()
+returns text language sql stable security definer set search_path=public as $$
+ select role from public.profiles where id=auth.uid()
+$$;
+
+create or replace function public.is_admin_or_supervisor()
+returns boolean language sql stable security definer set search_path=public as $$
+ select coalesce(public.current_role() in ('admin','supervisor'),false)
+$$;
+
+drop policy if exists "profile read own or managers" on public.profiles;
+create policy "profile read own or managers" on public.profiles for select to authenticated
+using (id=auth.uid() or public.is_admin_or_supervisor());
+drop policy if exists "profile update own basic" on public.profiles;
+create policy "profile update own basic" on public.profiles for update to authenticated
+using (id=auth.uid() or public.current_role()='admin')
+with check (id=auth.uid() or public.current_role()='admin');
+
+drop policy if exists "cases read permitted" on public.cases;
+create policy "cases read permitted" on public.cases for select to authenticated
+using (public.current_role() in ('admin','supervisor') or created_by=auth.uid() or assigned_to=auth.uid());
+drop policy if exists "cases create company managers" on public.cases;
+create policy "cases create company managers" on public.cases for insert to authenticated
+with check (created_by=auth.uid() and public.current_role() in ('admin','company','supervisor'));
+drop policy if exists "cases update permitted" on public.cases;
+create policy "cases update permitted" on public.cases for update to authenticated
+using (public.current_role() in ('admin','supervisor') or created_by=auth.uid() or assigned_to=auth.uid())
+with check (public.current_role() in ('admin','supervisor') or created_by=auth.uid() or assigned_to=auth.uid());
+drop policy if exists "cases delete managers" on public.cases;
+create policy "cases delete managers" on public.cases for delete to authenticated
+using (public.current_role() in ('admin','company'));
+
+drop policy if exists "attendance read own or admin" on public.attendance;
+create policy "attendance read own or admin" on public.attendance for select to authenticated
+using (user_id=auth.uid() or public.current_role()='admin');
+drop policy if exists "attendance insert own" on public.attendance;
+create policy "attendance insert own" on public.attendance for insert to authenticated
+with check (user_id=auth.uid());
+drop policy if exists "company codes admin only" on public.company_codes;
+create policy "company codes admin only" on public.company_codes for all to authenticated
+using (public.current_role()='admin') with check (public.current_role()='admin');
+
+-- After the first account is registered, promote its profile to admin from SQL Editor:
+-- update public.profiles set role='admin' where email='YOUR_ADMIN_EMAIL';
+-- Add valid company passcodes as admin:
+-- insert into public.company_codes(code,company_name) values ('PAL-COMPANY-001','Your Company');
