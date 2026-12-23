@@ -3,5 +3,6 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  base: '/Pal-Verify-New/',
+  // Relative asset paths work both on GitHub Pages and inside the Capacitor APK.
+  base: './',
 });
