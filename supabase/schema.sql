@@ -39,6 +39,17 @@ create table if not exists public.attendance (
   created_at timestamptz not null default now()
 );
 
+-- Keep existing attendance records; new records start as Pending.
+alter table public.attendance
+  add column if not exists approval_status text not null default 'Pending';
+
+do $ begin
+  alter table public.attendance
+    add constraint attendance_approval_status_check
+    check (approval_status in ('Pending','Approved','Rejected'));
+exception when duplicate_object then null;
+end $;
+
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path=public as $$
 declare requested text; entered_code text; company text;
@@ -102,6 +113,10 @@ using (user_id=auth.uid() or public.current_role()='admin');
 drop policy if exists "attendance insert own" on public.attendance;
 create policy "attendance insert own" on public.attendance for insert to authenticated
 with check (user_id=auth.uid());
+drop policy if exists "attendance admin review" on public.attendance;
+create policy "attendance admin review" on public.attendance for update to authenticated
+using (public.current_role()='admin')
+with check (public.current_role()='admin');
 drop policy if exists "company codes admin only" on public.company_codes;
 create policy "company codes admin only" on public.company_codes for all to authenticated
 using (public.current_role()='admin') with check (public.current_role()='admin');
