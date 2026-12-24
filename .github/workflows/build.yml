@@ -42,6 +42,11 @@ jobs:
           path: dist/
       - name: Generate Android project
         run: npx cap add android
+      - name: Generate native Android app icons
+        run: |
+          mkdir -p assets
+          cp public/pal-verify-logo.svg assets/logo.svg
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#062a91' --splashBackgroundColor '#062a91'
       - name: Sync Android project
         run: npx cap sync android
       - name: Build debug APK
