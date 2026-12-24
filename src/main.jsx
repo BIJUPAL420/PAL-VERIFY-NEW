@@ -298,6 +298,8 @@ function Attendance({db,user,role,users=[]}){
  }
  useEffect(()=>{load()},[]);
  async function mark(action){
+  if(action==='Check In'&&!canCheckIn){setErr('You have already checked in today.');return}
+  if(action==='Check Out'&&!canCheckOut){setErr('Check Out is available only after Check In.');return}
   setBusy(true);setErr('');
   const{error}=await db.from('attendance').insert({user_id:user.id,action,marked_at:new Date().toISOString()});
   if(error)setErr(error.message);else await load();
@@ -311,6 +313,11 @@ function Attendance({db,user,role,users=[]}){
  }
  const visibleRows=rows.filter(r=>role==='admin'||r.user_id===user.id);
  const dateKey=value=>{const d=new Date(value);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ const todayKey=dateKey(new Date());
+ const todayAttendance=rows.filter(r=>r.user_id===user.id&&dateKey(r.marked_at||r.created_at)===todayKey).sort((a,b)=>new Date(b.marked_at||b.created_at)-new Date(a.marked_at||a.created_at));
+ const lastTodayAction=todayAttendance[0]?.action;
+ const canCheckIn=!lastTodayAction;
+ const canCheckOut=lastTodayAction==='Check In';
  const dayStates={};
  visibleRows.forEach(r=>{const key=dateKey(r.marked_at||r.created_at);const state=(r.approval_status||'Pending').toLowerCase();if(!dayStates[key]||state==='approved'||(state==='pending'&&dayStates[key]!=='approved'))dayStates[key]=state});
  const first=new Date(month.getFullYear(),month.getMonth(),1),offset=first.getDay(),days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
@@ -318,7 +325,7 @@ function Attendance({db,user,role,users=[]}){
  return <section className="panel">
   <h2>Attendance</h2><p className="muted">{role==='admin'?'Review team attendance and approval dates.':'Record your field duty check-in and check-out.'}</p>
   {err&&<p className="error">{err}</p>}
-  {role!=='admin'&&<div className="attendance-actions"><button disabled={busy} className="primary" onClick={()=>mark('Check In')}>Check In</button><button disabled={busy} className="secondary" onClick={()=>mark('Check Out')}>Check Out</button></div>}
+  {role!=='admin'&&<div className="attendance-actions">{canCheckIn&&<button disabled={busy} className="primary" onClick={()=>mark('Check In')}>Check In</button>}{canCheckOut&&<button disabled={busy} className="secondary" onClick={()=>mark('Check Out')}>Check Out</button>}{!canCheckIn&&!canCheckOut&&<p className="muted">আজকের Check In এবং Check Out সম্পূর্ণ হয়েছে।</p>}</div>}
   <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,marginTop:20}}>
    <button className="secondary" onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()-1,1))}>Previous</button>
    <h3 style={{margin:0}}>{month.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h3>
