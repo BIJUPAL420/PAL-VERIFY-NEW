@@ -29,12 +29,12 @@ function App(){
  async function removeCase(id){if(!confirm('Delete this verification case?'))return;const{error}=await db.from('cases').delete().eq('id',id);if(error)setError(error.message);else loadData()}
  async function changeStatus(c,status){const{error}=await db.from('cases').update({status}).eq('id',c.id);if(error)setError(error.message);else loadData()}
  function openFieldReport(c){setSelectedReportCase(c);setReportFields({});setReportRemarks('');setReportPhotos([])}
- async function loadFieldReports(){setLoading(true);setError('');const{data,error}=await db.from('field_reports').select('*').order('submitted_at',{ascending:false});if(error)setError(error.message);else setFieldReports(data||[]);setLoading(false)}
+ async function loadFieldReports(){setLoading(true);setError('');const{data,error}=await db.from('field_reports').select('*').order('submitted_at',{ascending:false});if(error)setError(error.message);else{const reports=await Promise.all((data||[]).map(async report=>{const paths=report.photo_paths||[];const signed=paths.length?await db.storage.from('field-report-photos').createSignedUrls(paths,3600):{data:[]};return {...report,photo_urls:(signed.data||[]).map(x=>x.signedUrl).filter(Boolean)}}));setFieldReports(reports)}setLoading(false)}
  async function submitFieldReport(e){
   e.preventDefault();if(!selectedReportCase)return;
   setLoading(true);setError('');
   try{
-   const photoUrls=[];
+   const photoPaths=[];
    for(let i=0;i<reportPhotos.length;i++){
     const file=reportPhotos[i];
     if(!file.type.startsWith('image/'))throw new Error('Please select image files only.');
@@ -45,7 +45,7 @@ function App(){
     const{data:publicData}=db.storage.from('field-report-photos').getPublicUrl(path);
     photoUrls.push(publicData.publicUrl);
    }
-   const{error}=await db.from('field_reports').insert({case_id:selectedReportCase.id,verifier_id:session.user.id,findings:reportFields,remarks:reportRemarks,photo_urls:photoUrls});
+   const{error}=await db.from('field_reports').insert({case_id:selectedReportCase.id,verifier_id:session.user.id,findings:reportFields,remarks:reportRemarks,photo_paths:photoPaths});
    if(error)throw error;
    const update=await db.from('cases').update({status:'Completed'}).eq('id',selectedReportCase.id);
    if(update.error)setError('Report submitted, but case status could not be updated: '+update.error.message);
