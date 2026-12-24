@@ -93,9 +93,11 @@ function App(){
    if(saved.error)throw saved.error;
    if(!saved.data?.id)throw new Error('Database did not confirm that the report was saved. Please try again.');
    setFieldReportMessage('Report saved. Updating case status...');
-   const updated=await waitOrTimeout(db.from('cases').update({status:'Completed'}).eq('id',selectedReportCase.id).select('id,status').single(),'Updating case status');
+   const updated=await waitOrTimeout(db.from('cases').update({status:'Completed'}).eq('id',selectedReportCase.id),'Updating case status');
    if(updated.error)throw new Error('Report is saved (Report ID: '+saved.data.id+'), but case status could not be updated: '+updated.error.message);
-   if(!updated.data?.id||updated.data.status!=='Completed')throw new Error('Report is saved, but the case status update was not confirmed. Please contact Admin.');
+   const confirmed=await waitOrTimeout(db.from('cases').select('id,status').eq('id',selectedReportCase.id).maybeSingle(),'Verifying case status');
+   if(confirmed.error)throw new Error('Report is saved (Report ID: '+saved.data.id+'), but case status could not be verified: '+confirmed.error.message);
+   if(!confirmed.data?.id||confirmed.data.status!=='Completed')throw new Error('Report is saved (Report ID: '+saved.data.id+'), but the case status is still '+(confirmed.data?.status||'not accessible')+'. Please ask Admin to check the case assignment and update permission.');
    setSelectedReportCase(null);setReportFields({});setReportRemarks('');setReportPhotos([]);
    setFieldReportMessage('');
    setError('Field verification report saved successfully. Case status is Completed.');
