@@ -29,22 +29,32 @@ function App(){
   setError('');
   setLoading(true);
   try {
-   const {data,error}=await db.functions.invoke('admin-create-user',{method:'POST',body:userForm});
-   if(error){
-    console.error('PAL VERIFY admin-create-user invocation error:',error);
-    let detail=error.message||'Could not create account.';
-    if(error.context?.status) detail+=' (HTTP '+error.context.status+')';
-    setError(detail+' Please check the browser connection and Supabase Function logs.');
+   const {data:sessionData,error:sessionError}=await db.auth.getSession();
+   if(sessionError) throw sessionError;
+   const accessToken=sessionData?.session?.access_token;
+   if(!accessToken) throw new Error('Your login session expired. Please sign in again.');
+   const response=await fetch(url.replace(/\\/$/,'')+'/functions/v1/admin-create-user',{
+    method:'POST',
+    mode:'cors',
+    headers:{
+     'apikey':key,
+     'Authorization':'Bearer '+accessToken,
+     'Content-Type':'application/json'
+    },
+    body:JSON.stringify(userForm)
+   });
+   const result=await response.json().catch(()=>({error:'The server returned an unreadable response.'}));
+   if(!response.ok||result?.error){
+    setError(result?.error||('Account creation failed (HTTP '+response.status+').'));
     return;
    }
-   if(data?.error){setError(data.error);return}
    setShowUserForm(false);
    setUserForm({full_name:'',email:'',password:'',role:'verifier',company_code:''});
    await loadData();
    setError('Account created successfully.');
   } catch(err) {
-   console.error('PAL VERIFY admin-create-user network error:',err);
-   setError('Could not reach admin-create-user. Check the internet connection, Supabase Function URL, and CORS settings. Details: '+(err?.message||String(err)));
+   console.error('PAL VERIFY admin-create-user request error:',err);
+   setError('Could not reach the account-creation server. Please check the internet connection and Supabase Function CORS settings. Details: '+(err?.message||String(err)));
   } finally {
    setLoading(false);
   }
