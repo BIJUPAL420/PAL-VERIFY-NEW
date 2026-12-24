@@ -93,8 +93,9 @@ function App(){
    if(saved.error)throw saved.error;
    if(!saved.data?.id)throw new Error('Database did not confirm that the report was saved. Please try again.');
    setFieldReportMessage('Report saved. Updating case status...');
-   const updated=await waitOrTimeout(db.from('cases').update({status:'Completed'}).eq('id',selectedReportCase.id),'Updating case status');
+   const updated=await waitOrTimeout(db.rpc('complete_assigned_case',{p_case_id:selectedReportCase.id}),'Updating case status');
    if(updated.error)throw new Error('Report is saved (Report ID: '+saved.data.id+'), but case status could not be updated: '+updated.error.message);
+   if(updated.data!=='Completed'&&updated.data?.status!=='Completed')throw new Error('Report is saved (Report ID: '+saved.data.id+'), but the secure case-completion function did not confirm completion.');
    const confirmed=await waitOrTimeout(db.from('cases').select('id,status').eq('id',selectedReportCase.id).maybeSingle(),'Verifying case status');
    if(confirmed.error)throw new Error('Report is saved (Report ID: '+saved.data.id+'), but case status could not be verified: '+confirmed.error.message);
    if(!confirmed.data?.id||confirmed.data.status!=='Completed')throw new Error('Report is saved (Report ID: '+saved.data.id+'), but the case status is still '+(confirmed.data?.status||'not accessible')+'. Please ask Admin to check the case assignment and update permission.');
