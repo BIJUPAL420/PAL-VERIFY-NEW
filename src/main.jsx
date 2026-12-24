@@ -78,33 +78,36 @@ function App(){
     if(!file.type.startsWith('image/'))throw new Error('Please select image files only.');
     const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
     const path=session.user.id+'/'+selectedReportCase.id+'/'+Date.now()+'-'+i+'-'+safeName;
-    const result=await waitOrTimeout(db.storage.from('field-report-photos').upload(path,file,{cacheControl:'3600',upsert:false}),'Photo upload');
-    if(result.error)throw result.error;
+    const uploaded=await waitOrTimeout(db.storage.from('field-report-photos').upload(path,file,{cacheControl:'3600',upsert:false}),'Photo upload');
+    if(uploaded.error)throw uploaded.error;
     photoPaths.push(path);
    }
-   setFieldReportMessage('Saving field report...');
-   const result=await waitOrTimeout(db.from('field_reports').insert({
+   setFieldReportMessage('Saving report to database...');
+   const saved=await waitOrTimeout(db.from('field_reports').insert({
     case_id:selectedReportCase.id,
     verifier_id:session.user.id,
     findings:reportFields,
     remarks:reportRemarks,
     photo_paths:photoPaths
-   }),'Saving report');
-   if(result.error)throw result.error;
-   setFieldReportMessage('Report submitted successfully. Updating case status...');
-   const update=await waitOrTimeout(db.from('cases').update({status:'Completed'}).eq('id',selectedReportCase.id),'Updating case status');
-   if(update.error)throw new Error('Report was saved, but case status update failed: '+update.error.message);
+   }).select('id,case_id,verifier_id').single(),'Saving report');
+   if(saved.error)throw saved.error;
+   if(!saved.data?.id)throw new Error('Database did not confirm that the report was saved. Please try again.');
+   setFieldReportMessage('Report saved. Updating case status...');
+   const updated=await waitOrTimeout(db.from('cases').update({status:'Completed'}).eq('id',selectedReportCase.id).select('id,status').single(),'Updating case status');
+   if(updated.error)throw new Error('Report is saved (Report ID: '+saved.data.id+'), but case status could not be updated: '+updated.error.message);
+   if(!updated.data?.id||updated.data.status!=='Completed')throw new Error('Report is saved, but the case status update was not confirmed. Please contact Admin.');
    setSelectedReportCase(null);setReportFields({});setReportRemarks('');setReportPhotos([]);
-   setFieldReportMessage('Field verification report submitted successfully.');
+   setFieldReportMessage('');
+   setError('Field verification report saved successfully. Case status is Completed.');
    await loadData();
   }catch(err){
-   const message='Could not submit field report: '+(err?.message||String(err));
+   const message='Could not complete submission: '+(err?.message||String(err));
    console.error('PAL VERIFY field report submission failed:',err);
    setFieldReportMessage(message);
    window.alert(message);
   }finally{setLoading(false)}
  }
- async function submitSupervisorReview(e){
+  async function submitSupervisorReview(e){
   e.preventDefault();
   if(!selectedViewReport||!finalStatus.trim()){setError('Please enter the Final Status.');return}
   setLoading(true);setError('');
