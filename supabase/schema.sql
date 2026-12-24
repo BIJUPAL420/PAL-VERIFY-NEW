@@ -188,6 +188,37 @@ create policy "company codes admin only" on public.company_codes for all to auth
 using (public.current_role()='admin') with check (public.current_role()='admin');
 
 
+-- Field report permissions: allow assigned Verifiers to submit reports,
+-- and allow Admin/Supervisor to review them.
+alter table public.field_reports enable row level security;
+
+drop policy if exists "field reports read permitted" on public.field_reports;
+create policy "field reports read permitted" on public.field_reports
+for select to authenticated
+using (
+  public.current_role() in ('admin','supervisor')
+  or (public.current_role()='verifier' and verifier_id=auth.uid())
+);
+
+drop policy if exists "verifier submit own assigned field report" on public.field_reports;
+create policy "verifier submit own assigned field report" on public.field_reports
+for insert to authenticated
+with check (
+  public.current_role()='verifier'
+  and verifier_id=auth.uid()
+  and exists (
+    select 1 from public.cases c
+    where c.id=case_id
+      and c.verifier_id=auth.uid()
+  )
+);
+
+drop policy if exists "admin supervisor review field reports" on public.field_reports;
+create policy "admin supervisor review field reports" on public.field_reports
+for update to authenticated
+using (public.current_role() in ('admin','supervisor'))
+with check (public.current_role() in ('admin','supervisor'));
+
 -- Private storage for Verifier field-visit photos.
 alter table if exists public.field_reports
   add column if not exists photo_paths text[] not null default '{}';
