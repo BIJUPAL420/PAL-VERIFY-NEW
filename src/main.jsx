@@ -92,11 +92,11 @@ function App(){
 }
 function CaseTable({rows,edit,remove,changeStatus,role,users}){return <div className="table-wrap"><table><thead><tr><th>Case</th><th>Customer</th><th>Type</th><th>{role==='supervisor'?'Assigned Verifier':'Assigned Supervisor'}</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead><tbody>{rows.map(c=><tr><td><b>{c.case_number||'—'}</b></td><td>{c.customer_name}<small>{c.phone}</small></td><td>{c.type}</td><td>{(role==='supervisor'?users.find(u=>u.id===c.verifier_id):users.find(u=>u.id===c.supervisor_id))?.full_name||(role==='supervisor'?users.find(u=>u.id===c.verifier_id):users.find(u=>u.id===c.supervisor_id))?.email||'Not assigned'}</td><td><span className={'status '+(c.status||'Pending').toLowerCase().replace(' ','-')}>{c.status}</span></td><td>{c.created_at?new Date(c.created_at).toLocaleDateString():'—'}</td><td><div className="table-actions">{role!=='verifier'&&<button onClick={()=>edit(c)}>Edit</button>}{role==='admin'&&<button className="danger" onClick={()=>remove(c.id)}>Delete</button>}<select aria-label="Update status" value={c.status} onChange={e=>changeStatus(c,e.target.value)}>{['Pending','In Progress','Completed','Rejected'].map(s=><option>{s}</option>)}</select></div></td></tr>)}</tbody></table>{!rows.length&&<div className="empty">No verification cases found.</div>}</div>}
 function Attendance({db,user,role,users=[]}){
- const [rows,setRows]=useState([]),[busy,setBusy]=useState(false),[err,setErr]=useState('');
+ const [rows,setRows]=useState([]),[attendanceUsers,setAttendanceUsers]=useState(users),[busy,setBusy]=useState(false),[err,setErr]=useState('');
  const [month,setMonth]=useState(()=>new Date(new Date().getFullYear(),new Date().getMonth(),1));
  async function load(){
   const{data,error}=await db.from('attendance').select('*').order('created_at',{ascending:false}).limit(500);
-  if(error)setErr(error.message);else setRows(data||[]);
+  if(error)setErr(error.message);else {setRows(data||[]);if(role==='admin'){const ids=[...new Set((data||[]).map(r=>r.user_id).filter(Boolean))];if(ids.length){const p=await db.from('profiles').select('id,full_name,email').in('id',ids);if(p.error)setErr('Attendance loaded, but employee names could not be loaded: '+p.error.message);else setAttendanceUsers(p.data||[]);}}}
  }
  useEffect(()=>{load()},[]);
  async function mark(action){
@@ -132,7 +132,7 @@ function Attendance({db,user,role,users=[]}){
   </div>
   <p className="muted" style={{fontSize:12,marginTop:10}}>Green = Approved · Yellow = Pending · Red = Rejected</p>
   <h3>{role==='admin'?'Team attendance':'My recent attendance'}</h3>
-  {visibleRows.map(r=><div className="attendance-row" key={r.id}><div><b>{r.action}</b><small>{role==='admin'?(users.find(u=>u.id===r.user_id)?.full_name||users.find(u=>u.id===r.user_id)?.email||'Unknown user')+' · ':''}{new Date(r.marked_at||r.created_at).toLocaleString()}</small><small>Approval: {r.approval_status||'Pending'}</small></div>{role==='admin'&&(r.approval_status||'Pending')==='Pending'&&<div className="table-actions"><button disabled={busy} onClick={()=>review(r.id,'Approved')}>Approve</button><button disabled={busy} className="danger" onClick={()=>review(r.id,'Rejected')}>Reject</button></div>}</div>)}
+  {visibleRows.map(r=><div className="attendance-row" key={r.id}><div><b>{r.action}</b><small>{role==='admin'?(attendanceUsers.find(u=>u.id===r.user_id)?.full_name||attendanceUsers.find(u=>u.id===r.user_id)?.email||users.find(u=>u.id===r.user_id)?.full_name||users.find(u=>u.id===r.user_id)?.email||'Profile not found')+' · ':''}{new Date(r.marked_at||r.created_at).toLocaleString()}</small><small>Approval: {r.approval_status||'Pending'}</small></div>{role==='admin'&&(r.approval_status||'Pending')==='Pending'&&<div className="table-actions"><button disabled={busy} onClick={()=>review(r.id,'Approved')}>Approve</button><button disabled={busy} className="danger" onClick={()=>review(r.id,'Rejected')}>Reject</button></div>}</div>)}
  </section>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
