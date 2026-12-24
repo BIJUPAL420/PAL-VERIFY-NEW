@@ -125,17 +125,31 @@ function App(){
  function downloadMyIdCard(){
   if(!profile||!session?.user)return;
   const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:[86,54]});
-  pdf.setFillColor(16,42,67);pdf.roundedRect(2,2,82,50,3,3,'F');
-  pdf.setFillColor(19,125,112);pdf.roundedRect(5,5,76,44,2,2,'F');
-  pdf.setTextColor(255,255,255);
-  pdf.setFont('helvetica','bold');pdf.setFontSize(13);pdf.text('PAL VERIFY',9,14);
-  pdf.setFontSize(7);pdf.setFont('helvetica','normal');pdf.text('OFFICIAL IDENTITY CARD',9,19);
-  pdf.setDrawColor(255,255,255);pdf.line(9,22,77,22);
-  pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.text(String(profile.full_name||'User').slice(0,32),9,30);
-  pdf.setFont('helvetica','normal');pdf.setFontSize(8);
-  pdf.text('Role: '+String(profile.role||'').toUpperCase(),9,36);
-  pdf.text('Email: '+String(profile.email||session.user.email||'').slice(0,42),9,41);
-  pdf.setFontSize(6);pdf.text('User ID: '+String(profile.id||session.user.id),9,46);
+  // Premium navy, white and gold PAL VERIFY identity card.
+  pdf.setFillColor(5,24,61);pdf.roundedRect(1,1,84,52,3,3,'F');
+  pdf.setFillColor(255,255,255);pdf.roundedRect(2.5,2.5,81,49,2.5,2.5,'F');
+  pdf.setFillColor(5,24,61);pdf.roundedRect(2.5,2.5,81,15,2.5,2.5,'F');
+  pdf.setFillColor(242,184,35);pdf.rect(2.5,15.5,81,2,'F');
+  // Eagle-inspired shield mark.
+  pdf.setDrawColor(242,184,35);pdf.setLineWidth(.8);
+  pdf.line(7,5,12,5);pdf.line(7,5,7,12);pdf.line(12,5,12,12);pdf.line(7,12,9.5,14);pdf.line(12,12,9.5,14);
+  pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(5.5);pdf.text('PV',8.1,10.1);
+  pdf.setFontSize(12);pdf.text('PAL VERIFY',16,9.2);
+  pdf.setFont('helvetica','normal');pdf.setFontSize(4.4);pdf.text('VERIFY  •  TRUST  •  SECURE',16,13.2);
+  pdf.setTextColor(5,24,61);pdf.setFont('helvetica','bold');pdf.setFontSize(8.5);pdf.text('IDENTITY CARD',7,23.5);
+  pdf.setDrawColor(220,226,236);pdf.setLineWidth(.25);pdf.line(7,25,79,25);
+  pdf.setFontSize(8);pdf.text(String(profile.full_name||'User').slice(0,30),7,31);
+  pdf.setFont('helvetica','bold');pdf.setFontSize(5);
+  pdf.text('ROLE',7,36);pdf.text('COMPANY',7,41);pdf.text('EMAIL',7,46);
+  pdf.setFont('helvetica','normal');pdf.setFontSize(5);
+  pdf.text(String(profile.role||'').toUpperCase().slice(0,24),22,36);
+  pdf.text(String(profile.company_name||'PAL VERIFY').slice(0,34),22,41);
+  pdf.text(String(profile.email||session.user.email||'').slice(0,42),22,46);
+  pdf.setFillColor(242,184,35);pdf.roundedRect(69,28,10,10,2,2,'F');
+  pdf.setTextColor(5,24,61);pdf.setFont('helvetica','bold');pdf.setFontSize(6);pdf.text('PV',71.4,34.5);
+  pdf.setTextColor(100,110,125);pdf.setFont('helvetica','normal');pdf.setFontSize(3.5);
+  pdf.text('USER ID: '+String(profile.id||session.user.id).slice(0,25),7,50);
+  pdf.setTextColor(5,24,61);pdf.setFont('helvetica','bold');pdf.setFontSize(3.7);pdf.text('AUTHORIZED MEMBER',79,50,{align:'right'});
   pdf.save('PAL-VERIFY-ID-CARD.pdf');
  }
  function exportPDF(){const pdf=new jsPDF();pdf.setFontSize(18);pdf.text('PAL VERIFY - CASE REPORT',14,18);pdf.setFontSize(9);pdf.text(new Date().toLocaleString(),14,25);let y=35;visible.forEach((c,i)=>{const line=[c.case_number||'-',c.customer_name||'-',c.type,c.status].join(' | ');pdf.text(line.slice(0,110),14,y);y+=7;if(y>280){pdf.addPage();y=18}});pdf.save('pal-verify-report.pdf')}
