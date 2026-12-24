@@ -22,6 +22,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Generate Android-ready app icons
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          rsvg-convert -w 192 -h 192 public/pal-verify-logo.svg -o public/pal-verify-icon-192.png
+          rsvg-convert -w 512 -h 512 public/pal-verify-logo.svg -o public/pal-verify-icon-512.png
       - run: npm install
       - name: Build web app
         run: npm run build
