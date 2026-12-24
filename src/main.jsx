@@ -63,8 +63,14 @@ function App(){
  async function openFieldReport(c){setSelectedReportCase(c);setSelectedCasePhotoUrls([]);setReportFields({});setReportRemarks('');setReportPhotos([]);const paths=c.case_photo_paths||[];if(paths.length){const{data,error}=await db.storage.from('case-photos').createSignedUrls(paths,3600);if(!error)setSelectedCasePhotoUrls((data||[]).map(x=>x.signedUrl).filter(Boolean));else console.error('Case photo load error:',error)}}
  async function loadFieldReports(){setLoading(true);setError('');const{data,error}=await db.from('field_reports').select('*').order('submitted_at',{ascending:false});if(error)setError(error.message);else{const reports=await Promise.all((data||[]).map(async report=>{const paths=report.photo_paths||[];const signed=paths.length?await db.storage.from('field-report-photos').createSignedUrls(paths,3600):{data:[]};return {...report,photo_urls:(signed.data||[]).map(x=>x.signedUrl).filter(Boolean)}}));setFieldReports(reports)}setLoading(false)}
  async function submitFieldReport(e){
-  e.preventDefault();if(!selectedReportCase)return;
-  setLoading(true);setError('');
+  e.preventDefault();
+  if(!selectedReportCase){window.alert('Please open an assigned case first.');return}
+  if(loading)return;
+  setLoading(true);setError('Submitting field report...');
+  const waitOrTimeout=(promise,stage)=>Promise.race([
+   promise,
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error(stage+' timed out. Please check your internet connection and try again.')),25000))
+  ]);
   try{
    const photoPaths=[];
    for(let i=0;i<reportPhotos.length;i++){
@@ -72,19 +78,31 @@ function App(){
     if(!file.type.startsWith('image/'))throw new Error('Please select image files only.');
     const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
     const path=session.user.id+'/'+selectedReportCase.id+'/'+Date.now()+'-'+i+'-'+safeName;
-    const{error:uploadError}=await db.storage.from('field-report-photos').upload(path,file,{cacheControl:'3600',upsert:false});
-    if(uploadError)throw uploadError;
+    const result=await waitOrTimeout(db.storage.from('field-report-photos').upload(path,file,{cacheControl:'3600',upsert:false}),'Photo upload');
+    if(result.error)throw result.error;
     photoPaths.push(path);
    }
-   const{error}=await db.from('field_reports').insert({case_id:selectedReportCase.id,verifier_id:session.user.id,findings:reportFields,remarks:reportRemarks,photo_paths:photoPaths});
-   if(error)throw error;
-   const update=await db.from('cases').update({status:'Completed'}).eq('id',selectedReportCase.id);
-   if(update.error)setError('Report submitted, but case status could not be updated: '+update.error.message);
-   else setError('Field verification report submitted successfully.');
+   setError('Saving field report...');
+   const result=await waitOrTimeout(db.from('field_reports').insert({
+    case_id:selectedReportCase.id,
+    verifier_id:session.user.id,
+    findings:reportFields,
+    remarks:reportRemarks,
+    photo_paths:photoPaths
+   }),'Saving report');
+   if(result.error)throw result.error;
+   setError('Report submitted successfully. Updating case status...');
+   const update=await waitOrTimeout(db.from('cases').update({status:'Completed'}).eq('id',selectedReportCase.id),'Updating case status');
+   if(update.error)throw new Error('Report was saved, but case status update failed: '+update.error.message);
    setSelectedReportCase(null);setReportFields({});setReportRemarks('');setReportPhotos([]);
+   setError('Field verification report submitted successfully.');
    await loadData();
-  }catch(err){console.error('PAL VERIFY field report submission failed:',err);setError('Could not submit field report: '+(err?.message||String(err)))}
-  finally{setLoading(false)}
+  }catch(err){
+   const message='Could not submit field report: '+(err?.message||String(err));
+   console.error('PAL VERIFY field report submission failed:',err);
+   setError(message);
+   window.alert(message);
+  }finally{setLoading(false)}
  }
  async function submitSupervisorReview(e){
   e.preventDefault();
