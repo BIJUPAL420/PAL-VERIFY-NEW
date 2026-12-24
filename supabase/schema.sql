@@ -17,6 +17,12 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now()
 );
 
+-- Admin-assigned employee number shown on identity cards.
+alter table public.profiles add column if not exists employee_id text;
+create unique index if not exists profiles_employee_id_unique
+  on public.profiles (employee_id)
+  where employee_id is not null and btrim(employee_id) <> '';
+
 create table if not exists public.cases (
   id uuid primary key default gen_random_uuid(),
   case_number text,
