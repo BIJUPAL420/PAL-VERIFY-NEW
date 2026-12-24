@@ -177,6 +177,38 @@ drop policy if exists "company codes admin only" on public.company_codes;
 create policy "company codes admin only" on public.company_codes for all to authenticated
 using (public.current_role()='admin') with check (public.current_role()='admin');
 
+
+-- Private storage for Verifier field-visit photos.
+alter table if exists public.field_reports
+  add column if not exists photo_paths text[] not null default '{}';
+
+insert into storage.buckets (id, name, public)
+values ('field-report-photos', 'field-report-photos', false)
+on conflict (id) do update set public = false;
+
+drop policy if exists "Verifier upload own field report photos" on storage.objects;
+create policy "Verifier upload own field report photos"
+on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'field-report-photos'
+  and (storage.foldername(name))[1] = auth.uid()::text
+  and public.current_role() = 'verifier'
+);
+
+drop policy if exists "Team read field report photos" on storage.objects;
+create policy "Team read field report photos"
+on storage.objects for select to authenticated
+using (
+  bucket_id = 'field-report-photos'
+  and (
+    public.current_role() in ('admin','supervisor')
+    or (
+      public.current_role() = 'verifier'
+      and (storage.foldername(name))[1] = auth.uid()::text
+    )
+  )
+);
+
 -- After the first account is registered, promote its profile to admin from SQL Editor:
 -- update public.profiles set role='admin' where email='YOUR_ADMIN_EMAIL';
 -- Add valid company passcodes as admin:
