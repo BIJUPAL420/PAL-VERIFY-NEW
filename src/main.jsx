@@ -33,7 +33,7 @@ function App(){
    if(sessionError) throw sessionError;
    const accessToken=sessionData?.session?.access_token;
    if(!accessToken) throw new Error('Your login session expired. Please sign in again.');
-   const response=await fetch(url.replace(/\\/$/,'')+'/functions/v1/admin-create-user',{
+   const response=await fetch(url.replace(/\/$/,'')+'/functions/v1/admin-create-user',{
     method:'POST',
     mode:'cors',
     headers:{
