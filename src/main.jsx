@@ -42,8 +42,7 @@ function App(){
     const path=session.user.id+'/'+selectedReportCase.id+'/'+Date.now()+'-'+i+'-'+safeName;
     const{error:uploadError}=await db.storage.from('field-report-photos').upload(path,file,{cacheControl:'3600',upsert:false});
     if(uploadError)throw uploadError;
-    const{data:publicData}=db.storage.from('field-report-photos').getPublicUrl(path);
-    photoUrls.push(publicData.publicUrl);
+    photoPaths.push(path);
    }
    const{error}=await db.from('field_reports').insert({case_id:selectedReportCase.id,verifier_id:session.user.id,findings:reportFields,remarks:reportRemarks,photo_paths:photoPaths});
    if(error)throw error;
