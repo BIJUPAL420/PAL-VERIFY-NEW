@@ -51,20 +51,49 @@ exception when duplicate_object then null;
 end $;
 
 create or replace function public.handle_new_user()
-returns trigger language plpgsql security definer set search_path=public as $$
-declare requested text; entered_code text; company text;
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $
+declare
+  requested text;
+  entered_code text;
+  company text;
 begin
-  requested := coalesce(new.raw_user_meta_data->>'requested_role','company');
+  requested := coalesce(
+    new.raw_user_meta_data->>'requested_role',
+    new.raw_user_meta_data->>'role',
+    'company'
+  );
   entered_code := new.raw_user_meta_data->>'company_code';
-  if requested not in ('company','verifier') then requested := 'company'; end if;
-  if requested = 'company' then
-    select company_name into company from public.company_codes where code=entered_code and active=true;
-    if company is null then raise exception 'Invalid or inactive company pass/code'; end if;
+
+  if requested not in ('company', 'supervisor', 'verifier') then
+    raise exception 'Invalid account role';
   end if;
-  insert into public.profiles(id,email,full_name,role,company_name)
-  values(new.id,new.email,coalesce(new.raw_user_meta_data->>'full_name',split_part(new.email,'@',1)),requested,company);
+
+  if requested = 'company' then
+    select company_name into company
+    from public.company_codes
+    where code = entered_code and active = true;
+
+    if company is null then
+      raise exception 'Invalid or inactive company pass/code';
+    end if;
+  end if;
+
+  insert into public.profiles(id, email, full_name, role, company_name)
+  values (
+    new.id,
+    new.email,
+    coalesce(new.raw_user_meta_data->>'full_name', split_part(new.email, '@', 1)),
+    requested,
+    company
+  );
+
   return new;
-end; $$;
+end;
+$;
 
 drop trigger if exists on_auth_user_created_pal_verify on auth.users;
 create trigger on_auth_user_created_pal_verify after insert on auth.users
