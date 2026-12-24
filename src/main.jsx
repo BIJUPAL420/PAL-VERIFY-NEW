@@ -24,7 +24,31 @@ function App(){
  async function removeCase(id){if(!confirm('Delete this verification case?'))return;const{error}=await db.from('cases').delete().eq('id',id);if(error)setError(error.message);else loadData()}
  async function changeStatus(c,status){const{error}=await db.from('cases').update({status}).eq('id',c.id);if(error)setError(error.message);else loadData()}
  async function changeUserRole(u,nextRole){if(u.id===session.user.id){setError('You cannot change your own admin role here.');return}if(!roles.includes(nextRole)){setError('Invalid role.');return}const{error}=await db.from('profiles').update({role:nextRole}).eq('id',u.id);if(error){setError(error.message);return}await loadData()}
- async function createUser(e){e.preventDefault();setError('');setLoading(true);const{data,error}=await db.functions.invoke('admin-create-user',{body:userForm});setLoading(false);if(error){setError(error.message||'Could not create account.');return}if(data?.error){setError(data.error);return}setShowUserForm(false);setUserForm({full_name:'',email:'',password:'',role:'verifier',company_code:''});await loadData();setError('Account created successfully.')}
+ async function createUser(e){
+  e.preventDefault();
+  setError('');
+  setLoading(true);
+  try {
+   const {data,error}=await db.functions.invoke('admin-create-user',{method:'POST',body:userForm});
+   if(error){
+    console.error('PAL VERIFY admin-create-user invocation error:',error);
+    let detail=error.message||'Could not create account.';
+    if(error.context?.status) detail+=' (HTTP '+error.context.status+')';
+    setError(detail+' Please check the browser connection and Supabase Function logs.');
+    return;
+   }
+   if(data?.error){setError(data.error);return}
+   setShowUserForm(false);
+   setUserForm({full_name:'',email:'',password:'',role:'verifier',company_code:''});
+   await loadData();
+   setError('Account created successfully.');
+  } catch(err) {
+   console.error('PAL VERIFY admin-create-user network error:',err);
+   setError('Could not reach admin-create-user. Check the internet connection, Supabase Function URL, and CORS settings. Details: '+(err?.message||String(err)));
+  } finally {
+   setLoading(false);
+  }
+ }
  const visible=useMemo(()=>cases.filter(c=>[c.case_number,c.customer_name,c.phone,c.type,c.status].join(' ').toLowerCase().includes(query.toLowerCase())&&(profile?.role==='admin'||profile?.role==='supervisor'||c.created_by===session?.user?.id||c.assigned_to===session?.user?.id)),[cases,query,profile,session]);
  const stats=[['Total Cases',visible.length,ClipboardList],['Pending',visible.filter(c=>c.status==='Pending').length,Clock],['In Progress',visible.filter(c=>c.status==='In Progress').length,RefreshCw],['Completed',visible.filter(c=>c.status==='Completed').length,CheckCircle]];
  function exportPDF(){const pdf=new jsPDF();pdf.setFontSize(18);pdf.text('PAL VERIFY - CASE REPORT',14,18);pdf.setFontSize(9);pdf.text(new Date().toLocaleString(),14,25);let y=35;visible.forEach((c,i)=>{const line=[c.case_number||'-',c.customer_name||'-',c.type,c.status].join(' | ');pdf.text(line.slice(0,110),14,y);y+=7;if(y>280){pdf.addPage();y=18}});pdf.save('pal-verify-report.pdf')}
