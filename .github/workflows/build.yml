@@ -63,6 +63,7 @@ jobs:
           path: dist/
   deploy:
     needs: build
+    if: always() && needs.build.result != 'cancelled'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
