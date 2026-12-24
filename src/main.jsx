@@ -29,32 +29,28 @@ function App(){
   setError('');
   setLoading(true);
   try {
-   const {data:sessionData,error:sessionError}=await db.auth.getSession();
-   if(sessionError) throw sessionError;
-   const accessToken=sessionData?.session?.access_token;
-   if(!accessToken) throw new Error('Your login session expired. Please sign in again.');
-   const response=await fetch(url.replace(/\/$/,'')+'/functions/v1/admin-create-user',{
-    method:'POST',
-    mode:'cors',
-    headers:{
-     'apikey':key,
-     'Authorization':'Bearer '+accessToken,
-     'Content-Type':'application/json'
-    },
-    body:JSON.stringify(userForm)
-   });
-   const result=await response.json().catch(()=>({error:'The server returned an unreadable response.'}));
-   if(!response.ok||result?.error){
-    setError(result?.error||('Account creation failed (HTTP '+response.status+').'));
-    return;
+   // Use the Supabase SDK so the current signed-in session and function headers
+   // are attached consistently; this also avoids hand-built fetch/CORS mistakes.
+   const {data,error:invokeError}=await db.functions.invoke('admin-create-user',{body:userForm});
+   if(invokeError){
+    let details=invokeError.message||'The account-creation request failed.';
+    if(invokeError.context){
+     try{
+      const payload=await invokeError.context.json();
+      details=payload?.error||payload?.message||details;
+     }catch{}
+    }
+    throw new Error(details);
    }
+   if(data?.error) throw new Error(data.error);
+   if(!data?.success) throw new Error('The server did not confirm account creation. Please check Supabase Function logs.');
    setShowUserForm(false);
    setUserForm({full_name:'',email:'',password:'',role:'verifier',company_code:''});
    await loadData();
    setError('Account created successfully.');
   } catch(err) {
-   console.error('PAL VERIFY admin-create-user request error:',err);
-   setError('Could not reach the account-creation server. Please check the internet connection and Supabase Function CORS settings. Details: '+(err?.message||String(err)));
+   console.error('PAL VERIFY admin-create-user invocation error:',err);
+   setError('Account creation failed: '+(err?.message||String(err)));
   } finally {
    setLoading(false);
   }

@@ -2,29 +2,32 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-api-version",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-api-version, x-supabase-client-platform, x-supabase-client, x-supabase-client-version",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Max-Age": "86400",
 };
 
-Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  const json = (body: unknown, status = 200) =>
-    new Response(JSON.stringify(body), {
-      status,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+}
 
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { status: 200, headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) return json({ error: "Please sign in again." }, 401);
 
-    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    if (!serviceKey) return json({ error: "Server configuration is missing the service role secret." }, 500);
+    if (!supabaseUrl || !anonKey || !serviceKey) {
+      return json({ error: "Supabase server configuration is incomplete. Check the function secrets." }, 500);
+    }
 
     const callerClient = createClient(supabaseUrl, anonKey, {
       global: { headers: { Authorization: authHeader } },
@@ -38,22 +41,38 @@ Deno.serve(async (req) => {
     });
     const { data: callerProfile, error: roleError } = await adminClient
       .from("profiles").select("role").eq("id", caller.id).maybeSingle();
-    if (roleError || callerProfile?.role !== "admin") return json({ error: "Only an Admin can create accounts." }, 403);
+    if (roleError) return json({ error: "Could not verify Admin permissions: " + roleError.message }, 500);
+    if (callerProfile?.role !== "admin") return json({ error: "Only an Admin can create accounts." }, 403);
 
-    const body = await req.json();
+    let body: Record<string, unknown>;
+    try {
+      body = await req.json();
+    } catch {
+      return json({ error: "Invalid request body. Please submit the account form again." }, 400);
+    }
+
     const full_name = String(body.full_name || "").trim();
     const email = String(body.email || "").trim().toLowerCase();
     const password = String(body.password || "");
-    const role = String(body.role || "");
+    const role = String(body.role || "").trim().toLowerCase();
     const company_code = String(body.company_code || "").trim();
 
-    if (!full_name || !email || password.length < 6) {
-      return json({ error: "Enter name, a valid email, and a password of at least 6 characters." }, 400);
+    if (!full_name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 6) {
+      return json({ error: "Enter a name, a valid email address, and a password of at least 6 characters." }, 400);
     }
     if (!["admin", "company", "supervisor", "verifier"].includes(role)) {
       return json({ error: "Invalid account role." }, 400);
     }
-    if (role === "company" && !company_code) return json({ error: "Company pass/code is required." }, 400);
+
+    let company_name: string | null = null;
+    if (role === "company") {
+      if (!company_code) return json({ error: "Company pass/code is required." }, 400);
+      const { data: company, error: companyError } = await adminClient
+        .from("company_codes").select("company_name").eq("code", company_code).eq("active", true).maybeSingle();
+      if (companyError) return json({ error: "Could not validate company pass/code: " + companyError.message }, 500);
+      if (!company) return json({ error: "Company pass/code is invalid or inactive." }, 400);
+      company_name = company.company_name;
+    }
 
     const { data: created, error: createError } = await adminClient.auth.admin.createUser({
       email,
@@ -61,24 +80,41 @@ Deno.serve(async (req) => {
       email_confirm: true,
       user_metadata: {
         full_name,
+        // The database signup trigger supports company and verifier as initial roles.
+        // The exact Admin-selected role is written to profiles immediately below.
         requested_role: role === "company" ? "company" : "verifier",
         company_code: role === "company" ? company_code : "",
       },
     });
-    if (createError || !created.user) return json({ error: createError?.message || "Could not create account." }, 400);
-
-    const { error: profileError } = await adminClient
-      .from("profiles")
-      .update({ full_name, email, role })
-      .eq("id", created.user.id);
-
-    if (profileError) {
-      await adminClient.auth.admin.deleteUser(created.user.id);
-      return json({ error: "Account setup failed: " + profileError.message }, 500);
+    if (createError || !created.user) {
+      return json({ error: createError?.message || "Could not create account." }, 400);
     }
 
-    return json({ success: true, message: "Account created successfully.", user: { id: created.user.id, email, full_name, role } });
+    const profileRow: Record<string, unknown> = {
+      id: created.user.id,
+      full_name,
+      email,
+      role,
+    };
+    if (company_name) profileRow.company_name = company_name;
+
+    // Upsert ensures a profile is created even if the auth.users trigger is absent.
+    const { error: profileError } = await adminClient
+      .from("profiles").upsert(profileRow, { onConflict: "id" });
+
+    if (profileError) {
+      const { error: cleanupError } = await adminClient.auth.admin.deleteUser(created.user.id);
+      const cleanupNote = cleanupError ? " The new Auth user could not be removed automatically; delete it from Authentication > Users." : "";
+      return json({ error: "Account profile setup failed: " + profileError.message + cleanupNote }, 500);
+    }
+
+    return json({
+      success: true,
+      message: "Account created successfully.",
+      user: { id: created.user.id, email, full_name, role },
+    });
   } catch (error) {
+    console.error("admin-create-user error:", error);
     return json({ error: error instanceof Error ? error.message : "Unexpected server error." }, 500);
   }
 });
