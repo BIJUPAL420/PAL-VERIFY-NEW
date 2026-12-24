@@ -28,8 +28,14 @@ create table if not exists public.cases (
   status text not null default 'Pending' check(status in ('Pending','In Progress','Completed','Rejected')),
   created_by uuid not null references public.profiles(id),
   assigned_to uuid references public.profiles(id),
+  supervisor_id uuid references public.profiles(id),
+  verifier_id uuid references public.profiles(id),
   created_at timestamptz not null default now()
 );
+
+-- Safe migration for databases where the cases table already exists.
+alter table public.cases add column if not exists supervisor_id uuid references public.profiles(id);
+alter table public.cases add column if not exists verifier_id uuid references public.profiles(id);
 
 create table if not exists public.attendance (
   id uuid primary key default gen_random_uuid(),
@@ -115,26 +121,47 @@ returns boolean language sql stable security definer set search_path=public as $
 $$;
 
 drop policy if exists "profile read own or managers" on public.profiles;
+drop policy if exists "profile assignment lookup" on public.profiles;
 create policy "profile read own or managers" on public.profiles for select to authenticated
-using (id=auth.uid() or public.is_admin_or_supervisor());
+using (id=auth.uid() or public.current_role() in ('admin','supervisor'));
+create policy "profile assignment lookup" on public.profiles for select to authenticated
+using (
+  (public.current_role()='company' and role='supervisor')
+  or (public.current_role()='supervisor' and role='verifier')
+);
 drop policy if exists "profile update own basic" on public.profiles;
 create policy "profile update own basic" on public.profiles for update to authenticated
 using (id=auth.uid() or public.current_role()='admin')
 with check (id=auth.uid() or public.current_role()='admin');
 
 drop policy if exists "cases read permitted" on public.cases;
-create policy "cases read permitted" on public.cases for select to authenticated
-using (public.current_role() in ('admin','supervisor') or created_by=auth.uid() or assigned_to=auth.uid());
 drop policy if exists "cases create company managers" on public.cases;
-create policy "cases create company managers" on public.cases for insert to authenticated
-with check (created_by=auth.uid() and public.current_role() in ('admin','company','supervisor'));
 drop policy if exists "cases update permitted" on public.cases;
-create policy "cases update permitted" on public.cases for update to authenticated
-using (public.current_role() in ('admin','supervisor') or created_by=auth.uid() or assigned_to=auth.uid())
-with check (public.current_role() in ('admin','supervisor') or created_by=auth.uid() or assigned_to=auth.uid());
 drop policy if exists "cases delete managers" on public.cases;
+create policy "cases read permitted" on public.cases for select to authenticated
+using (
+  public.current_role()='admin'
+  or (public.current_role()='company' and created_by=auth.uid())
+  or (public.current_role()='supervisor' and supervisor_id=auth.uid())
+  or (public.current_role()='verifier' and verifier_id=auth.uid())
+);
+create policy "cases create company managers" on public.cases for insert to authenticated
+with check (created_by=auth.uid() and public.current_role() in ('admin','company'));
+create policy "cases update permitted" on public.cases for update to authenticated
+using (
+  public.current_role()='admin'
+  or (public.current_role()='company' and created_by=auth.uid())
+  or (public.current_role()='supervisor' and supervisor_id=auth.uid())
+  or (public.current_role()='verifier' and verifier_id=auth.uid())
+)
+with check (
+  public.current_role()='admin'
+  or (public.current_role()='company' and created_by=auth.uid())
+  or (public.current_role()='supervisor' and supervisor_id=auth.uid())
+  or (public.current_role()='verifier' and verifier_id=auth.uid())
+);
 create policy "cases delete managers" on public.cases for delete to authenticated
-using (public.current_role() in ('admin','company'));
+using (public.current_role()='admin' or (public.current_role()='company' and created_by=auth.uid()));
 
 drop policy if exists "attendance read own or admin" on public.attendance;
 create policy "attendance read own or admin" on public.attendance for select to authenticated
