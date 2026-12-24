@@ -37,7 +37,9 @@ function App(){
     throw new Error(details);
    }
    if(data?.error)throw new Error(data.error);
-   if(!data?.success)throw new Error('The server did not confirm account deletion.');
+   const {data:remainingProfile,error:verifyError}=await db.from('profiles').select('id').eq('id',u.id).maybeSingle();
+   if(verifyError)throw new Error('Delete request returned success, but verification failed: '+verifyError.message);
+   if(remainingProfile)throw new Error(data?.message||'The account still exists in the profiles table. Check the Edge Function delete operation.');
    await loadData();setError('Account deleted successfully.');
   }catch(err){setError('Account deletion failed: '+(err?.message||String(err)))}
   finally{setLoading(false)}
