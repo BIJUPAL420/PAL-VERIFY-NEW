@@ -1,7 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#078bff"/><stop offset="1" stop-color="#071b62"/></linearGradient><linearGradient id="feather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a9d4ff"/></linearGradient></defs>
-<rect x="12" y="12" width="488" height="488" rx="108" fill="url(#bg)"/><path d="M256 44 430 105v139c0 105-69 178-174 224C151 422 82 349 82 244V105z" fill="#fff" stroke="#b9ddff" stroke-width="10"/>
-<path d="M113 157 256 93l111 40-68 16c-42-23-95-7-128 25 25-8 47-7 66 2-54 10-92 45-113 91 30-25 54-35 78-36-39 28-59 66-61 111 22-32 42-48 63-56-17 40-11 78 10 111 4-41 16-68 37-89 14 42 40 71 79 86-18-33-22-64-11-95 19 21 42 35 70 42l-28-45c-11-18-12-38-3-58l-45-29c-31-20-42-52-26-81 18-33 56-40 91-21l-24-36-78-24z" fill="url(#feather)" stroke="#09246d" stroke-width="13" stroke-linejoin="round"/>
-<path d="M283 183c42-12 79 2 105 32l-34 41-86-16 39-21z" fill="#ffb000" stroke="#09246d" stroke-width="12" stroke-linejoin="round"/><circle cx="300" cy="165" r="12" fill="#ffb000" stroke="#09246d" stroke-width="8"/>
-<g transform="rotate(8 370 330)"><rect x="306" y="260" width="133" height="154" rx="17" fill="#fff" stroke="#09246d" stroke-width="13"/><rect x="342" y="242" width="62" height="30" rx="10" fill="#09246d"/><path d="M329 305h85M329 333h66M329 361h49" stroke="#09246d" stroke-width="11" stroke-linecap="round"/><circle cx="420" cy="390" r="48" fill="#10b83e" stroke="#fff" stroke-width="8"/><path d="m397 390 16 17 32-37" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#00a5ff"/><stop offset="1" stop-color="#062a91"/></linearGradient>
+ <linearGradient id="shield" x2="0.8" y2="1"><stop stop-color="#1768e8"/><stop offset="1" stop-color="#06134f"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff17a"/><stop offset=".45" stop-color="#ffbf16"/><stop offset="1" stop-color="#e87500"/></linearGradient>
+ <linearGradient id="white" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b8d7ff"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#39f52a"/><stop offset="1" stop-color="#008b18"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="54" fill="url(#bg)"/>
+<path d="M256 20 442 91 425 276Q398 366 256 411 114 366 87 276L70 91Z" fill="url(#shield)" stroke="url(#gold)" stroke-width="13"/>
+<path d="M91 151 215 76 342 90 397 139 349 137Q301 104 246 120L302 140Q222 131 164 191L235 170Q164 203 129 275 187 229 239 226 170 274 168 347 211 291 258 282 223 340 254 387 266 329 305 300 332 343 386 354 353 310 361 270 390 292 421 293L383 248Q360 222 377 191L335 175Q296 158 306 122 318 89 360 94L322 68 256 56Z" fill="url(#white)" stroke="#07164f" stroke-width="10" stroke-linejoin="round"/>
+<path d="M281 178Q348 151 395 205L360 249 275 231 327 207Z" fill="url(#gold)" stroke="#07164f" stroke-width="9" stroke-linejoin="round"/>
+<path d="M304 147l19 3-14 14z" fill="#ffbd18"/><circle cx="308" cy="145" r="7" fill="#ffca22"/>
+<circle cx="399" cy="260" r="49" fill="url(#green)" stroke="#fff" stroke-width="9"/><path d="m374 260 17 18 36-40" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69 406Q256 386 443 406L463 430Q256 414 49 438Z" fill="#ff9400"/>
+<text x="256" y="430" font-family="Arial,sans-serif" font-size="56" font-weight="900" font-style="italic" text-anchor="middle" fill="#061b70">PAL</text>
+<rect x="43" y="435" width="426" height="54" rx="16" fill="url(#shield)" stroke="#64c7ff" stroke-width="3"/>
+<text x="256" y="477" font-family="Arial,sans-serif" font-size="43" font-weight="900" font-style="italic" text-anchor="middle" fill="#fff" letter-spacing="2">VERIFY</text>
+<text x="256" y="505" font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#071b60">VERIFY • TRUST • GROW</text>
 </svg>
