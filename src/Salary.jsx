@@ -3,7 +3,7 @@ import {jsPDF} from 'jspdf';
 import {FileDown,RefreshCw,Save,Wallet} from 'lucide-react';
 export default function Salary({db,profile}){
  const [people,setPeople]=useState([]),[rates,setRates]=useState({}),[slips,setSlips]=useState([]),[month,setMonth]=useState(()=>new Date().toISOString().slice(0,7)),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
- const isAdmin=profile?.role==='admin';
+ const isAdmin=String(profile?.role||'').toLowerCase()==='admin';
  async function load(){
   setBusy(true);setMessage('');
   const [s,p,r]=await Promise.all([
