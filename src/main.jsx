@@ -429,10 +429,27 @@ function App(){
      y+=rowH+2;
     });
    };
-   const imageToDataUrl=async(url)=>{
-    const response=await fetch(url);if(!response.ok)throw new Error('Image download failed');
-    const blob=await response.blob();
-    return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});
+   const imageToDataUrl=async(path)=>{
+    // Download directly through Supabase Storage instead of fetching a signed URL.
+    // This avoids browser/CORS failures that can leave uploaded photos out of PDFs.
+    const {data:blob,error}=await db.storage.from('field-report-photos').download(path);
+    if(error)throw new Error('Storage download failed: '+error.message);
+    if(!blob)throw new Error('Photo file was not returned by Storage.');
+    const objectUrl=URL.createObjectURL(blob);
+    try{
+     const img=await new Promise((resolve,reject)=>{
+      const element=new Image();
+      element.onload=()=>resolve(element);
+      element.onerror=()=>reject(new Error('Photo image could not be decoded.'));
+      element.src=objectUrl;
+     });
+     const canvas=document.createElement('canvas');
+     canvas.width=img.naturalWidth||img.width;canvas.height=img.naturalHeight||img.height;
+     const context=canvas.getContext('2d');
+     if(!context)throw new Error('Could not prepare photo for PDF.');
+     context.drawImage(img,0,0);
+     return canvas.toDataURL('image/jpeg',0.88);
+    }finally{URL.revokeObjectURL(objectUrl)}
    };
    pageHeader((onlyReportId?'CASE REPORT: ':'CUSTOMER: ')+customerName);
    drawGrid([['CUSTOMER NAME',customerName],['TOTAL FIELD REPORTS',reports.length]]);
@@ -455,15 +472,10 @@ function App(){
     const paths=Array.isArray(r.photo_paths)?r.photo_paths:[];
     if(paths.length){
      section('04. Visit Photos');
-     const signed=await db.storage.from('field-report-photos').createSignedUrls(paths,3600);
-     if(signed.error)drawGrid([['PHOTO STATUS','Could not load photos: '+signed.error.message]]);
-     else{
-      for(let photoIndex=0;photoIndex<signed.data.length;photoIndex++){
-       const photoUrl=signed.data[photoIndex]?.signedUrl;
-       if(!photoUrl){drawGrid([['PHOTO '+(photoIndex+1),'Photo URL unavailable.']]);continue}
-       try{
-        const dataUrl=await imageToDataUrl(photoUrl),props=pdf.getImageProperties(dataUrl);
-        const format=(String(dataUrl).match(/^data:image\/(png|jpeg|jpg|webp);/i)?.[1]||'JPEG').toUpperCase().replace('JPG','JPEG');
+     for(let photoIndex=0;photoIndex<paths.length;photoIndex++){
+      try{
+        const dataUrl=await imageToDataUrl(paths[photoIndex]),props=pdf.getImageProperties(dataUrl);
+        const format='JPEG';
         const w=colW,h=Math.min(62,w*props.height/props.width);
         if(photoIndex%2===0){ensureSpace(70);pdf.setDrawColor(...line)}
         const x=left+(photoIndex%2)*(colW+gap);
@@ -472,8 +484,7 @@ function App(){
         pdf.setTextColor(...ink);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text('VISIT PHOTO '+(photoIndex+1),x+3,y+5);
         pdf.addImage(dataUrl,format,x+3,y+8,w-6,Math.min(56,h),'','FAST');
         if(photoIndex%2===1||photoIndex===signed.data.length-1)y+=70;
-       }catch(photoError){drawGrid([['PHOTO '+(photoIndex+1),'Could not embed this photo in PDF.']])}
-      }
+      }catch(photoError){console.error('PDF visit photo error:',photoError);drawGrid([['PHOTO '+(photoIndex+1),photoError?.message||'Could not embed this photo in PDF.']])}
      }
     }
     section('05. Final Review');
