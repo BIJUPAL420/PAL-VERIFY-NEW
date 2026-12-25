@@ -87,7 +87,7 @@ function App(){
    }
    if(employeePhotoFile){if(!employeePhotoFile.type.startsWith('image/'))throw new Error('Please select an employee image file.');if(employeePhotoFile.size>10*1024*1024)throw new Error('Employee photo must be 10 MB or smaller.');const safeName=employeePhotoFile.name.replace(/[^a-zA-Z0-9._-]/g,'_');const employeePath=session.user.id+'/'+savedCase.id+'/employee-'+Date.now()+'-'+safeName;const{error:employeeUploadError}=await db.storage.from('case-photos').upload(employeePath,employeePhotoFile,{cacheControl:'3600',upsert:false});if(employeeUploadError)throw employeeUploadError;const{error:employeeSaveError}=await db.from('cases').update({employee_photo_path:employeePath}).eq('id',savedCase.id);if(employeeSaveError)throw employeeSaveError}
    setShowForm(false);setCasePhotos([]);setCasePhotoUrls([]);setEmployeePhotoFile(null);setEmployeePhotoUrl('');setVerificationPhotoFiles({});
-   setForm({case_number:'',customer_name:'',phone:'',organization_name:'',employee_name:'',father_name:'',type:'',verification_types:[],verification_details:{},address:'',notes:'',triage:'',case_photo_paths:[],status:'Pending',supervisor_id:'',verifier_id:''});
+   setForm({case_number:'',product_name:'',customer_name:'',phone:'',organization_name:'',employee_name:'',father_name:'',type:'',verification_types:[],verification_details:{},address:'',notes:'',triage:'',case_photo_paths:[],status:'Pending',supervisor_id:'',verifier_id:''});
    await loadData();
   }catch(err){setError('Could not save case: '+(err?.message||String(err)))}
   finally{setLoading(false)}
