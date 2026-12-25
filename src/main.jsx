@@ -473,7 +473,7 @@ function App(){
     if(paths.length){
      section('04. Visit Photos');
      // Keep the original two-column layout and make each photo substantially larger.
-     const photoGap=4,photoW=(pageW-left-right-photoGap)/2,photoH=150;
+     const photoGap=4,photoW=(pageW-left-right-photoGap)/2,photoH=85;
      for(let photoIndex=0;photoIndex<paths.length;photoIndex+=2){
       ensureSpace(photoH+8);
       const rowPaths=paths.slice(photoIndex,photoIndex+2);
