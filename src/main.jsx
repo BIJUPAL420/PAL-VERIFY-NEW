@@ -40,6 +40,7 @@ function App(){
  const [form,setForm]=useState({case_number:'',product_name:'',product_code:'',customer_name:'',phone:'',organization_name:'',employee_name:'',father_name:'',type:'',verification_types:[],address:'',notes:'',triage:'',case_photo_paths:[],status:'Pending',supervisor_id:'',verifier_id:''}),[casePhotos,setCasePhotos]=useState([]),[casePhotoUrls,setCasePhotoUrls]=useState([]),[employeePhotoFile,setEmployeePhotoFile]=useState(null),[employeePhotoUrl,setEmployeePhotoUrl]=useState(''),[verificationPhotoFiles,setVerificationPhotoFiles]=useState({});
  useEffect(()=>{if(!db){setAuthReady(true);return}let active=true;const{data:{subscription}}=db.auth.onAuthStateChange((event,s)=>{if(!active)return;if(event==='PASSWORD_RECOVERY')setRecovery(true);setSession(s);setAuthReady(true)});db.auth.getSession().then(({data,error})=>{if(!active)return;if(error){console.error('PAL VERIFY session restore error:',error);setError('Could not restore your login session. Please reload and sign in again.')}setSession(data?.session||null)}).catch(err=>{if(active){console.error('PAL VERIFY session restore failed:',err);setError('Could not restore your login session. Please reload and sign in again.')}}).finally(()=>{if(active)setAuthReady(true)});return()=>{active=false;subscription.unsubscribe()}},[]);
  useEffect(()=>{if(session&&!recovery)loadData();else if(!session){setProfile(null);setCases([]);previousCasesRef.current=null;setNotifications([])}},[session,recovery]);
+ useEffect(()=>{if(session&&!recovery&&profile?.role==='admin'&&page==='Field Reports')loadFieldReports()},[session,recovery,profile?.role,page]);
  useEffect(()=>{if(!session||recovery)return;const refresh=setInterval(()=>{db.from('cases').select('*').order('created_at',{ascending:false}).then(({data,error})=>{if(!error){const next=data||[],previous=previousCasesRef.current;if(previous&&profile?.role==='verifier'){const newlyAssigned=next.filter(c=>c.verifier_id===session.user.id&&!previous.some(old=>old.id===c.id&&old.verifier_id===session.user.id));if(newlyAssigned.length){setNotifications(old=>[...newlyAssigned.map(c=>({id:c.id,case_number:c.case_number,customer_name:c.customer_name,at:new Date().toISOString()})),...old].filter((n,i,a)=>a.findIndex(x=>x.id===n.id)===i));}}previousCasesRef.current=next;setCases(next)}})},8000);return()=>clearInterval(refresh)},[session,recovery,profile?.role]);
  async function loadData(){setLoading(true);setError('');const uid=session.user.id;setProfile({id:uid,email:session.user.email,role:'company',full_name:session.user.email});try{const p=await db.from('profiles').select('*').eq('id',uid).maybeSingle();if(p.error)throw p.error;const currentProfile=p.data||{id:uid,email:session.user.email,role:'company',full_name:session.user.email};setProfile(currentProfile);const c=await db.from('cases').select('*').order('created_at',{ascending:false});if(c.error)throw c.error;setCases(c.data||[]);previousCasesRef.current=c.data||[];if(currentProfile.role==='admin'){const u=await db.from('profiles').select('*').order('created_at',{ascending:false});if(u.error)throw u.error;setUsers(u.data||[])}else if(currentProfile.role==='supervisor'){const u=await db.rpc('get_company_verifiers');if(u.error)throw u.error;setUsers(u.data||[])}else if(currentProfile.role==='company'){const u=await db.from('profiles').select('*').eq('role','supervisor').order('created_at',{ascending:false});if(u.error)throw u.error;setUsers(u.data||[])}}catch(err){console.error('PAL VERIFY load error:',err);setError(err?.message||'Could not load your dashboard. Check your internet connection and database setup.')}finally{setLoading(false)}}
  async function login(e){e.preventDefault();setError('');const{data,error}=await db.auth.signInWithPassword({email,password});if(error){setError(error.message);return}const p=await db.from('profiles').select('role').eq('id',data.user.id).maybeSingle();if(p.error||!p.data){await db.auth.signOut();setError('Your account role could not be verified. Contact Admin.');return}if(p.data.role!==role){await db.auth.signOut();setError('This account is registered as '+p.data.role+'. Please select the correct role.');return}}
@@ -138,7 +139,30 @@ function App(){
  }
  async function changeStatus(c,status){const{error}=await db.from('cases').update({status}).eq('id',c.id);if(error)setError(error.message);else loadData()}
  async function openFieldReport(c){if(String(c.status||'').toLowerCase()==='completed'){setError('This case has already been submitted and completed.');return}setFieldReportMessage('');setSelectedReportCase(c);setSelectedCasePhotoUrls([]);setEmployeePhotoUrl('');setReportFields({});setReportRemarks('');setReportPhotos([]);if(c.employee_photo_path){const{data,error}=await db.storage.from('case-photos').createSignedUrl(c.employee_photo_path,3600);if(!error)setEmployeePhotoUrl(data?.signedUrl||'')}const paths=c.case_photo_paths||[];if(paths.length){const{data,error}=await db.storage.from('case-photos').createSignedUrls(paths,3600);if(!error)setSelectedCasePhotoUrls((data||[]).map(x=>x.signedUrl).filter(Boolean));else console.error('Case photo load error:',error)}}
- async function loadFieldReports(){setLoading(true);setError('');const{data,error}=await db.from('field_reports').select('*').order('submitted_at',{ascending:false});if(error)setError(error.message);else{const reports=await Promise.all((data||[]).map(async report=>{const paths=report.photo_paths||[];const signed=paths.length?await db.storage.from('field-report-photos').createSignedUrls(paths,3600):{data:[]};return {...report,id:report.id||report.report_id,photo_urls:(signed.data||[]).map(x=>x.signedUrl).filter(Boolean)}}));setFieldReports(reports)}setLoading(false)}
+ async function loadFieldReports(){
+  if(!db||!session?.user?.id)return;
+  setLoading(true);setError('');
+  try{
+   const{data,error}=await db.from('field_reports').select('*').order('submitted_at',{ascending:false});
+   if(error)throw error;
+   const reports=await Promise.all((data||[]).map(async report=>{
+    const paths=Array.isArray(report.photo_paths)?report.photo_paths:[];
+    let photoUrls=[];
+    if(paths.length){
+     const signed=await db.storage.from('field-report-photos').createSignedUrls(paths,3600);
+     if(signed.error)console.warn('Field report photo URL error:',signed.error);
+     photoUrls=(signed.data||[]).map(x=>x.signedUrl).filter(Boolean);
+    }
+    return {...report,id:report.id||report.report_id,photo_urls:photoUrls};
+   }));
+   setFieldReports(reports);
+   if(profile?.role==='admin'&&reports.length===0)setError('No submitted Field Reports are available to this Admin account. If Verifier has submitted a report, check the field_reports SELECT permission in Supabase.');
+  }catch(err){
+   console.error('PAL VERIFY Field Reports load failed:',err);
+   setFieldReports([]);
+   setError('Field Reports could not be loaded: '+(err?.message||String(err)));
+  }finally{setLoading(false)}
+ }
  async function submitFieldReport(e){
   e.preventDefault();
   if(!selectedReportCase){window.alert('Please open an assigned case first.');return}
