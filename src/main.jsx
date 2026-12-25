@@ -472,32 +472,28 @@ function App(){
     const paths=Array.isArray(r.photo_paths)?r.photo_paths:[];
     if(paths.length){
      section('04. Visit Photos');
-     // Arrange photos in neat two-column rows with consistent cards and preserved aspect ratio.
-     for(let photoIndex=0;photoIndex<paths.length;photoIndex+=2){
-      ensureSpace(72);
-      const rowPaths=paths.slice(photoIndex,photoIndex+2);
-      for(let column=0;column<rowPaths.length;column++){
-       const currentIndex=photoIndex+column;
-       const x=left+column*(colW+gap);
-       const cardY=y,cardH=68;
-       pdf.setFillColor(...pale);pdf.setDrawColor(...line);pdf.roundedRect(x,cardY,colW,cardH,1.5,1.5,'FD');
-       pdf.setTextColor(...ink);pdf.setFont('helvetica','bold');pdf.setFontSize(8);
-       pdf.text('VISIT PHOTO '+(currentIndex+1),x+3,cardY+5);
-       try{
-        const dataUrl=await imageToDataUrl(rowPaths[column]);
-        const props=pdf.getImageProperties(dataUrl);
-        const maxW=colW-8,maxH=54;
-        const scale=Math.min(maxW/props.width,maxH/props.height);
-        const imageW=props.width*scale,imageH=props.height*scale;
-        const imageX=x+(colW-imageW)/2,imageY=cardY+9+(maxH-imageH)/2;
-        pdf.addImage(dataUrl,'JPEG',imageX,imageY,imageW,imageH,undefined,'FAST');
-       }catch(photoError){
-        console.error('PDF visit photo error:',photoError);
-        pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(7);
-        pdf.text('Photo could not be loaded',x+3,cardY+20,{maxWidth:colW-6});
-       }
+     // Show each visit photo on its own full-width row so the images are large and clear.
+     const photoW=pageW-left-right,photoH=126;
+     for(let photoIndex=0;photoIndex<paths.length;photoIndex++){
+      ensureSpace(photoH+8);
+      const cardY=y,cardH=photoH+8;
+      pdf.setFillColor(...pale);pdf.setDrawColor(...line);pdf.roundedRect(left,cardY,photoW,cardH,1.5,1.5,'FD');
+      pdf.setTextColor(...ink);pdf.setFont('helvetica','bold');pdf.setFontSize(8);
+      pdf.text('VISIT PHOTO '+(photoIndex+1),left+4,cardY+6);
+      try{
+       const dataUrl=await imageToDataUrl(paths[photoIndex]);
+       const props=pdf.getImageProperties(dataUrl);
+       const maxW=photoW-12,maxH=photoH-8;
+       const scale=Math.min(maxW/props.width,maxH/props.height);
+       const imageW=props.width*scale,imageH=props.height*scale;
+       const imageX=left+(photoW-imageW)/2,imageY=cardY+10+(maxH-imageH)/2;
+       pdf.addImage(dataUrl,'JPEG',imageX,imageY,imageW,imageH,undefined,'FAST');
+      }catch(photoError){
+       console.error('PDF visit photo error:',photoError);
+       pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(8);
+       pdf.text('Photo could not be loaded',left+5,cardY+24,{maxWidth:photoW-10});
       }
-      y+=70;
+      y+=photoH+10;
      }
     }
     section('05. Final Review');
