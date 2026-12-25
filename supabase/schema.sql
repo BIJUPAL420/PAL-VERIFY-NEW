@@ -216,6 +216,19 @@ using (public.current_role()='admin') with check (public.current_role()='admin')
 alter table public.field_reports enable row level security;
 
 drop policy if exists "field reports read permitted" on public.field_reports;
+-- Explicit Admin read access for every submitted field report.
+-- Kept as a separate permissive policy so other role filters cannot hide Admin rows.
+drop policy if exists "field reports admin read all" on public.field_reports;
+create policy "field reports admin read all" on public.field_reports
+for select to authenticated
+using (
+  exists (
+    select 1 from public.profiles p
+    where p.id = (select auth.uid())
+      and lower(trim(coalesce(p.role,''))) = 'admin'
+  )
+);
+
 create policy "field reports read permitted" on public.field_reports
 for select to authenticated
 using (
