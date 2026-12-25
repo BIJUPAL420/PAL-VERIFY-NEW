@@ -472,19 +472,32 @@ function App(){
     const paths=Array.isArray(r.photo_paths)?r.photo_paths:[];
     if(paths.length){
      section('04. Visit Photos');
-     for(let photoIndex=0;photoIndex<paths.length;photoIndex++){
-      try{
-        const dataUrl=await imageToDataUrl(paths[photoIndex]),props=pdf.getImageProperties(dataUrl);
-        const format='JPEG';
-        const w=colW,h=Math.min(62,w*props.height/props.width);
-        if(photoIndex%2===0){ensureSpace(70);pdf.setDrawColor(...line)}
-        const x=left+(photoIndex%2)*(colW+gap);
-        if(photoIndex%2===0)pdf.setFont('helvetica','bold');
-        pdf.setFillColor(...pale);pdf.roundedRect(x,y,colW,68,1.5,1.5,'F');
-        pdf.setTextColor(...ink);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text('VISIT PHOTO '+(photoIndex+1),x+3,y+5);
-        pdf.addImage(dataUrl,format,x+3,y+8,w-6,Math.min(56,h),'','FAST');
-        if(photoIndex%2===1||photoIndex===signed.data.length-1)y+=70;
-      }catch(photoError){console.error('PDF visit photo error:',photoError);drawGrid([['PHOTO '+(photoIndex+1),photoError?.message||'Could not embed this photo in PDF.']])}
+     // Arrange photos in neat two-column rows with consistent cards and preserved aspect ratio.
+     for(let photoIndex=0;photoIndex<paths.length;photoIndex+=2){
+      ensureSpace(72);
+      const rowPaths=paths.slice(photoIndex,photoIndex+2);
+      for(let column=0;column<rowPaths.length;column++){
+       const currentIndex=photoIndex+column;
+       const x=left+column*(colW+gap);
+       const cardY=y,cardH=68;
+       pdf.setFillColor(...pale);pdf.setDrawColor(...line);pdf.roundedRect(x,cardY,colW,cardH,1.5,1.5,'FD');
+       pdf.setTextColor(...ink);pdf.setFont('helvetica','bold');pdf.setFontSize(8);
+       pdf.text('VISIT PHOTO '+(currentIndex+1),x+3,cardY+5);
+       try{
+        const dataUrl=await imageToDataUrl(rowPaths[column]);
+        const props=pdf.getImageProperties(dataUrl);
+        const maxW=colW-8,maxH=54;
+        const scale=Math.min(maxW/props.width,maxH/props.height);
+        const imageW=props.width*scale,imageH=props.height*scale;
+        const imageX=x+(colW-imageW)/2,imageY=cardY+9+(maxH-imageH)/2;
+        pdf.addImage(dataUrl,'JPEG',imageX,imageY,imageW,imageH,undefined,'FAST');
+       }catch(photoError){
+        console.error('PDF visit photo error:',photoError);
+        pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(7);
+        pdf.text('Photo could not be loaded',x+3,cardY+20,{maxWidth:colW-6});
+       }
+      }
+      y+=70;
      }
     }
     section('05. Final Review');
