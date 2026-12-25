@@ -285,71 +285,112 @@ function App(){
   if(!reports.length){setError('No field reports found for this customer.');return}
   setLoading(true);setError('');
   try{
-   const pdf=new jsPDF();let y=18;
-   const addLine=(label,value)=>{
-    const lines=pdf.splitTextToSize(String(value??'—'),180);
-    const needed=lines.length*5+7;
-    if(y+needed>280){pdf.addPage();y=18}
-    pdf.setFont('helvetica','bold');pdf.text(String(label),14,y);y+=5;
-    pdf.setFont('helvetica','normal');pdf.text(lines,14,y);y+=lines.length*5+3;
+   const pdf=new jsPDF({unit:'mm',format:'a4'});
+   const pageW=210,pageH=297,left=12,right=12,contentW=pageW-left-right,gap=5,colW=(contentW-gap)/2;
+   let y=12;
+   const navy=[20,43,74],gold=[218,180,100],ink=[38,48,62],muted=[105,116,130],pale=[244,247,250],line=[224,230,236];
+   const textValue=(value)=>{
+    if(value===null||value===undefined||value==='')return '—';
+    if(typeof value==='object')return Array.isArray(value)?value.join(', '):JSON.stringify(value);
+    return String(value);
    };
-   const imageToDataUrl=async(url)=>{
-    const response=await fetch(url);
-    if(!response.ok)throw new Error('Image download failed');
-    const blob=await response.blob();
-    return await new Promise((resolve,reject)=>{
-     const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);
+   const pageHeader=(subtitle)=>{
+    pdf.setFillColor(...navy);pdf.rect(0,0,pageW,24,'F');
+    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(17);pdf.text('PAL VERIFY',left,10);
+    pdf.setTextColor(...gold);pdf.setFontSize(9);pdf.text('FIELD VERIFICATION REPORT',left,17);
+    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','normal');pdf.setFontSize(8);
+    pdf.text(String(subtitle||'PROFESSIONAL VERIFICATION SERVICES').slice(0,70),pageW-right,17,{align:'right'});
+    y=30;
+   };
+   const ensureSpace=(height)=>{
+    if(y+height>pageH-16){pdf.addPage();pageHeader('FIELD VERIFICATION REPORT')}
+   };
+   const section=(title)=>{
+    ensureSpace(13);
+    pdf.setFillColor(...navy);pdf.roundedRect(left,y,contentW,8,1.5,1.5,'F');
+    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(9);
+    pdf.text(title.toUpperCase(),left+3,y+5.5);y+=11;
+   };
+   const drawGrid=(items)=>{
+    const rows=[];
+    for(let i=0;i<items.length;i+=2)rows.push(items.slice(i,i+2));
+    rows.forEach(row=>{
+     const cells=row.map(([label,value])=>{
+      pdf.setFont('helvetica','bold');pdf.setFontSize(7);const labelLines=pdf.splitTextToSize(String(label).replace(/_/g,' ').toUpperCase(),colW-6);
+      pdf.setFont('helvetica','normal');pdf.setFontSize(9);const valueLines=pdf.splitTextToSize(textValue(value),colW-6);
+      return {labelLines,valueLines,height:Math.max(15,4+labelLines.length*3.2+valueLines.length*4.2)};
+     });
+     const rowH=Math.max(...cells.map(c=>c.height));
+     ensureSpace(rowH+2);
+     row.forEach((item,index)=>{
+      const x=left+index*(colW+gap),cell=cells[index];
+      pdf.setFillColor(...pale);pdf.setDrawColor(...line);pdf.roundedRect(x,y,colW,rowH,1.5,1.5,'FD');
+      pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text(cell.labelLines,x+3,y+4.5);
+      pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.text(cell.valueLines,x+3,y+4.5+cell.labelLines.length*3.2+1.5);
+     });
+     y+=rowH+2;
     });
    };
-   pdf.setFontSize(16);pdf.setFont('helvetica','bold');pdf.text('PAL VERIFY - FIELD VERIFICATION REPORT',14,y);y+=10;
-   pdf.setFontSize(10);
-   addLine('Customer Name',customerName);
-   addLine('Total Field Reports',reports.length);
+   const imageToDataUrl=async(url)=>{
+    const response=await fetch(url);if(!response.ok)throw new Error('Image download failed');
+    const blob=await response.blob();
+    return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});
+   };
+   pageHeader('CUSTOMER: '+customerName);
+   drawGrid([['CUSTOMER NAME',customerName],['TOTAL FIELD REPORTS',reports.length]]);
    for(let index=0;index<reports.length;index++){
-    const r=reports[index];
-    if(index>0){pdf.addPage();y=18}
-    const c=cases.find(x=>x.id===r.case_id)||{};
-    const v=users.find(x=>x.id===r.verifier_id)||{};
-    pdf.setFontSize(13);pdf.setFont('helvetica','bold');pdf.text('Field Report '+(index+1),14,y);y+=9;pdf.setFontSize(10);
-    addLine('Case Number',c.case_number||r.case_id);
-    addLine('Customer Name',c.customer_name||customerName);
-    addLine('Phone',c.phone||'—');
-    addLine('Verification Type',c.type||'—');
-    addLine('Address / Location',c.address||'—');
-    addLine('Case Status',c.status||'—');
-    addLine('Verifier Name',v.full_name||v.email||r.verifier_id||'—');
-    addLine('Submitted At',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—');
-    addLine('Findings','');
+    const r=reports[index],c=cases.find(x=>x.id===r.case_id)||{},v=users.find(x=>x.id===r.verifier_id)||{};
+    if(index>0){pdf.addPage();pageHeader('FIELD REPORT '+(index+1))}
+    section('01. Case Details');
+    drawGrid([
+     ['CASE NUMBER',c.case_number||r.case_id],['CUSTOMER NAME',c.customer_name||customerName],
+     ['PHONE NUMBER',c.phone],['VERIFICATION TYPE',c.type],
+     ['ADDRESS / LOCATION',c.address],['CASE STATUS',c.status],
+     ['VERIFIER NAME',v.full_name||v.email||r.verifier_id],['SUBMITTED AT',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—']
+    ]);
+    section('02. Verification Findings');
     const findings=r.findings&&typeof r.findings==='object'?Object.entries(r.findings):[];
-    if(findings.length){findings.forEach(([key,value])=>addLine(key.replace(/_/g,' '),value||'—'))}
-    else addLine('Details','No additional findings recorded.');
-    addLine('Remarks',r.remarks||'—');
+    if(findings.length)drawGrid(findings.map(([key,value])=>[key.replace(/_/g,' '),value]));
+    else drawGrid([['DETAILS','No additional findings recorded.']]);
+    section('03. Verifier Remarks');
+    drawGrid([['FIELD REMARKS',r.remarks||'—']]);
     const paths=Array.isArray(r.photo_paths)?r.photo_paths:[];
     if(paths.length){
-     addLine('Visit Photos',paths.length+' photo(s)');
+     section('04. Visit Photos');
      const signed=await db.storage.from('field-report-photos').createSignedUrls(paths,3600);
-     if(signed.error){addLine('Photo status','Could not load photos: '+signed.error.message)}
+     if(signed.error)drawGrid([['PHOTO STATUS','Could not load photos: '+signed.error.message]]);
      else{
       for(let photoIndex=0;photoIndex<signed.data.length;photoIndex++){
        const photoUrl=signed.data[photoIndex]?.signedUrl;
-       if(!photoUrl){addLine('Photo '+(photoIndex+1),'Photo URL unavailable.');continue}
+       if(!photoUrl){drawGrid([['PHOTO '+(photoIndex+1),'Photo URL unavailable.']]);continue}
        try{
-        const dataUrl=await imageToDataUrl(photoUrl);
-        const props=pdf.getImageProperties(dataUrl);
-        const scale=Math.min(180/props.width,105/props.height);
-        const w=props.width*scale,h=props.height*scale;
-        if(y+h+12>280){pdf.addPage();y=18}
-        pdf.setFont('helvetica','bold');pdf.text('Visit Photo '+(photoIndex+1),14,y);y+=5;
-        pdf.addImage(dataUrl,'JPEG',14,y,w,h);y+=h+7;
-       }catch(photoError){addLine('Photo '+(photoIndex+1),'Could not embed this photo in PDF.')}
+        const dataUrl=await imageToDataUrl(photoUrl),props=pdf.getImageProperties(dataUrl);
+        const format=(String(dataUrl).match(/^data:image\/(png|jpeg|jpg|webp);/i)?.[1]||'JPEG').toUpperCase().replace('JPG','JPEG');
+        const w=colW,h=Math.min(62,w*props.height/props.width);
+        if(photoIndex%2===0){ensureSpace(70);pdf.setDrawColor(...line)}
+        const x=left+(photoIndex%2)*(colW+gap);
+        if(photoIndex%2===0)pdf.setFont('helvetica','bold');
+        pdf.setFillColor(...pale);pdf.roundedRect(x,y,colW,68,1.5,1.5,'F');
+        pdf.setTextColor(...ink);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text('VISIT PHOTO '+(photoIndex+1),x+3,y+5);
+        pdf.addImage(dataUrl,format,x+3,y+8,w-6,Math.min(56,h),'','FAST');
+        if(photoIndex%2===1||photoIndex===signed.data.length-1)y+=70;
+       }catch(photoError){drawGrid([['PHOTO '+(photoIndex+1),'Could not embed this photo in PDF.']])}
       }
      }
     }
+    section('05. Final Review');
+    drawGrid([['REPORT SUBMITTED',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—'],['FINAL REMARKS',r.remarks||'—']]);
+   }
+   const pageCount=pdf.getNumberOfPages();
+   for(let p=1;p<=pageCount;p++){
+    pdf.setPage(p);pdf.setDrawColor(...line);pdf.line(left,pageH-11,pageW-right,pageH-11);
+    pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(7);
+    pdf.text('PAL VERIFY  |  FIELD VERIFICATION REPORT',left,pageH-6);
+    pdf.text('Page '+p+' of '+pageCount,pageW-right,pageH-6,{align:'right'});
    }
    const safeName=customerName.replace(/[^a-z0-9-_]/gi,'_').replace(/_+/g,'_');
    const fileName='PAL-VERIFY-'+(safeName||'Customer')+'-Field-Reports.pdf';
-   const pdfBlob=pdf.output('blob');
-   const pdfUrl=URL.createObjectURL(pdfBlob);
+   const pdfBlob=pdf.output('blob'),pdfUrl=URL.createObjectURL(pdfBlob);
    if(pdfWindow&&!pdfWindow.closed){pdfWindow.location.href=pdfUrl;setTimeout(()=>URL.revokeObjectURL(pdfUrl),60000)}
    else{const link=document.createElement('a');link.href=pdfUrl;link.download=fileName;link.rel='noopener';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(pdfUrl),60000)}
   }catch(err){setError('Could not generate PDF: '+(err?.message||String(err)))}
