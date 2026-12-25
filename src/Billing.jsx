@@ -5,7 +5,8 @@ const money=value=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR
 const monthLabel=value=>new Date(value+'T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
 const verificationCount=c=>(Array.isArray(c.verification_types)&&c.verification_types.length?c.verification_types:[c.type].filter(Boolean)).length;
 
-export default function Billing({db}){
+export default function Billing({db,profile}){
+ const isAdmin=profile?.role==='admin';
  const [companies,setCompanies]=useState([]);
  const [invoices,setInvoices]=useState([]);
  const [completedCases,setCompletedCases]=useState([]);
@@ -14,11 +15,16 @@ export default function Billing({db}){
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState('');
  const [error,setError]=useState('');
-
  const range=useMemo(()=>{const [y,m]=month.split('-').map(Number);const start=new Date(y,m-1,1);const end=new Date(y,m,1);return {start:start.toISOString(),end:end.toISOString(),date:y+'-'+String(m).padStart(2,'0')+'-01'}},[month]);
 
  async function load(){
   setError('');
+  if(!isAdmin){
+   const {data,error}=await db.from('company_invoices').select('*').eq('company_id',profile.id).order('billing_month',{ascending:false}).order('issued_at',{ascending:false});
+   if(error)setError('Could not load your company bills: '+error.message);
+   else setInvoices(data||[]);
+   return;
+  }
   const [p,i,s,c]=await Promise.all([
    db.from('profiles').select('id,full_name,email,company_name').eq('role','company').order('company_name'),
    db.from('company_invoices').select('*').order('billing_month',{ascending:false}).order('issued_at',{ascending:false}),
@@ -28,7 +34,7 @@ export default function Billing({db}){
   if(p.error||i.error||s.error||c.error){setError([p.error,i.error,s.error,c.error].filter(Boolean).map(x=>x.message).join(' · '));return}
   setCompanies(p.data||[]);setInvoices(i.data||[]);setRate(String(s.data?.per_case_rate??0));setCompletedCases(c.data||[]);
  }
- useEffect(()=>{load()},[month]);
+ useEffect(()=>{load()},[month,profile?.id,profile?.role]);
 
  async function saveRate(e){
   e.preventDefault();const value=Number(rate);
@@ -72,25 +78,27 @@ export default function Billing({db}){
   pdf.line(15,101,195,101);
   pdf.setFontSize(14);pdf.text('Total amount',15,113);pdf.text(money(invoice.total_amount),150,113);
   pdf.setFontSize(10);pdf.text('Payment status: '+invoice.payment_status,15,126);
-  pdf.text('Each selected verification type in a case completed by the Verifier during this billing month is counted separately.',15,140);
+  pdf.text('Each selected verification type in a case completed by the Verifier during this billing month is counted separately.',15,140,{maxWidth:175});
   pdf.save('PAL-VERIFY-Invoice-'+invoice.company_name.replace(/[^a-z0-9]+/gi,'-')+'-'+date+'.pdf');
  }
-
  const currentInvoices=invoices.filter(i=>i.billing_month===range.date);
  return <section className="panel">
-  <div className="panel-head"><div><h2>Monthly Company Billing</h2><p className="muted">Billing counts each verification type in cases completed by the Verifier during the selected month.</p></div><button className="secondary" onClick={load} disabled={busy}>Refresh</button></div>
+  <div className="panel-head"><div><h2>{isAdmin?'Monthly Company Billing':'My Company Bills'}</h2><p className="muted">{isAdmin?'Generate monthly invoices for each Company.':'Download the monthly bills issued by Admin for your Company.'}</p></div><button className="secondary" onClick={load} disabled={busy}>Refresh</button></div>
   {error&&<p className="error" role="alert">{error}</p>}{message&&<p className="success" role="status">{message}</p>}
-  <form onSubmit={saveRate} className="form-grid" style={{marginBottom:22}}>
-   <div><label>Per-verification rate (INR)</label><input type="number" min="0" step="0.01" required value={rate} onChange={e=>setRate(e.target.value)}/></div>
-   <div style={{display:'flex',alignItems:'end'}}><button className="primary" disabled={busy}>{busy?'Saving...':'Save Rate'}</button></div>
-  </form>
-  <div className="panel-head"><div><h3>Generate invoices</h3><p className="muted">Each verification type in a Completed case with a Verifier completion timestamp counts separately.</p></div><input aria-label="Billing month" type="month" value={month} onChange={e=>setMonth(e.target.value)}/></div>
-  <div className="table-wrap"><table><thead><tr><th>Company</th><th>Completed Verification Types</th><th>Rate</th><th>Amount</th><th>Action</th></tr></thead><tbody>
-   {companies.map(company=>{const rows=completedCases.filter(c=>c.created_by===company.id&&c.status==='Completed'&&c.completed_at);const count=rows.reduce((sum,c)=>sum+verificationCount(c),0);const existing=currentInvoices.find(i=>i.company_id===company.id);return <tr key={company.id}><td>{company.company_name||company.full_name||company.email}</td><td>{count}</td><td>{money(rate)}</td><td>{money(count*Number(rate||0))}</td><td>{existing?<span className="muted">Invoice issued</span>:<button className="primary" disabled={busy||!count} onClick={()=>createInvoice(company)}>Generate Invoice</button>}</td></tr>})}
-  </tbody></table>{!companies.length&&<div className="empty">No Company accounts found.</div>}</div>
-  <h3 style={{marginTop:24}}>Invoice history</h3>
+  {isAdmin&&<>
+   <form onSubmit={saveRate} className="form-grid" style={{marginBottom:22}}>
+    <div><label>Per-verification rate (INR)</label><input type="number" min="0" step="0.01" required value={rate} onChange={e=>setRate(e.target.value)}/></div>
+    <div style={{display:'flex',alignItems:'end'}}><button className="primary" disabled={busy}>{busy?'Saving...':'Save Rate'}</button></div>
+   </form>
+   <div className="panel-head"><div><h3>Generate invoices</h3><p className="muted">Each verification type in a Completed case with a Verifier completion timestamp counts separately.</p></div><input aria-label="Billing month" type="month" value={month} onChange={e=>setMonth(e.target.value)}/></div>
+   <div className="table-wrap"><table><thead><tr><th>Company</th><th>Completed Verification Types</th><th>Rate</th><th>Amount</th><th>Action</th></tr></thead><tbody>
+    {companies.map(company=>{const rows=completedCases.filter(c=>c.created_by===company.id&&c.status==='Completed'&&c.completed_at);const count=rows.reduce((sum,c)=>sum+verificationCount(c),0);const existing=currentInvoices.find(i=>i.company_id===company.id);return <tr key={company.id}><td>{company.company_name||company.full_name||company.email}</td><td>{count}</td><td>{money(rate)}</td><td>{money(count*Number(rate||0))}</td><td>{existing?<span className="muted">Invoice issued</span>:<button type="button" className="primary" disabled={busy||!count} onClick={()=>createInvoice(company)}>Generate Invoice</button>}</td></tr>})}
+   </tbody></table>{!companies.length&&<div className="empty">No Company accounts found.</div>}</div>
+  </>}
+  {!isAdmin&&<div className="panel-head"><div><h3>Issued bills</h3><p className="muted">Only bills belonging to your signed-in Company account are shown.</p></div><input aria-label="Billing month" type="month" value={month} onChange={e=>setMonth(e.target.value)}/></div>}
+  <h3 style={{marginTop:24}}>{isAdmin?'Invoice history':'My Monthly Bills'}</h3>
   <div className="table-wrap"><table><thead><tr><th>Company</th><th>Month</th><th>Verification Types</th><th>Rate</th><th>Total</th><th>Payment</th><th>Actions</th></tr></thead><tbody>
-   {invoices.map(invoice=><tr key={invoice.id}><td>{invoice.company_name}</td><td>{monthLabel(invoice.billing_month)}</td><td>{invoice.completed_case_count}</td><td>{money(invoice.rate_per_case)}</td><td>{money(invoice.total_amount)}</td><td><span className={'status '+invoice.payment_status.toLowerCase()}>{invoice.payment_status}</span></td><td><div className="table-actions"><button className="secondary" onClick={()=>downloadInvoice(invoice)}>Download PDF</button><button disabled={busy} onClick={()=>setPaid(invoice,invoice.payment_status==='Paid'?'Unpaid':'Paid')}>{invoice.payment_status==='Paid'?'Mark Unpaid':'Mark Paid'}</button></div></td></tr>)}
+   {(isAdmin?invoices:invoices.filter(i=>i.billing_month===range.date)).map(invoice=><tr key={invoice.id}><td>{invoice.company_name}</td><td>{monthLabel(invoice.billing_month)}</td><td>{invoice.completed_case_count}</td><td>{money(invoice.rate_per_case)}</td><td>{money(invoice.total_amount)}</td><td><span className={'status '+invoice.payment_status.toLowerCase()}>{invoice.payment_status}</span></td><td><div className="table-actions"><button type="button" className="secondary" onClick={()=>downloadInvoice(invoice)}>Download PDF</button>{isAdmin&&<button type="button" disabled={busy} onClick={()=>setPaid(invoice,invoice.payment_status==='Paid'?'Unpaid':'Paid')}>{invoice.payment_status==='Paid'?'Mark Unpaid':'Mark Paid'}</button>}</div></td></tr>)}
   </tbody></table>{!invoices.length&&<div className="empty">No invoices have been issued yet.</div>}</div>
  </section>;
 }
