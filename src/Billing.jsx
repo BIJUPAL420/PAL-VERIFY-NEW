@@ -51,7 +51,7 @@ export default function Billing({db,profile}){
   const unitRate=Number(rate);
   if(!Number.isFinite(unitRate)||unitRate<0){setError('Set a valid per-verification rate first.');return}
   setBusy(true);setError('');setMessage('');
-  const payload={company_id:company.id,company_name:company.company_name||company.full_name||company.email,billing_month:range.date,completed_case_count:totalVerifications,rate_per_case:unitRate,total_amount:Number((totalVerifications*unitRate).toFixed(2)),case_ids:rows.map(c=>c.id)};
+  const payload={company_id:company.id,company_name:company.company_name||company.full_name||company.email,billing_month:range.date,completed_case_count:rows.length,verification_count:totalVerifications,rate_per_case:unitRate,total_amount:Number((totalVerifications*unitRate).toFixed(2)),case_ids:rows.map(c=>c.id)};
   const {error}=await db.from('company_invoices').insert(payload);
   if(error)setError(error.code==='23505'?'An invoice already exists for this company and month.': 'Invoice creation failed: '+error.message);
   else{setMessage('Invoice created for '+payload.company_name+'.');await load()}
@@ -72,13 +72,13 @@ export default function Billing({db,profile}){
   pdf.text('Billing month: '+monthLabel(date),15,56);
   pdf.text('Issued: '+new Date(invoice.issued_at).toLocaleString('en-IN'),15,64);
   pdf.line(15,72,195,72);
-  pdf.setFontSize(11);pdf.text('Total verification charges',15,84);
-  pdf.text(String(invoice.completed_case_count),150,84);
-  pdf.text('Rate per verification',15,94);pdf.text(money(invoice.rate_per_case),150,94);
-  pdf.line(15,101,195,101);
-  pdf.setFontSize(14);pdf.text('Total amount',15,113);pdf.text(money(invoice.total_amount),150,113);
-  pdf.setFontSize(10);pdf.text('Payment status: '+invoice.payment_status,15,126);
-  pdf.text('Each selected verification type submitted by the Verifier is counted as one charge.',15,140,{maxWidth:175});
+  pdf.setFontSize(11);pdf.text('Completed Cases',15,84);pdf.text(String(invoice.completed_case_count||0),150,84);
+  pdf.text('Verification Count',15,94);pdf.text(String(invoice.verification_count??invoice.completed_case_count??0),150,94);
+  pdf.text('Rate per verification',15,104);pdf.text(money(invoice.rate_per_case),150,104);
+  pdf.line(15,111,195,111);
+  pdf.setFontSize(14);pdf.text('Total amount',15,123);pdf.text(money(invoice.total_amount),150,123);
+  pdf.setFontSize(10);pdf.text('Payment status: '+invoice.payment_status,15,136);
+  pdf.text('Each selected verification type submitted by the Verifier is counted as one charge.',15,150,{maxWidth:175});
   pdf.save('PAL-VERIFY-Invoice-'+invoice.company_name.replace(/[^a-z0-9]+/gi,'-')+'-'+date+'.pdf');
  }
  const currentInvoices=invoices.filter(i=>i.billing_month===range.date);
@@ -97,8 +97,8 @@ export default function Billing({db,profile}){
   </>}
   {!isAdmin&&<div className="panel-head"><div><h3>Issued bills</h3><p className="muted">Only bills belonging to your signed-in Company account are shown.</p></div><input aria-label="Billing month" type="month" value={month} onChange={e=>setMonth(e.target.value)}/></div>}
   <h3 style={{marginTop:24}}>{isAdmin?'Invoice history':'My Monthly Bills'}</h3>
-  <div className="table-wrap"><table><thead><tr><th>Company</th><th>Month</th><th>Verification Count</th><th>Rate</th><th>Total</th><th>Payment</th><th>Actions</th></tr></thead><tbody>
-   {(isAdmin?invoices:invoices.filter(i=>i.billing_month===range.date)).map(invoice=><tr key={invoice.id}><td>{invoice.company_name}</td><td>{monthLabel(invoice.billing_month)}</td><td>{invoice.completed_case_count}</td><td>{money(invoice.rate_per_case)}</td><td>{money(invoice.total_amount)}</td><td><span className={'status '+invoice.payment_status.toLowerCase()}>{invoice.payment_status}</span></td><td><div className="table-actions"><button type="button" className="secondary" onClick={()=>downloadInvoice(invoice)}>Download PDF</button>{isAdmin&&<button type="button" disabled={busy} onClick={()=>setPaid(invoice,invoice.payment_status==='Paid'?'Unpaid':'Paid')}>{invoice.payment_status==='Paid'?'Mark Unpaid':'Mark Paid'}</button>}</div></td></tr>)}
+  <div className="table-wrap"><table><thead><tr><th>Company</th><th>Month</th><th>Completed Cases</th><th>Verification Count</th><th>Rate</th><th>Total</th><th>Payment</th><th>Actions</th></tr></thead><tbody>
+   {(isAdmin?invoices:invoices.filter(i=>i.billing_month===range.date)).map(invoice=><tr key={invoice.id}><td>{invoice.company_name}</td><td>{monthLabel(invoice.billing_month)}</td><td>{invoice.completed_case_count||0}</td><td>{invoice.verification_count??invoice.completed_case_count??0}</td><td>{money(invoice.rate_per_case)}</td><td>{money(invoice.total_amount)}</td><td><span className={'status '+invoice.payment_status.toLowerCase()}>{invoice.payment_status}</span></td><td><div className="table-actions"><button type="button" className="secondary" onClick={()=>downloadInvoice(invoice)}>Download PDF</button>{isAdmin&&<button type="button" disabled={busy} onClick={()=>setPaid(invoice,invoice.payment_status==='Paid'?'Unpaid':'Paid')}>{invoice.payment_status==='Paid'?'Mark Unpaid':'Mark Paid'}</button>}</div></td></tr>)}
   </tbody></table>{!invoices.length&&<div className="empty">No invoices have been issued yet.</div>}</div>
  </section>;
 }
