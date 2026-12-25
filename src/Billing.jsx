@@ -85,7 +85,7 @@ export default function Billing({db,profile}){
   pdf.setFont('helvetica','bold');pdf.setFontSize(15);pdf.text(String(invoice.company_name||'Company'),15,78,{maxWidth:105});
   pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(...muted);
   pdf.text('Billing period',130,67);pdf.text(monthLabel(date),195,74,{align:'right'});
-  pdf.text('Invoice ID',130,84);pdf.setTextColor(...ink);pdf.setFontSize(7.5);pdf.text(String(invoice.id||'—'),195,90,{align:'right',maxWidth:65});
+  pdf.text('Invoice No.',130,84);pdf.setTextColor(...ink);pdf.setFontSize(10);pdf.setFont('helvetica','bold');pdf.text(String(invoice.invoice_number??'—'),195,90,{align:'right'});
   pdf.setTextColor(...muted);pdf.setFontSize(9);pdf.text('Issue date',130,101);
   pdf.setTextColor(...ink);pdf.text(issued,195,107,{align:'right'});
   pdf.setDrawColor(220,228,237);pdf.line(15,116,195,116);
