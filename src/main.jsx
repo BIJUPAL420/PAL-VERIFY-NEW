@@ -472,26 +472,31 @@ function App(){
     const paths=Array.isArray(r.photo_paths)?r.photo_paths:[];
     if(paths.length){
      section('04. Visit Photos');
-     // Show each visit photo on its own full-width row so the images are large and clear.
-     const photoW=pageW-left-right,photoH=126;
-     for(let photoIndex=0;photoIndex<paths.length;photoIndex++){
+     // Keep the original two-column layout, with larger photo cards.
+     const photoGap=4,photoW=(pageW-left-right-photoGap)/2,photoH=108;
+     for(let photoIndex=0;photoIndex<paths.length;photoIndex+=2){
       ensureSpace(photoH+8);
-      const cardY=y,cardH=photoH+8;
-      pdf.setFillColor(...pale);pdf.setDrawColor(...line);pdf.roundedRect(left,cardY,photoW,cardH,1.5,1.5,'FD');
-      pdf.setTextColor(...ink);pdf.setFont('helvetica','bold');pdf.setFontSize(8);
-      pdf.text('VISIT PHOTO '+(photoIndex+1),left+4,cardY+6);
-      try{
-       const dataUrl=await imageToDataUrl(paths[photoIndex]);
-       const props=pdf.getImageProperties(dataUrl);
-       const maxW=photoW-12,maxH=photoH-8;
-       const scale=Math.min(maxW/props.width,maxH/props.height);
-       const imageW=props.width*scale,imageH=props.height*scale;
-       const imageX=left+(photoW-imageW)/2,imageY=cardY+10+(maxH-imageH)/2;
-       pdf.addImage(dataUrl,'JPEG',imageX,imageY,imageW,imageH,undefined,'FAST');
-      }catch(photoError){
-       console.error('PDF visit photo error:',photoError);
-       pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(8);
-       pdf.text('Photo could not be loaded',left+5,cardY+24,{maxWidth:photoW-10});
+      const rowPaths=paths.slice(photoIndex,photoIndex+2);
+      for(let column=0;column<rowPaths.length;column++){
+       const currentIndex=photoIndex+column;
+       const x=left+column*(photoW+photoGap);
+       const cardY=y,cardH=photoH+8;
+       pdf.setFillColor(...pale);pdf.setDrawColor(...line);pdf.roundedRect(x,cardY,photoW,cardH,1.5,1.5,'FD');
+       pdf.setTextColor(...ink);pdf.setFont('helvetica','bold');pdf.setFontSize(8);
+       pdf.text('VISIT PHOTO '+(currentIndex+1),x+3,cardY+5);
+       try{
+        const dataUrl=await imageToDataUrl(rowPaths[column]);
+        const props=pdf.getImageProperties(dataUrl);
+        const maxW=photoW-8,maxH=photoH-8;
+        const scale=Math.min(maxW/props.width,maxH/props.height);
+        const imageW=props.width*scale,imageH=props.height*scale;
+        const imageX=x+(photoW-imageW)/2,imageY=cardY+9+(maxH-imageH)/2;
+        pdf.addImage(dataUrl,'JPEG',imageX,imageY,imageW,imageH,undefined,'FAST');
+       }catch(photoError){
+        console.error('PDF visit photo error:',photoError);
+        pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(7);
+        pdf.text('Photo could not be loaded',x+3,cardY+20,{maxWidth:photoW-6});
+       }
       }
       y+=photoH+10;
      }
