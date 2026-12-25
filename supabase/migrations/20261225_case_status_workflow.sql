@@ -1,3 +1,18 @@
+-- PAL VERIFY case status workflow (self-contained status constraint)
+-- Keep existing statuses and permit the verifier handoff state.
+ALTER TABLE public.cases
+  DROP CONSTRAINT IF EXISTS cases_status_check;
+
+ALTER TABLE public.cases
+  ADD CONSTRAINT cases_status_check
+  CHECK (status = ANY (ARRAY[
+    'Pending'::text,
+    'In Progress'::text,
+    'Examin Complete'::text,
+    'Completed'::text,
+    'Rejected'::text
+  ]));
+
 -- PAL VERIFY case status workflow:
 -- Pending -> In Progress when assigned Verifier opens examination
 -- In Progress -> Examin Complete when Verifier submits report
