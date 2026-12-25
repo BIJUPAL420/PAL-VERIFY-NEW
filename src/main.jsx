@@ -116,7 +116,26 @@ function App(){
  }
  function openVerifierAssignment(c){setError('');setAssignTarget(c);setSelectedVerifierId(c.verifier_id||'')}
  async function saveVerifierAssignment(){if(!assignTarget)return;if(!selectedVerifierId){setError('Please select a Verifier.');return}setLoading(true);setError('');try{const verifier=users.find(u=>u.id===selectedVerifierId&&u.role==='verifier');if(!verifier)throw new Error('This Verifier is not in your company list. Refresh and try again.');const{data,error}=await db.from('cases').update({verifier_id:selectedVerifierId}).eq('id',assignTarget.id).eq('supervisor_id',session.user.id).select('id,verifier_id').single();if(error)throw error;if(!data)throw new Error('Case assignment was not confirmed.');setAssignTarget(null);setSelectedVerifierId('');await loadData()}catch(err){setError('Could not assign Verifier: '+(err?.message||String(err)))}finally{setLoading(false)}}
- async function removeCase(id){if(!confirm('Delete this verification case?'))return;const{error}=await db.from('cases').delete().eq('id',id);if(error)setError(error.message);else loadData()}
+ async function removeCase(id){
+  if(String(profile?.role||'').toLowerCase()!=='admin'){setError('Only Admin can delete a case.');return}
+  if(!confirm('Delete this case, its Field Reports, review details and all related photos? This cannot be undone.'))return;
+  setLoading(true);setError('');
+  try{
+   const{data:caseRow,error:caseReadError}=await db.from('cases').select('id,case_photo_paths,employee_photo_path').eq('id',id).single();
+   if(caseReadError)throw caseReadError;
+   const{data:reports,error:reportReadError}=await db.from('field_reports').select('id,photo_paths').eq('case_id',id);
+   if(reportReadError)throw reportReadError;
+   const casePaths=[...(caseRow.case_photo_paths||[]),...(caseRow.employee_photo_path?[caseRow.employee_photo_path]:[])];
+   const reportPaths=(reports||[]).flatMap(r=>Array.isArray(r.photo_paths)?r.photo_paths:[]);
+   if(casePaths.length){const{error}=await db.storage.from('case-photos').remove([...new Set(casePaths)]);if(error)throw new Error('Case photo deletion failed: '+error.message)}
+   if(reportPaths.length){const{error}=await db.storage.from('field-report-photos').remove([...new Set(reportPaths)]);if(error)throw new Error('Report photo deletion failed: '+error.message)}
+   const{error:deleteError}=await db.from('cases').delete().eq('id',id);
+   if(deleteError)throw deleteError;
+   await loadData();
+   setError('Case, linked reports and related photos deleted successfully.');
+  }catch(err){setError('Case delete failed: '+(err?.message||String(err)))}
+  finally{setLoading(false)}
+ }
  async function changeStatus(c,status){const{error}=await db.from('cases').update({status}).eq('id',c.id);if(error)setError(error.message);else loadData()}
  async function openFieldReport(c){if(String(c.status||'').toLowerCase()==='completed'){setError('This case has already been submitted and completed.');return}setFieldReportMessage('');setSelectedReportCase(c);setSelectedCasePhotoUrls([]);setEmployeePhotoUrl('');setReportFields({});setReportRemarks('');setReportPhotos([]);if(c.employee_photo_path){const{data,error}=await db.storage.from('case-photos').createSignedUrl(c.employee_photo_path,3600);if(!error)setEmployeePhotoUrl(data?.signedUrl||'')}const paths=c.case_photo_paths||[];if(paths.length){const{data,error}=await db.storage.from('case-photos').createSignedUrls(paths,3600);if(!error)setSelectedCasePhotoUrls((data||[]).map(x=>x.signedUrl).filter(Boolean));else console.error('Case photo load error:',error)}}
  async function loadFieldReports(){setLoading(true);setError('');const{data,error}=await db.from('field_reports').select('*').order('submitted_at',{ascending:false});if(error)setError(error.message);else{const reports=await Promise.all((data||[]).map(async report=>{const paths=report.photo_paths||[];const signed=paths.length?await db.storage.from('field-report-photos').createSignedUrls(paths,3600):{data:[]};return {...report,photo_urls:(signed.data||[]).map(x=>x.signedUrl).filter(Boolean)}}));setFieldReports(reports)}setLoading(false)}
