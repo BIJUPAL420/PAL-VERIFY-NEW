@@ -29,10 +29,10 @@ export default function Billing({db,profile}){
    db.from('profiles').select('id,full_name,email,company_name').eq('role','company').order('company_name'),
    db.from('company_invoices').select('*').order('billing_month',{ascending:false}).order('issued_at',{ascending:false}),
    db.from('billing_settings').select('per_case_rate').eq('id',1).maybeSingle(),
-   db.from('cases').select('id,case_number,customer_name,created_by,status,completed_at,type,verification_types').eq('status','Completed').gte('completed_at',range.start).lt('completed_at',range.end)
+   db.from('cases').select('id,case_number,customer_name,created_by,status,completed_at,type,verification_types,field_reports(submitted_at)').eq('status','Completed')
   ]);
   if(p.error||i.error||s.error||c.error){setError([p.error,i.error,s.error,c.error].filter(Boolean).map(x=>x.message).join(' · '));return}
-  setCompanies(p.data||[]);setInvoices(i.data||[]);setRate(String(s.data?.per_case_rate??0));setCompletedCases(c.data||[]);
+  const inMonth=(c.data||[]).filter(row=>{const reportDates=(row.field_reports||[]).map(r=>r.submitted_at).filter(Boolean).sort();const completedAt=row.completed_at||reportDates[reportDates.length-1]||null;if(!completedAt)return false;const stamp=new Date(completedAt).getTime();return stamp>=new Date(range.start).getTime()&&stamp<new Date(range.end).getTime()});setCompanies(p.data||[]);setInvoices(i.data||[]);setRate(String(s.data?.per_case_rate??0));setCompletedCases(inMonth);
  }
  useEffect(()=>{load()},[month,profile?.id,profile?.role]);
 
@@ -45,7 +45,7 @@ export default function Billing({db,profile}){
   setBusy(false);
  }
  async function createInvoice(company){
-  const rows=completedCases.filter(c=>c.created_by===company.id&&c.status==='Completed'&&c.completed_at);
+  const rows=completedCases.filter(c=>c.created_by===company.id&&c.status==='Completed');
   const totalVerifications=rows.reduce((sum,c)=>sum+verificationCount(c),0);
   if(!totalVerifications){setError('No completed verification types found for '+(company.company_name||company.full_name||company.email)+' in '+monthLabel(range.date)+'.');return}
   const unitRate=Number(rate);
