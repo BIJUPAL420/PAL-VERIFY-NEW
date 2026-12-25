@@ -194,7 +194,7 @@ function App(){
   if(profile?.role==='supervisor'&&reviewCase?.supervisor_id!==session?.user?.id){setError('Only the Supervisor who assigned this case can review it.');return}
   setLoading(true);setError('');
   let updateQuery=db.from('field_reports').update({final_status:finalStatus.trim(),supervisor_remarks:supervisorRemarks,reviewed_by:session.user.id,reviewed_at:new Date().toISOString()});
-  if(selectedViewReport.id)updateQuery=updateQuery.eq('id',selectedViewReport.id);
+  if(selectedViewReport.report_id||selectedViewReport.id)updateQuery=updateQuery.eq(selectedViewReport.report_id?'report_id':'id',selectedViewReport.report_id||selectedViewReport.id);
   else updateQuery=updateQuery.eq('case_id',selectedViewReport.case_id).eq('verifier_id',selectedViewReport.verifier_id).eq('submitted_at',selectedViewReport.submitted_at);
   const{error}=await updateQuery;
   if(error){setError('Could not save Supervisor review: '+error.message);setLoading(false);return}
