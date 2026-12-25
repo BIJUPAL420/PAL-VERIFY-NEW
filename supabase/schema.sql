@@ -367,3 +367,30 @@ where case_number is not null and btrim(case_number) <> '';
 
 -- Store the short product code entered beside the automatic company name.
 alter table public.cases add column if not exists product_code text;
+
+
+-- Reserve the next Case Number as soon as the New Case form opens.
+create or replace function public.reserve_case_number()
+returns text
+language sql
+security definer
+set search_path = public
+as $$
+  select 'PV' || lpad(nextval('public.pal_case_number_seq')::text, 5, '0');
+$$;
+revoke all on function public.reserve_case_number() from public;
+grant execute on function public.reserve_case_number() to authenticated;
+
+-- Keep the same PV00001 format for any case created without a pre-reserved number.
+create or replace function public.set_case_number()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  if new.case_number is null or btrim(new.case_number) = '' then
+    new.case_number := 'PV' || lpad(nextval('public.pal_case_number_seq')::text, 5, '0');
+  end if;
+  return new;
+end;
+$$;
