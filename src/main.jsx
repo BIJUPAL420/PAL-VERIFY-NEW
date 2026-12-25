@@ -246,42 +246,76 @@ function App(){
   pdf.save('PAL-VERIFY-ID-CARD.pdf');
  }
  function exportPDF(){const pdf=new jsPDF();pdf.setFontSize(18);pdf.text('PAL VERIFY - CASE REPORT',14,18);pdf.setFontSize(9);pdf.text(new Date().toLocaleString(),14,25);let y=35;visible.forEach((c,i)=>{const line=[c.case_number||'-',c.customer_name||'-',c.type,c.status].join(' | ');pdf.text(line.slice(0,110),14,y);y+=7;if(y>280){pdf.addPage();y=18}});pdf.save('pal-verify-report.pdf')}
- function downloadCustomerReportsPDF(customerName){
+ async function downloadCustomerReportsPDF(customerName){
   const reports=fieldReports.filter(r=>(cases.find(c=>c.id===r.case_id)?.customer_name||'Unknown Customer')===customerName);
   if(!reports.length){setError('No field reports found for this customer.');return}
-  const pdf=new jsPDF();let y=18;
-  const addLine=(label,value)=>{
-   const lines=pdf.splitTextToSize(String(value??'—'),180);
-   const needed=lines.length*5+7;
-   if(y+needed>280){pdf.addPage();y=18}
-   pdf.setFont('helvetica','bold');pdf.text(String(label),14,y);y+=5;
-   pdf.setFont('helvetica','normal');pdf.text(lines,14,y);y+=lines.length*5+3;
-  };
-  pdf.setFontSize(16);pdf.setFont('helvetica','bold');pdf.text('PAL VERIFY - FIELD VERIFICATION REPORT',14,y);y+=10;
-  pdf.setFontSize(10);
-  addLine('Customer Name',customerName);
-  addLine('Total Field Reports',reports.length);
-  reports.forEach((r,index)=>{
-   if(index>0){pdf.addPage();y=18}
-   const c=cases.find(x=>x.id===r.case_id)||{};
-   const v=users.find(x=>x.id===r.verifier_id)||{};
-   pdf.setFontSize(13);pdf.setFont('helvetica','bold');pdf.text('Field Report '+(index+1),14,y);y+=9;pdf.setFontSize(10);
-   addLine('Case Number',c.case_number||r.case_id);
-   addLine('Customer Name',c.customer_name||customerName);
-   addLine('Phone',c.phone||'—');
-   addLine('Verification Type',c.type||'—');
-   addLine('Address / Location',c.address||'—');
-   addLine('Case Status',c.status||'—');
-   addLine('Verifier Name',v.full_name||v.email||r.verifier_id||'—');
-   addLine('Submitted At',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—');
-   addLine('Findings','');
-   const findings=r.findings&&typeof r.findings==='object'?Object.entries(r.findings):[];
-   if(findings.length){findings.forEach(([key,value])=>addLine(key.replace(/_/g,' '),value||'—'))}
-   else addLine('Details','No additional findings recorded.');
-   addLine('Remarks',r.remarks||'—');
-  });
-  const safeName=customerName.replace(/[^a-z0-9-_]/gi,'_').replace(/_+/g,'_');
-  pdf.save('PAL-VERIFY-'+(safeName||'Customer')+'-Field-Reports.pdf');
+  setLoading(true);setError('');
+  try{
+   const pdf=new jsPDF();let y=18;
+   const addLine=(label,value)=>{
+    const lines=pdf.splitTextToSize(String(value??'—'),180);
+    const needed=lines.length*5+7;
+    if(y+needed>280){pdf.addPage();y=18}
+    pdf.setFont('helvetica','bold');pdf.text(String(label),14,y);y+=5;
+    pdf.setFont('helvetica','normal');pdf.text(lines,14,y);y+=lines.length*5+3;
+   };
+   const imageToDataUrl=async(url)=>{
+    const response=await fetch(url);
+    if(!response.ok)throw new Error('Image download failed');
+    const blob=await response.blob();
+    return await new Promise((resolve,reject)=>{
+     const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);
+    });
+   };
+   pdf.setFontSize(16);pdf.setFont('helvetica','bold');pdf.text('PAL VERIFY - FIELD VERIFICATION REPORT',14,y);y+=10;
+   pdf.setFontSize(10);
+   addLine('Customer Name',customerName);
+   addLine('Total Field Reports',reports.length);
+   for(let index=0;index<reports.length;index++){
+    const r=reports[index];
+    if(index>0){pdf.addPage();y=18}
+    const c=cases.find(x=>x.id===r.case_id)||{};
+    const v=users.find(x=>x.id===r.verifier_id)||{};
+    pdf.setFontSize(13);pdf.setFont('helvetica','bold');pdf.text('Field Report '+(index+1),14,y);y+=9;pdf.setFontSize(10);
+    addLine('Case Number',c.case_number||r.case_id);
+    addLine('Customer Name',c.customer_name||customerName);
+    addLine('Phone',c.phone||'—');
+    addLine('Verification Type',c.type||'—');
+    addLine('Address / Location',c.address||'—');
+    addLine('Case Status',c.status||'—');
+    addLine('Verifier Name',v.full_name||v.email||r.verifier_id||'—');
+    addLine('Submitted At',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—');
+    addLine('Findings','');
+    const findings=r.findings&&typeof r.findings==='object'?Object.entries(r.findings):[];
+    if(findings.length){findings.forEach(([key,value])=>addLine(key.replace(/_/g,' '),value||'—'))}
+    else addLine('Details','No additional findings recorded.');
+    addLine('Remarks',r.remarks||'—');
+    const paths=Array.isArray(r.photo_paths)?r.photo_paths:[];
+    if(paths.length){
+     addLine('Visit Photos',paths.length+' photo(s)');
+     const signed=await db.storage.from('field-report-photos').createSignedUrls(paths,3600);
+     if(signed.error){addLine('Photo status','Could not load photos: '+signed.error.message)}
+     else{
+      for(let photoIndex=0;photoIndex<signed.data.length;photoIndex++){
+       const photoUrl=signed.data[photoIndex]?.signedUrl;
+       if(!photoUrl){addLine('Photo '+(photoIndex+1),'Photo URL unavailable.');continue}
+       try{
+        const dataUrl=await imageToDataUrl(photoUrl);
+        const props=pdf.getImageProperties(dataUrl);
+        const scale=Math.min(180/props.width,105/props.height);
+        const w=props.width*scale,h=props.height*scale;
+        if(y+h+12>280){pdf.addPage();y=18}
+        pdf.setFont('helvetica','bold');pdf.text('Visit Photo '+(photoIndex+1),14,y);y+=5;
+        pdf.addImage(dataUrl,'JPEG',14,y,w,h);y+=h+7;
+       }catch(photoError){addLine('Photo '+(photoIndex+1),'Could not embed this photo in PDF.')}
+      }
+     }
+    }
+   }
+   const safeName=customerName.replace(/[^a-z0-9-_]/gi,'_').replace(/_+/g,'_');
+   pdf.save('PAL-VERIFY-'+(safeName||'Customer')+'-Field-Reports.pdf');
+  }catch(err){setError('Could not generate PDF: '+(err?.message||String(err)))}
+  finally{setLoading(false)}
  }
  if(!authReady)return <main className="auth"><section className="auth-card"><div className="brand">PAL VERIFY</div><p className="muted">Restoring your secure login session...</p></section></main>;
  if(!db)return <div className="setup"><div className="brand big"><img className="logo-img" src={import.meta.env.BASE_URL+"pal-verify-logo.svg"} alt="PAL VERIFY Eagle Logo"/> PAL VERIFY</div><h1>Connect your Supabase project</h1><p>The app source is ready. Add your Supabase URL and anon/publishable key in GitHub repository secrets or deployment environment variables.</p><code>VITE_SUPABASE_URL</code><code>VITE_SUPABASE_ANON_KEY</code><p>Then run the SQL in <b>supabase/schema.sql</b> once in Supabase SQL Editor.</p></div>;
