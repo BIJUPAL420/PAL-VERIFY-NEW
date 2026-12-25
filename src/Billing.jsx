@@ -64,22 +64,62 @@ export default function Billing({db,profile}){
   setBusy(false);
  }
  function downloadInvoice(invoice){
-  const pdf=new jsPDF();const date=invoice.billing_month;
-  pdf.setFontSize(20);pdf.text('PAL VERIFY',15,18);
-  pdf.setFontSize(14);pdf.text('MONTHLY COMPANY INVOICE',15,29);
-  pdf.setFontSize(10);pdf.text('Invoice ID: '+invoice.id,15,40);
-  pdf.text('Company: '+invoice.company_name,15,48);
-  pdf.text('Billing month: '+monthLabel(date),15,56);
-  pdf.text('Issued: '+new Date(invoice.issued_at).toLocaleString('en-IN'),15,64);
-  pdf.line(15,72,195,72);
-  pdf.setFontSize(11);pdf.text('Completed Cases',15,84);pdf.text(String(invoice.completed_case_count||0),150,84);
-  pdf.text('Verification Count',15,94);pdf.text(String(invoice.verification_count??invoice.completed_case_count??0),150,94);
-  pdf.text('Rate per verification',15,104);pdf.text(money(invoice.rate_per_case),150,104);
-  pdf.line(15,111,195,111);
-  pdf.setFontSize(14);pdf.text('Total amount',15,123);pdf.text(money(invoice.total_amount),150,123);
-  pdf.setFontSize(10);pdf.text('Payment status: '+invoice.payment_status,15,136);
-  pdf.text('Each selected verification type submitted by the Verifier is counted as one charge.',15,150,{maxWidth:175});
-  pdf.save('PAL-VERIFY-Invoice-'+invoice.company_name.replace(/[^a-z0-9]+/gi,'-')+'-'+date+'.pdf');
+  const pdf=new jsPDF();
+  const date=invoice.billing_month;
+  const pageW=210;
+  const navy=[18,38,70], blue=[27,91,150], pale=[239,245,251], ink=[37,48,63], muted=[105,117,132], green=[24,132,91];
+  const completed=Number(invoice.completed_case_count||0);
+  const verifications=Number(invoice.verification_count??invoice.completed_case_count??0);
+  const rateValue=Number(invoice.rate_per_case||0);
+  const total=Number(invoice.total_amount||0);
+  const issued=invoice.issued_at?new Date(invoice.issued_at).toLocaleString('en-IN'):'—';
+  // Premium navy header with a clean invoice identity block.
+  pdf.setFillColor(...navy);pdf.rect(0,0,pageW,54,'F');
+  pdf.setFillColor(...blue);pdf.rect(0,49,pageW,5,'F');
+  pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(23);pdf.text('PAL VERIFY',15,22);
+  pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.text('FIELD VERIFICATION SERVICES',15,30);
+  pdf.setFont('helvetica','bold');pdf.setFontSize(16);pdf.text('TAX / SERVICE INVOICE',195,22,{align:'right'});
+  pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.text('MONTHLY BILLING STATEMENT',195,30,{align:'right'});
+  // Invoice and customer details.
+  pdf.setTextColor(...ink);pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.text('BILL TO',15,68);
+  pdf.setFont('helvetica','bold');pdf.setFontSize(15);pdf.text(String(invoice.company_name||'Company'),15,78,{maxWidth:105});
+  pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(...muted);
+  pdf.text('Billing period',130,67);pdf.text(monthLabel(date),195,74,{align:'right'});
+  pdf.text('Invoice ID',130,84);pdf.setTextColor(...ink);pdf.setFontSize(7.5);pdf.text(String(invoice.id||'—'),195,90,{align:'right',maxWidth:65});
+  pdf.setTextColor(...muted);pdf.setFontSize(9);pdf.text('Issue date',130,101);
+  pdf.setTextColor(...ink);pdf.text(issued,195,107,{align:'right'});
+  pdf.setDrawColor(220,228,237);pdf.line(15,116,195,116);
+  // Two clear activity metrics.
+  pdf.setFillColor(...pale);pdf.roundedRect(15,126,86,30,3,3,'F');
+  pdf.setFillColor(246,249,252);pdf.roundedRect(109,126,86,30,3,3,'F');
+  pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(8);
+  pdf.text('COMPLETED CASES',22,136);pdf.text('VERIFICATION COUNT',116,136);
+  pdf.setTextColor(...navy);pdf.setFontSize(19);pdf.text(String(completed),22,149);pdf.text(String(verifications),116,149);
+  // Itemized billing row.
+  pdf.setFillColor(...navy);pdf.roundedRect(15,169,180,12,2,2,'F');
+  pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(8);
+  pdf.text('DESCRIPTION',21,177);pdf.text('QTY',127,177,{align:'right'});pdf.text('RATE',158,177,{align:'right'});pdf.text('AMOUNT',189,177,{align:'right'});
+  pdf.setFillColor(250,252,254);pdf.rect(15,181,180,20,'F');
+  pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(9);
+  pdf.text('Verification service charges',21,193);pdf.text(String(verifications),127,193,{align:'right'});
+  pdf.text(money(rateValue),158,193,{align:'right'});pdf.text(money(total),189,193,{align:'right'});
+  pdf.setDrawColor(220,228,237);pdf.line(15,202,195,202);
+  // Amount due panel.
+  pdf.setFillColor(...pale);pdf.roundedRect(112,213,83,34,3,3,'F');
+  pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text('TOTAL AMOUNT',119,224);
+  pdf.setTextColor(...navy);pdf.setFontSize(17);pdf.text(money(total),188,240,{align:'right'});
+  // Payment status stamp.
+  const paid=String(invoice.payment_status||'Unpaid').toLowerCase()==='paid';
+  pdf.setDrawColor(...(paid?green:[190,115,32]));pdf.setTextColor(...(paid?green:[170,101,24]));
+  pdf.roundedRect(15,218,78,17,3,3,'S');pdf.setFont('helvetica','bold');pdf.setFontSize(10);
+  pdf.text(paid?'PAID':'PAYMENT DUE',54,229,{align:'center'});
+  pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(8);
+  pdf.text('Billing basis: each selected verification type is charged separately.',15,263,{maxWidth:180});
+  pdf.text('Please contact PAL VERIFY for any billing clarification.',15,270,{maxWidth:180});
+  pdf.setDrawColor(220,228,237);pdf.line(15,282,195,282);
+  pdf.setTextColor(...muted);pdf.setFontSize(8);pdf.text('Thank you for working with PAL VERIFY.',15,290);
+  pdf.setFont('helvetica','bold');pdf.text('PAL VERIFY  |  MONTHLY BILLING',195,290,{align:'right'});
+  pdf.save('PAL-VERIFY-Invoice-'+String(invoice.company_name||'Company').replace(/[^a-z0-9]+/gi,'-')+'-'+date+'.pdf');
  }
  const currentInvoices=invoices.filter(i=>i.billing_month===range.date);
  return <section className="panel">
