@@ -315,3 +315,7 @@ for each row execute function public.set_case_number();
 create unique index if not exists cases_case_number_unique
 on public.cases (case_number)
 where case_number is not null and btrim(case_number) <> '';
+
+
+-- Store the short product code entered beside the automatic company name.
+alter table public.cases add column if not exists product_code text;
