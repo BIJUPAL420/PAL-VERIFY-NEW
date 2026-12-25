@@ -2,7 +2,8 @@ import React,{useEffect,useMemo,useState} from 'react';
 import {jsPDF} from 'jspdf';
 
 const money=value=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(Number(value||0));
-const monthLabel=value=>new Date(value+'T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});\nconst verificationCount=c=>(Array.isArray(c.verification_types)&&c.verification_types.length?c.verification_types:[c.type].filter(Boolean)).length;
+const monthLabel=value=>new Date(value+'T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+const verificationCount=c=>(Array.isArray(c.verification_types)&&c.verification_types.length?c.verification_types:[c.type].filter(Boolean)).length;
 
 export default function Billing({db}){
  const [companies,setCompanies]=useState([]);
@@ -39,7 +40,8 @@ export default function Billing({db}){
  }
  async function createInvoice(company){
   const rows=completedCases.filter(c=>c.created_by===company.id&&c.status==='Completed'&&c.completed_at);
-  const totalVerifications=rows.reduce((sum,c)=>sum+verificationCount(c),0);\n  if(!totalVerifications){setError('No completed verification types found for '+(company.company_name||company.full_name||company.email)+' in '+monthLabel(range.date)+'.');return}
+  const totalVerifications=rows.reduce((sum,c)=>sum+verificationCount(c),0);
+  if(!totalVerifications){setError('No completed verification types found for '+(company.company_name||company.full_name||company.email)+' in '+monthLabel(range.date)+'.');return}
   const unitRate=Number(rate);
   if(!Number.isFinite(unitRate)||unitRate<0){setError('Set a valid per-verification rate first.');return}
   setBusy(true);setError('');setMessage('');
