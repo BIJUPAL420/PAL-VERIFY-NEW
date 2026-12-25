@@ -92,7 +92,7 @@ function App(){
   }catch(err){setError('Could not save case: '+(err?.message||String(err)))}
   finally{setLoading(false)}
  }
- async function openCaseForm(c=null){
+ async async function openCaseForm(c=null){
   if(c&&profile?.role!=='admin'){setError('Only Admin can edit a saved case.');return}
   let next=c?{...c,product_name:c.product_name||profile?.company_name||'',product_code:c.product_code||'',verification_types:c.verification_types?.length?c.verification_types:[c.type].filter(Boolean),verification_details:c.verification_details||{},triage:c.triage||'',case_photo_paths:c.case_photo_paths||[]} :{case_number:'',product_name:profile?.company_name||profile?.full_name||'',product_code:'',customer_name:'',phone:'',type:'',verification_types:[],verification_details:{},address:'',notes:'',triage:'',case_photo_paths:[],status:'Pending',supervisor_id:'',verifier_id:''};
   if(!c){const{data:numberData,error:numberError}=await db.rpc('reserve_case_number');if(numberError)throw new Error('Could not generate Case Number: '+numberError.message);next={...next,case_number:numberData};}
