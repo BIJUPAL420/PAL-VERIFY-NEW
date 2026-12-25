@@ -15,6 +15,7 @@ export default function Billing({db,profile}){
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState('');
  const [error,setError]=useState('');
+ const [selectedCaseIds,setSelectedCaseIds]=useState([]);
  const range=useMemo(()=>{const [y,m]=month.split('-').map(Number);const start=new Date(y,m-1,1);const end=new Date(y,m,1);return {start:start.toISOString(),end:end.toISOString(),date:y+'-'+String(m).padStart(2,'0')+'-01'}},[month]);
 
  async function load(){
@@ -34,7 +35,7 @@ export default function Billing({db,profile}){
   if(p.error||i.error||s.error||c.error){setError([p.error,i.error,s.error,c.error].filter(Boolean).map(x=>x.message).join(' · '));return}
   const inMonth=(c.data||[]).filter(row=>{const reportDates=(row.field_reports||[]).map(r=>r.submitted_at).filter(Boolean).sort();const completedAt=row.completed_at||reportDates[reportDates.length-1]||row.created_at||null;if(!completedAt)return false;const stamp=new Date(completedAt).getTime();return stamp>=new Date(range.start).getTime()&&stamp<new Date(range.end).getTime()});setCompanies(p.data||[]);setInvoices(i.data||[]);setRate(String(s.data?.per_case_rate??0));setCompletedCases(inMonth);
  }
- useEffect(()=>{load()},[month,profile?.id,profile?.role]);
+ useEffect(()=>{setSelectedCaseIds([]);load()},[month,profile?.id,profile?.role]);
 
  async function saveRate(e){
   e.preventDefault();const value=Number(rate);
@@ -55,6 +56,24 @@ export default function Billing({db,profile}){
   const {error}=await db.from('company_invoices').insert(payload);
   if(error)setError(error.code==='23505'?'An invoice already exists for this company and month.': 'Invoice creation failed: '+error.message);
   else{setMessage('Invoice created for '+payload.company_name+'.');await load()}
+  setBusy(false);
+ }
+ async function createSelectedInvoice(){
+  const rows=completedCases.filter(c=>selectedCaseIds.includes(c.id));
+  if(!rows.length){setError('Select at least one completed case.');return}
+  const companyIds=[...new Set(rows.map(c=>c.created_by).filter(Boolean))];
+  if(companyIds.length!==1||rows.some(c=>!c.created_by)){setError('Select cases from one Company only.');return}
+  const company=companies.find(c=>c.id===companyIds[0]);
+  if(!company){setError('Could not identify the selected Company.');return}
+  if(currentInvoices.some(i=>i.company_id===company.id)){setError('An invoice already exists for this Company and month.');return}
+  const totalVerifications=rows.reduce((sum,c)=>sum+verificationCount(c),0);const unitRate=Number(rate);
+  if(!totalVerifications){setError('The selected cases have no verification types.');return}
+  if(!Number.isFinite(unitRate)||unitRate<0){setError('Set a valid per-verification rate first.');return}
+  setBusy(true);setError('');setMessage('');
+  const payload={company_id:company.id,company_name:company.company_name||company.full_name||company.email,billing_month:range.date,completed_case_count:rows.length,verification_count:totalVerifications,rate_per_case:unitRate,total_amount:Number((totalVerifications*unitRate).toFixed(2)),case_ids:rows.map(c=>c.id)};
+  const {error}=await db.from('company_invoices').insert(payload);
+  if(error)setError(error.code==='23505'?'An invoice already exists for this Company and month.':'Invoice creation failed: '+error.message);
+  else{setMessage('One monthly invoice created for '+payload.company_name+' with '+rows.length+' selected cases.');setSelectedCaseIds([]);await load()}
   setBusy(false);
  }
  async function setPaid(invoice,status){
@@ -131,6 +150,10 @@ export default function Billing({db,profile}){
     <div style={{display:'flex',alignItems:'end'}}><button className="primary" disabled={busy}>{busy?'Saving...':'Save Rate'}</button></div>
    </form>
    <div className="panel-head"><div><h3>Generate invoices</h3><p className="muted">Each selected Verification Type counts as one charge after the Verifier submits the case.</p></div><input aria-label="Billing month" type="month" value={month} onChange={e=>setMonth(e.target.value)}/></div>
+   <div className="panel-head" style={{marginTop:18}}><div><h3>Select cases for one invoice</h3><p className="muted">Choose completed cases from one Company. All selected cases will be combined into one monthly invoice.</p></div><button type="button" className="primary" disabled={busy||selectedCaseIds.length===0} onClick={createSelectedInvoice}>Generate One Invoice ({selectedCaseIds.length})</button></div>
+   <div className="table-wrap"><table><thead><tr><th>Select</th><th>Case No.</th><th>Customer</th><th>Company</th><th>Verification Types</th><th>Charges</th></tr></thead><tbody>
+    {completedCases.map(c=>{const owner=companies.find(x=>x.id===c.created_by);const selected=selectedCaseIds.includes(c.id);const selectedOwner=completedCases.find(x=>selectedCaseIds.includes(x.id))?.created_by;const types=Array.isArray(c.verification_types)&&c.verification_types.length?c.verification_types:[c.type].filter(Boolean);return <tr key={c.id}><td><input type="checkbox" aria-label={'Select case '+(c.case_number||c.id)} checked={selected} disabled={Boolean(selectedOwner&&selectedOwner!==c.created_by)||currentInvoices.some(i=>i.company_id===c.created_by)} onChange={e=>setSelectedCaseIds(prev=>e.target.checked?[...prev,c.id]:prev.filter(id=>id!==c.id))}/></td><td>{c.case_number||c.id}</td><td>{c.customer_name||'—'}</td><td>{owner?.company_name||owner?.full_name||owner?.email||'—'}</td><td>{types.join(', ')||'—'}</td><td>{verificationCount(c)}</td></tr>})}
+   </tbody></table>{!completedCases.length&&<div className="empty">No completed cases are available for this month.</div>}</div>
    <div className="table-wrap"><table><thead><tr><th>Company</th><th>Completed Cases</th><th>Verification Count</th><th>Rate</th><th>Amount</th><th>Action</th></tr></thead><tbody>
     {companies.map(company=>{const rows=completedCases.filter(c=>c.created_by===company.id&&c.status==='Completed');const count=rows.reduce((sum,c)=>sum+verificationCount(c),0);const existing=currentInvoices.find(i=>i.company_id===company.id);return <tr key={company.id}><td>{company.company_name||company.full_name||company.email}</td><td>{rows.length}</td><td>{count}</td><td>{money(rate)}</td><td>{money(count*Number(rate||0))}</td><td>{existing?<span className="muted">Invoice issued</span>:<button type="button" className="primary" disabled={busy} onClick={()=>createInvoice(company)}>Generate Invoice</button>}</td></tr>})}
    </tbody></table>{!companies.length&&<div className="empty">No Company accounts found.</div>}</div>
