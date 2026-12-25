@@ -472,8 +472,8 @@ function App(){
     const paths=Array.isArray(r.photo_paths)?r.photo_paths:[];
     if(paths.length){
      section('04. Visit Photos');
-     // Keep the original two-column layout, with larger photo cards.
-     const photoGap=4,photoW=(pageW-left-right-photoGap)/2,photoH=108;
+     // Keep the original two-column layout and make each photo substantially larger.
+     const photoGap=4,photoW=(pageW-left-right-photoGap)/2,photoH=150;
      for(let photoIndex=0;photoIndex<paths.length;photoIndex+=2){
       ensureSpace(photoH+8);
       const rowPaths=paths.slice(photoIndex,photoIndex+2);
