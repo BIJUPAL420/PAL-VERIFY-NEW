@@ -300,7 +300,7 @@ set search_path = public
 as $$
 begin
   if new.case_number is null or btrim(new.case_number) = '' then
-    new.case_number := 'PAL-' || to_char(current_date, 'YYYY') || '-' ||
+    new.case_number := 'PV-' ||
       lpad(nextval('public.pal_case_number_seq')::text, 6, '0');
   end if;
   return new;
