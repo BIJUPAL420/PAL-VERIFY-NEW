@@ -29,10 +29,10 @@ export default function Billing({db,profile}){
    db.from('profiles').select('id,full_name,email,company_name').eq('role','company').order('company_name'),
    db.from('company_invoices').select('*').order('billing_month',{ascending:false}).order('issued_at',{ascending:false}),
    db.from('billing_settings').select('per_case_rate').eq('id',1).maybeSingle(),
-   db.from('cases').select('id,case_number,customer_name,created_by,status,completed_at,type,verification_types,field_reports(submitted_at)').eq('status','Completed')
+   db.from('cases').select('id,case_number,customer_name,created_by,status,created_at,completed_at,type,verification_types,field_reports(submitted_at)').eq('status','Completed')
   ]);
   if(p.error||i.error||s.error||c.error){setError([p.error,i.error,s.error,c.error].filter(Boolean).map(x=>x.message).join(' · '));return}
-  const inMonth=(c.data||[]).filter(row=>{const reportDates=(row.field_reports||[]).map(r=>r.submitted_at).filter(Boolean).sort();const completedAt=row.completed_at||reportDates[reportDates.length-1]||null;if(!completedAt)return false;const stamp=new Date(completedAt).getTime();return stamp>=new Date(range.start).getTime()&&stamp<new Date(range.end).getTime()});setCompanies(p.data||[]);setInvoices(i.data||[]);setRate(String(s.data?.per_case_rate??0));setCompletedCases(inMonth);
+  const inMonth=(c.data||[]).filter(row=>{const reportDates=(row.field_reports||[]).map(r=>r.submitted_at).filter(Boolean).sort();const completedAt=row.completed_at||reportDates[reportDates.length-1]||row.created_at||null;if(!completedAt)return false;const stamp=new Date(completedAt).getTime();return stamp>=new Date(range.start).getTime()&&stamp<new Date(range.end).getTime()});setCompanies(p.data||[]);setInvoices(i.data||[]);setRate(String(s.data?.per_case_rate??0));setCompletedCases(inMonth);
  }
  useEffect(()=>{load()},[month,profile?.id,profile?.role]);
 
