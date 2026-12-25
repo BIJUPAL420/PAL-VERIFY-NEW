@@ -227,6 +227,13 @@ using (
       where c.id=case_id and c.supervisor_id=auth.uid()
     )
   )
+  or (
+    public.current_role()='company'
+    and exists (
+      select 1 from public.cases c
+      where c.id=case_id and c.created_by=auth.uid()
+    )
+  )
   or (public.current_role()='verifier' and verifier_id=auth.uid())
 );
 
