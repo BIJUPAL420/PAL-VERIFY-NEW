@@ -2,3 +2,17 @@
 .brand .logo-img{width:38px;height:38px;object-fit:contain;flex:0 0 auto;border-radius:9px}.auth-card .brand .logo-img{width:58px;height:58px}.setup .brand .logo-img{width:54px;height:54px}
 
 .notification-wrap{position:relative}.notification-button{white-space:nowrap}.notification-button b{background:#d94848;color:#fff;border-radius:20px;padding:2px 6px;font-size:10px}.notification-menu{position:absolute;right:0;top:45px;width:min(300px,85vw);background:#fff;border:1px solid #e3eaf0;border-radius:12px;box-shadow:0 12px 35px #102a4326;padding:14px;z-index:30}.notification-menu>strong{display:block;margin-bottom:9px}.notification-item{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:10px 6px;border-top:1px solid #edf1f5;background:#fff;text-align:left;gap:3px;color:#263f54}.notification-item span{font-size:12px}.notification-item small{font-size:10px;color:#8190a0}
+
+
+/* Organized employee profile */
+.profile-panel{overflow:hidden}
+.profile-hero{display:flex;align-items:center;gap:18px;padding:22px;border-radius:14px;background:linear-gradient(120deg,#102b45,#1c5364);color:#fff}
+.profile-avatar{width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e8eef4,#bdcbd8);color:#15364f;font-size:30px;font-weight:800;border:3px solid #ffffff80;box-shadow:0 5px 16px #071d2c30}
+.profile-heading{min-width:0}.profile-kicker{font-size:9px;letter-spacing:1.5px;color:#c4d5e2;font-weight:800}.profile-heading h2{margin:5px 0;font-size:22px;color:#fff}.profile-heading p{margin:0;color:#e0eaf1;font-size:12px}.profile-heading p span{padding:0 5px;color:#a9c3d2}.profile-role{display:inline-block;margin-top:9px;padding:4px 9px;border-radius:20px;background:#ffffff20;color:#fff;font-size:9px;font-weight:800;letter-spacing:.7px}
+.profile-toolbar{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin:17px 0 20px}.profile-section-title{font-size:13px;font-weight:800;color:#203c54;padding-bottom:10px;border-bottom:1px solid #e9eef2;margin-bottom:13px}
+.profile-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.profile-detail{min-width:0;padding:14px 15px;border:1px solid #e8edf2;border-radius:11px;background:linear-gradient(145deg,#fff,#f8fafc)}
+.profile-detail label{display:block;color:#8392a1;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.55px;margin-bottom:7px}
+.profile-detail strong{display:block;color:#263f55;font-size:13px;line-height:1.55;overflow-wrap:anywhere;font-weight:700}
+.profile-detail-wide{grid-column:1/-1}
+@media(max-width:560px){.profile-hero{padding:16px;gap:13px}.profile-avatar{width:60px;height:60px;flex-basis:60px;font-size:24px}.profile-heading h2{font-size:18px}.profile-toolbar{justify-content:stretch}.profile-toolbar button{flex:1;justify-content:center}.profile-details{grid-template-columns:1fr}.profile-detail-wide{grid-column:auto}}
