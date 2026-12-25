@@ -55,20 +55,18 @@ function App(){
    const verificationDetails=form.verification_details||{};const firstDetails=verificationDetails[selectedTypes[0]]||{};const payload={case_number:form.case_number,product_name:profile?.company_name||profile?.full_name||null,product_code:form.product_code||null,customer_name:(selectedTypes.length===1&&selectedTypes[0]==='Employee Verification'?(form.employee_name||''):form.customer_name),phone:form.phone,organization_name:form.organization_name||null,employee_name:form.employee_name||null,father_name:form.father_name||null,type:selectedTypes[0],verification_types:selectedTypes,verification_details:verificationDetails,address:firstDetails.address||form.address||'',notes:form.notes,triage:firstDetails.triage||form.triage||null,document_name:form.document_name||null,document_trigger:form.document_trigger||null};if(profile?.role==='supervisor')payload.status=form.status||'Pending';
    if(profile?.role==='admin'||profile?.role==='company')payload.supervisor_id=form.supervisor_id||null;
    if(profile?.role==='supervisor')payload.verifier_id=form.verifier_id||null;
-   let savedCase;
-   if(form.id){const{data,error}=await db.from('cases').update(payload).eq('id',form.id).select('*').single();if(error)throw error;savedCase=data}
-   else{payload.created_by=session.user.id;const{data,error}=await db.from('cases').insert(payload).select('*').single();if(error)throw error;savedCase=data}
+   const folderId=form.id||('new-'+crypto.randomUUID());
    const photoPaths=[...(form.case_photo_paths||[])];
    for(let i=0;i<casePhotos.length;i++){
     const file=casePhotos[i];if(!file.type.startsWith('image/'))throw new Error('Please select image files only.');
     if(file.size>10*1024*1024)throw new Error('Each case image must be 10 MB or smaller.');
     const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-    const path=session.user.id+'/'+savedCase.id+'/'+Date.now()+'-'+i+'-'+safeName;
+    const path=session.user.id+'/'+folderId+'/'+Date.now()+'-'+i+'-'+safeName;
     const{error:uploadError}=await db.storage.from('case-photos').upload(path,file,{cacheControl:'3600',upsert:false});
     if(uploadError)throw uploadError;photoPaths.push(path);
    }
-   if(casePhotos.length){const{error:photoError}=await db.from('cases').update({case_photo_paths:photoPaths}).eq('id',savedCase.id);if(photoError)throw photoError}
-   const updatedDetails={...(savedCase.verification_details||{}),...verificationDetails};
+   payload.case_photo_paths=photoPaths;
+   const updatedDetails={...(form.verification_details||{}),...verificationDetails};
    for(const type of selectedTypes){
     const files=verificationPhotoFiles[type]||[];
     const existing=[...(updatedDetails[type]?.photo_paths||[])];
@@ -76,17 +74,31 @@ function App(){
      const file=files[i];if(!file.type.startsWith('image/'))throw new Error('Please select image files only for '+type+'.');
      if(file.size>10*1024*1024)throw new Error('Each '+type+' photo must be 10 MB or smaller.');
      const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-     const path=session.user.id+'/'+savedCase.id+'/'+type.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+Date.now()+'-'+i+'-'+safeName;
+     const path=session.user.id+'/'+folderId+'/'+type.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+Date.now()+'-'+i+'-'+safeName;
      const{error:uploadError}=await db.storage.from('case-photos').upload(path,file,{cacheControl:'3600',upsert:false});
      if(uploadError)throw uploadError;existing.push(path);
     }
     updatedDetails[type]={...(updatedDetails[type]||{}),photo_paths:existing};
    }
-   if(selectedTypes.some(t=>(verificationPhotoFiles[t]||[]).length)){
-    const{error:detailsError}=await db.from('cases').update({verification_details:updatedDetails}).eq('id',savedCase.id);
-    if(detailsError)throw detailsError;
+   payload.verification_details=updatedDetails;
+   if(employeePhotoFile){
+    if(!employeePhotoFile.type.startsWith('image/'))throw new Error('Please select an employee image file.');
+    if(employeePhotoFile.size>10*1024*1024)throw new Error('Employee photo must be 10 MB or smaller.');
+    const safeName=employeePhotoFile.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+    const employeePath=session.user.id+'/'+folderId+'/employee-'+Date.now()+'-'+safeName;
+    const{error:employeeUploadError}=await db.storage.from('case-photos').upload(employeePath,employeePhotoFile,{cacheControl:'3600',upsert:false});
+    if(employeeUploadError)throw employeeUploadError;
+    payload.employee_photo_path=employeePath;
+   }else if(form.employee_photo_path)payload.employee_photo_path=form.employee_photo_path;
+   let savedCase;
+   if(form.id){
+    const{data,error}=await db.from('cases').update(payload).eq('id',form.id).select('*').single();
+    if(error)throw error;savedCase=data;
+   }else{
+    payload.created_by=session.user.id;
+    const{data,error}=await db.from('cases').insert(payload).select('*').single();
+    if(error)throw error;savedCase=data;
    }
-   if(employeePhotoFile){if(!employeePhotoFile.type.startsWith('image/'))throw new Error('Please select an employee image file.');if(employeePhotoFile.size>10*1024*1024)throw new Error('Employee photo must be 10 MB or smaller.');const safeName=employeePhotoFile.name.replace(/[^a-zA-Z0-9._-]/g,'_');const employeePath=session.user.id+'/'+savedCase.id+'/employee-'+Date.now()+'-'+safeName;const{error:employeeUploadError}=await db.storage.from('case-photos').upload(employeePath,employeePhotoFile,{cacheControl:'3600',upsert:false});if(employeeUploadError)throw employeeUploadError;const{error:employeeSaveError}=await db.from('cases').update({employee_photo_path:employeePath}).eq('id',savedCase.id);if(employeeSaveError)throw employeeSaveError}
    setShowForm(false);setCasePhotos([]);setCasePhotoUrls([]);setEmployeePhotoFile(null);setEmployeePhotoUrl('');setVerificationPhotoFiles({});
    setForm({case_number:'',product_name:'',product_code:'',customer_name:'',phone:'',organization_name:'',employee_name:'',father_name:'',type:'',verification_types:[],verification_details:{},address:'',notes:'',triage:'',case_photo_paths:[],status:'Pending',supervisor_id:'',verifier_id:''});
    await loadData();
