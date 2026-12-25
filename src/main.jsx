@@ -123,7 +123,7 @@ function App(){
   try{
    const{data:caseRow,error:caseReadError}=await db.from('cases').select('id,case_photo_paths,employee_photo_path').eq('id',id).single();
    if(caseReadError)throw caseReadError;
-   const{data:reports,error:reportReadError}=await db.from('field_reports').select('id,photo_paths').eq('case_id',id);
+   const{data:reports,error:reportReadError}=await db.from('field_reports').select('*').eq('case_id',id);
    if(reportReadError)throw reportReadError;
    const casePaths=[...(caseRow.case_photo_paths||[]),...(caseRow.employee_photo_path?[caseRow.employee_photo_path]:[])];
    const reportPaths=(reports||[]).flatMap(r=>Array.isArray(r.photo_paths)?r.photo_paths:[]);
@@ -138,7 +138,7 @@ function App(){
  }
  async function changeStatus(c,status){const{error}=await db.from('cases').update({status}).eq('id',c.id);if(error)setError(error.message);else loadData()}
  async function openFieldReport(c){if(String(c.status||'').toLowerCase()==='completed'){setError('This case has already been submitted and completed.');return}setFieldReportMessage('');setSelectedReportCase(c);setSelectedCasePhotoUrls([]);setEmployeePhotoUrl('');setReportFields({});setReportRemarks('');setReportPhotos([]);if(c.employee_photo_path){const{data,error}=await db.storage.from('case-photos').createSignedUrl(c.employee_photo_path,3600);if(!error)setEmployeePhotoUrl(data?.signedUrl||'')}const paths=c.case_photo_paths||[];if(paths.length){const{data,error}=await db.storage.from('case-photos').createSignedUrls(paths,3600);if(!error)setSelectedCasePhotoUrls((data||[]).map(x=>x.signedUrl).filter(Boolean));else console.error('Case photo load error:',error)}}
- async function loadFieldReports(){setLoading(true);setError('');const{data,error}=await db.from('field_reports').select('*').order('submitted_at',{ascending:false});if(error)setError(error.message);else{const reports=await Promise.all((data||[]).map(async report=>{const paths=report.photo_paths||[];const signed=paths.length?await db.storage.from('field-report-photos').createSignedUrls(paths,3600):{data:[]};return {...report,photo_urls:(signed.data||[]).map(x=>x.signedUrl).filter(Boolean)}}));setFieldReports(reports)}setLoading(false)}
+ async function loadFieldReports(){setLoading(true);setError('');const{data,error}=await db.from('field_reports').select('*').order('submitted_at',{ascending:false});if(error)setError(error.message);else{const reports=await Promise.all((data||[]).map(async report=>{const paths=report.photo_paths||[];const signed=paths.length?await db.storage.from('field-report-photos').createSignedUrls(paths,3600):{data:[]};return {...report,id:report.id||report.report_id,photo_urls:(signed.data||[]).map(x=>x.signedUrl).filter(Boolean)}}));setFieldReports(reports)}setLoading(false)}
  async function submitFieldReport(e){
   e.preventDefault();
   if(!selectedReportCase){window.alert('Please open an assigned case first.');return}
@@ -166,9 +166,9 @@ function App(){
     findings:reportFields,
     remarks:reportRemarks,
     photo_paths:photoPaths
-   }).select('id,case_id,verifier_id').single(),'Saving report');
+   }).select('*').single(),'Saving report');
    if(saved.error)throw saved.error;
-   if(!saved.data?.id)throw new Error('Database did not confirm that the report was saved. Please try again.');
+   if(!(saved.data?.id||saved.data?.report_id))throw new Error('Database did not confirm that the report was saved. Please try again.');
    setFieldReportMessage('Report saved. Updating case status...');
    const updated=await waitOrTimeout(db.rpc('complete_assigned_case',{p_case_id:selectedReportCase.id}),'Updating case status');
    if(updated.error)throw new Error('Report is saved (Report ID: '+saved.data.id+'), but case status could not be updated: '+updated.error.message);
