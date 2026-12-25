@@ -285,3 +285,6 @@ using (
 -- update public.profiles set role='admin' where email='YOUR_ADMIN_EMAIL';
 -- Add valid company passcodes as admin:
 -- insert into public.company_codes(code,company_name) values ('PAL-COMPANY-001','Your Company');
+
+
+alter table public.cases add column if not exists product_name text;
