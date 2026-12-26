@@ -377,8 +377,6 @@ function App(){
  }
  function exportPDF(){const pdf=new jsPDF();pdf.setFontSize(18);pdf.text('PAL VERIFY - CASE REPORT',14,18);pdf.setFontSize(9);pdf.text(new Date().toLocaleString(),14,25);let y=35;visible.forEach((c,i)=>{const line=[c.case_number||'-',c.customer_name||'-',c.type,c.status].join(' | ');pdf.text(line.slice(0,110),14,y);y+=7;if(y>280){pdf.addPage();y=18}});pdf.save('pal-verify-report.pdf')}
  async function downloadCustomerReportsPDF(customerName,onlyReportId=null){
-  // Open a tab immediately from the tap so Android in-app browsers do not block the PDF later.
-  const pdfWindow=window.open('about:blank','_blank');
   const reports=visibleFieldReports.filter(r=>(!onlyReportId||r.id===onlyReportId)&&(cases.find(c=>c.id===r.case_id)?.customer_name||'Unknown Customer')===customerName);
   if(!reports.length){setError('No field reports found for this customer.');return}
   setLoading(true);setError('');
@@ -513,9 +511,8 @@ function App(){
    }
    const safeName=customerName.replace(/[^a-z0-9-_]/gi,'_').replace(/_+/g,'_');
    const fileName='PAL-VERIFY-'+(safeName||'Customer')+(onlyReportId?'-Field-Report.pdf':'-Field-Reports.pdf');
-   const pdfBlob=pdf.output('blob'),pdfUrl=URL.createObjectURL(pdfBlob);
-   if(pdfWindow&&!pdfWindow.closed){pdfWindow.location.href=pdfUrl;setTimeout(()=>URL.revokeObjectURL(pdfUrl),60000)}
-   else{const link=document.createElement('a');link.href=pdfUrl;link.download=fileName;link.rel='noopener';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(pdfUrl),60000)}
+   // Use jsPDF's native save/download flow instead of navigating the browser to a blob URL.
+   pdf.save(fileName);
   }catch(err){setError('Could not generate PDF: '+(err?.message||String(err)))}
   finally{setLoading(false)}
  }
