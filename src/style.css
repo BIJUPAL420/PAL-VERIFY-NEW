@@ -74,3 +74,225 @@ td{color:#344563}
 .notification-item:hover{background:#f3f5ff}
 @media(max-width:900px){.sidebar{box-shadow:12px 0 35px #101c4c35}.main{padding-top:22px}}
 @media(max-width:560px){.panel,.stat{border-radius:14px}.stat:after{width:75px;height:75px;right:-28px;top:-37px}}
+
+
+/* PAL VERIFY — premium eagle identity refresh */
+:root{
+ --pv-midnight:#071a3d;
+ --pv-blue:#0759c7;
+ --pv-cyan:#20c8e8;
+ --pv-gold:#ffc928;
+ --pv-ice:#f2f7ff;
+}
+body{
+ background:
+  radial-gradient(ellipse at 92% 4%,#dceeff 0,transparent 30%),
+  radial-gradient(ellipse at 4% 90%,#e5f7f7 0,transparent 28%),
+  #f4f7fc;
+}
+.sidebar{
+ width:264px;
+ padding:25px 16px 18px;
+ background:
+  radial-gradient(circle at 100% 0%,#1267c8 0,transparent 34%),
+  linear-gradient(160deg,#06183b 0%,#09295e 56%,#063f59 100%);
+ border-right:1px solid #ffffff16;
+ box-shadow:10px 0 35px #06183b20;
+}
+.sidebar:before{
+ content:"";
+ position:absolute;
+ width:210px;height:210px;
+ right:-115px;top:150px;
+ border:1px solid #ffffff12;border-radius:50%;
+ box-shadow:0 0 0 22px #ffffff08,0 0 0 46px #ffffff05;
+ pointer-events:none;
+}
+.sidebar .brand{
+ position:relative;
+ min-height:54px;
+ padding:7px 9px;
+ border:1px solid #ffffff20;
+ border-radius:15px;
+ background:linear-gradient(110deg,#ffffff16,#ffffff05);
+ color:#fff;
+ letter-spacing:1.1px;
+ text-shadow:0 2px 8px #0005;
+}
+.sidebar .brand svg{color:var(--pv-gold);filter:drop-shadow(0 2px 5px #0005)}
+.sidebar .brand .logo-img{
+ width:43px;height:43px;border-radius:12px;
+ border:1px solid #ffffff50;
+ box-shadow:0 3px 12px #0004;
+}
+.sidebar .role-chip{
+ margin:20px 0 17px;
+ background:#ffffff12;
+ color:#d7f4ff;
+ border:1px solid #ffffff24;
+ letter-spacing:1px;
+}
+.sidebar nav{gap:8px}
+.sidebar nav button{
+ position:relative;
+ min-height:44px;
+ padding:12px 13px;
+ border-radius:12px;
+ color:#c8d8f1;
+ font-weight:650;
+ letter-spacing:.1px;
+}
+.sidebar nav button.active{
+ background:linear-gradient(105deg,#0876e8,#12a9c2);
+ border:1px solid #75d9ff65;
+ box-shadow:0 8px 22px #0076d84a,inset 0 1px #ffffff45;
+}
+.sidebar nav button.active:before{
+ content:"";
+ position:absolute;left:-16px;top:10px;bottom:10px;width:3px;
+ border-radius:0 5px 5px 0;background:var(--pv-gold);
+}
+.sidebar nav button:hover{background:#ffffff14;transform:translateX(3px)}
+.sidebar .user{border-top:1px solid #ffffff22}
+.sidebar .user small{color:#b7cbe4}
+.sidebar .avatar{
+ background:linear-gradient(145deg,#fff2b6,#ffc928);
+ color:#09234e;
+ box-shadow:0 3px 12px #0003;
+}
+.main{
+ max-width:1800px;
+ padding:34px clamp(18px,3vw,42px);
+}
+header{
+ position:relative;
+ padding:19px 22px;
+ margin:-4px 0 25px;
+ border:1px solid #e3eaf5;
+ border-radius:18px;
+ background:linear-gradient(110deg,#fff 0%,#f8fbff 65%,#eef8ff 100%);
+ box-shadow:0 8px 25px #102b5010;
+}
+header:after{
+ content:"";
+ position:absolute;right:0;top:0;bottom:0;width:5px;
+ border-radius:0 18px 18px 0;
+ background:linear-gradient(180deg,var(--pv-blue),var(--pv-cyan),var(--pv-gold));
+}
+header h1{
+ font-size:clamp(22px,2.5vw,30px);
+ color:#092553;
+ letter-spacing:-1px;
+}
+header .muted{font-size:12px;color:#7185a3}
+.stats{gap:15px}
+.stat{
+ min-height:116px;
+ padding:20px;
+ border:1px solid #e2eaf5;
+ border-radius:18px;
+ background:linear-gradient(145deg,#fff 0%,#f7faff 100%);
+ box-shadow:0 9px 24px #102b500c;
+}
+.stat:before{
+ content:"";
+ position:absolute;left:0;top:18px;bottom:18px;width:4px;
+ border-radius:0 6px 6px 0;
+ background:linear-gradient(180deg,var(--pv-blue),var(--pv-cyan));
+}
+.stat:after{
+ width:115px;height:115px;right:-43px;top:-57px;
+ background:linear-gradient(145deg,#e5f1ff,#dff9fa);
+}
+.stat strong{font-size:30px;color:#092553}
+.stat svg{
+ border-radius:13px;
+ background:linear-gradient(145deg,#0759c7,#18b8cf);
+ box-shadow:0 7px 15px #0759c733;
+}
+.panel{
+ border:1px solid #e2eaf5;
+ border-radius:18px;
+ box-shadow:0 9px 28px #102b500c;
+}
+.panel-head{margin-bottom:17px}
+.panel-head h2{color:#092553;font-size:17px}
+.primary{
+ border-radius:11px;
+ background:linear-gradient(105deg,#0759c7,#079db7);
+ box-shadow:0 6px 15px #0759c72b;
+}
+.primary:hover{background:linear-gradient(105deg,#064aa8,#07869d)}
+.secondary{
+ border-radius:11px;
+ background:#edf5ff;color:#16477e;
+ border:1px solid #dbe9fa;
+}
+.search{border-radius:12px}
+table{border-collapse:separate;border-spacing:0}
+th{
+ padding-top:14px;padding-bottom:14px;
+ background:linear-gradient(90deg,#edf4ff,#eaf9fb);
+ color:#4d6689;
+}
+td,th{border-bottom:1px solid #eaf0f7}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#f1f8ff}
+.status{padding:6px 10px;border:1px solid #f4e3bd}
+.status.completed{border-color:#c6efdc}
+.status.in-progress{border-color:#d5e0ff}
+.status.rejected{border-color:#f5d1d6}
+.auth{
+ background:
+  radial-gradient(circle at 15% 12%,#0874db 0,transparent 32%),
+  radial-gradient(circle at 90% 88%,#079ba5 0,transparent 34%),
+  linear-gradient(135deg,#06183b 0%,#0b3470 58%,#063f59 100%);
+}
+.auth-card{
+ border-radius:23px;
+ border:1px solid #ffffffa8;
+ box-shadow:0 28px 85px #03132f75;
+}
+.auth-card .brand{
+ display:flex;align-items:center;gap:12px;
+ color:#082653;font-size:20px;
+}
+.auth-card .brand .logo-img{
+ width:62px;height:62px;border-radius:16px;
+ border:1px solid #dce9f7;
+ box-shadow:0 5px 16px #0a2e6020;
+}
+.auth-card h1{color:#092553}
+.auth .primary{min-height:45px}
+.modal{
+ border-radius:20px;
+ box-shadow:0 28px 85px #06183b66;
+}
+.modal .panel-head{padding-bottom:12px;border-bottom:1px solid #edf1f7}
+.form-grid>div,.modal .form-grid>div{
+ border:1px solid #e5edf8;
+ background:linear-gradient(145deg,#fff,#f7faff);
+ border-radius:12px;
+}
+.profile-hero{
+ border:1px solid #ffffff28;
+ background:
+  radial-gradient(circle at 90% 10%,#ffffff25 0,transparent 35%),
+  linear-gradient(115deg,#061b43,#0759a8 55%,#078e9e);
+}
+.profile-avatar{box-shadow:0 7px 22px #06183b40}
+.notification-menu{border-radius:16px}
+@media(max-width:900px){
+ .sidebar{width:270px}
+ .main{padding:18px 16px}
+ header{padding:16px;margin:0 0 18px}
+}
+@media(max-width:560px){
+ .main{padding:13px}
+ header{border-radius:15px;padding:15px}
+ .stats{gap:10px}
+ .stat{min-height:100px;padding:14px;border-radius:15px}
+ .stat strong{font-size:25px}
+ .panel{border-radius:15px}
+ .sidebar{padding-top:18px}
+}
