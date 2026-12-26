@@ -645,3 +645,110 @@ table td{color:#f1f3ff!important}
   small,.muted,.hint,.subtle{color:#fff!important}
   input,select,textarea{border:2px solid #aeb9e8!important}
 }
+
+
+/* PAL VERIFY — Crystal Light high-clarity theme
+   High contrast replaces the conflicting dark text overrides above. */
+:root{
+ color-scheme:light;
+ --pv-ink:#14233f;
+ --pv-body:#243653;
+ --pv-muted:#52647e;
+ --pv-border:#cbd6e6;
+ --pv-paper:#ffffff;
+}
+html,body,#root,.app,.main{
+ background:#f2f5fb!important;
+ color:var(--pv-body)!important;
+}
+body{
+ background:
+  radial-gradient(ellipse at 90% 0%,#e0eaff 0,transparent 32%),
+  radial-gradient(ellipse at 0% 90%,#dff6f2 0,transparent 30%),
+  #f2f5fb!important;
+}
+.main p,.main li,.main label,.main td,.main th,
+.main span,.main div,.panel,.panel p,.panel label,
+.panel span,.panel li,.user-row,.attendance-row,
+.profile-detail,.profile-detail strong{
+ color:var(--pv-body)!important;
+}
+h1,h2,h3,h4,h5,h6,header h1,.panel-head h2,
+.stat strong,.profile-section-title,.profile-detail strong{
+ color:#142b50!important;
+ text-shadow:none!important;
+}
+.muted,.tiny,.main small,.panel small,.profile-detail label,
+.user-row small,.attendance-row small,td small,
+header .muted{
+ color:#52647e!important;
+ opacity:1!important;
+}
+.sidebar{
+ background:linear-gradient(160deg,#101e42 0%,#193d70 58%,#086b72 100%)!important;
+ color:#fff!important;
+}
+.sidebar *{color:#f5f8ff}
+.sidebar .user small,.sidebar .role-chip{color:#d9eaff!important}
+.sidebar nav button{color:#e3edff!important}
+.sidebar nav button.active{
+ background:linear-gradient(100deg,#315fe0,#087f91)!important;
+ color:#fff!important;
+}
+header{
+ background:linear-gradient(110deg,#fff,#f1f6ff 70%,#e8fbf8)!important;
+ border:1px solid #cbd8ea!important;
+}
+.panel,.stat,.auth-card,.setup,.modal,.notification-menu{
+ background:#fff!important;
+ color:#243653!important;
+ border:1px solid #cbd6e6!important;
+ box-shadow:0 8px 24px #172d5012!important;
+}
+.stat span{color:#435875!important}
+.stat strong{color:#142b50!important}
+table th{
+ background:#e8eef9!important;
+ color:#1b3458!important;
+ font-weight:800!important;
+}
+table td{color:#243653!important}
+td small{color:#52647e!important}
+tbody tr:nth-child(odd){background:#fff!important}
+tbody tr:nth-child(even){background:#f4f7fc!important}
+tbody tr:hover td{background:#e8f2ff!important}
+input,select,textarea,.search input,
+.auth input,.auth select,.modal input,.modal select,.modal textarea{
+ background:#fff!important;
+ color:#14233f!important;
+ border:1px solid #9eafc7!important;
+}
+input::placeholder,textarea::placeholder,.search input::placeholder{
+ color:#65758c!important;opacity:1!important;
+}
+.auth label,.modal label,.form-grid label{
+ color:#243653!important;font-weight:750!important;
+}
+.auth-card .brand,.auth-card h1,.setup h1{color:#142b50!important}
+.auth{background:linear-gradient(135deg,#10244b,#176c83)!important}
+.profile-detail,.form-grid>div,.modal .form-grid>div{
+ background:#f7f9fd!important;border:1px solid #d5dfed!important;
+}
+.profile-detail label{color:#52647e!important}
+.profile-detail strong{color:#142b50!important}
+.profile-hero,.profile-heading h2,.profile-heading p,
+.profile-kicker,.profile-role{color:#fff!important}
+.notification-item,.notification-item span{color:#243653!important}
+.notification-item small{color:#52647e!important}
+.empty{background:#f6f9ff!important;color:#435875!important}
+.notice{color:#70420b!important;background:#fff4df!important}
+.status{font-weight:800!important}
+.primary{color:#fff!important}
+.secondary{color:#243e68!important;background:#edf3ff!important}
+.link,a{color:#1456b8!important}
+.error{color:#b4233c!important}
+.success{color:#08764e!important}
+@media(max-width:560px){
+ .main{color:#243653!important}
+ table th,table td{font-size:12px}
+}
