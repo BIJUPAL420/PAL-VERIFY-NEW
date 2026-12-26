@@ -381,3 +381,164 @@ tbody tr:hover td{background:#f1f8ff}
  .auth-card h1{font-size:24px}
 }
 @media(prefers-reduced-motion:reduce){.auth-card{animation:none}.auth .primary{transition:none}}
+
+
+/* PAL VERIFY — distinctive interior workspace theme (login untouched) */
+.app{
+ --workspace-ink:#183b43;
+ --workspace-deep:#123c43;
+ --workspace-teal:#167b78;
+ --workspace-copper:#c18b4b;
+ --workspace-paper:#f5f7f3;
+ color:var(--workspace-ink);
+ background:
+  radial-gradient(ellipse at 92% 0%,#e4f0e9 0,transparent 30%),
+  linear-gradient(145deg,#f7f8f4 0%,#f0f5f2 100%);
+ min-height:100vh;
+}
+.app .sidebar{
+ background:
+  radial-gradient(circle at 90% 8%,#2b716b 0,transparent 34%),
+  linear-gradient(160deg,#102f38 0%,#17474a 58%,#183b43 100%);
+ border-right:1px solid #ffffff18;
+ box-shadow:10px 0 34px #123c4318;
+}
+.app .sidebar .brand{
+ border-color:#d6b47755;
+ background:linear-gradient(110deg,#ffffff17,#ffffff05);
+ letter-spacing:1.25px;
+}
+.app .sidebar .brand svg{color:#e4bd78}
+.app .sidebar .role-chip{
+ color:#f3d9aa;
+ border:1px solid #d6b47755;
+ background:#d6b47713;
+}
+.app .sidebar nav button{
+ border-radius:12px;
+ color:#d0e2dc;
+ transition:background .2s,transform .2s,box-shadow .2s;
+}
+.app .sidebar nav button.active{
+ color:#fff;
+ border:1px solid #d6b47788;
+ background:linear-gradient(105deg,#176d68,#218c7e);
+ box-shadow:0 8px 20px #092d2d55,inset 0 1px #ffffff35;
+}
+.app .sidebar nav button.active:before{background:#e6bd79}
+.app .sidebar nav button:hover{background:#ffffff15;transform:translateX(2px)}
+.app .sidebar .user{border-color:#ffffff24}
+.app .sidebar .user small{color:#bad2ca}
+.app .sidebar .avatar{
+ color:#173d40;
+ background:linear-gradient(145deg,#fff0ce,#d6aa65);
+ box-shadow:0 4px 13px #061e203d;
+}
+.app .main{max-width:1800px}
+.app header{
+ padding:18px 22px;
+ border:1px solid #e1e9e2;
+ border-radius:17px;
+ background:linear-gradient(110deg,#fff 0%,#f9fbf7 68%,#f5f0e5 100%);
+ box-shadow:0 8px 24px #173f3b0c;
+}
+.app header:after{
+ background:linear-gradient(180deg,#167b78,#d6aa65);
+}
+.app header h1{color:#173d40;letter-spacing:-.8px}
+.app header .muted{color:#758b86}
+.app .stat,.app .panel{
+ border:1px solid #e0e9e3;
+ border-radius:17px;
+ background:linear-gradient(145deg,#fff 0%,#fbfcfa 78%,#f8f5ed 100%);
+ box-shadow:0 8px 25px #173f3b0b;
+}
+.app .stat{position:relative;overflow:hidden}
+.app .stat:before{
+ content:"";position:absolute;left:0;top:17px;bottom:17px;width:4px;
+ border-radius:0 5px 5px 0;background:linear-gradient(180deg,#167b78,#d6aa65);
+}
+.app .stat:after{
+ background:linear-gradient(145deg,#e5f1eb,#f4ead7);
+ opacity:.9;
+}
+.app .stat span{color:#748982;font-weight:650}
+.app .stat strong{color:#173d40}
+.app .stat svg{
+ color:#fff;
+ background:linear-gradient(145deg,#176d68,#b78342);
+ box-shadow:0 6px 15px #176d6830;
+}
+.app h2,.app h3,.app .panel-head h2{color:#173d40}
+.app .primary{
+ border:1px solid #d6b47777;
+ border-radius:10px;
+ color:#fff;
+ background:linear-gradient(105deg,#176d68,#21877b);
+ box-shadow:0 6px 15px #176d6826;
+}
+.app .primary:hover{background:linear-gradient(105deg,#125a56,#176e65)}
+.app .secondary{
+ border:1px solid #e9dfc9;
+ border-radius:10px;
+ color:#72552c;
+ background:#f8f3e8;
+}
+.app .secondary:hover{background:#f1e8d6}
+.app .search{
+ border-color:#dce7df;border-radius:11px;background:#fff;
+}
+.app .search:focus-within{
+ border-color:#5a9d91;box-shadow:0 0 0 3px #5a9d911e;
+}
+.app th{
+ color:#58736c;
+ background:linear-gradient(90deg,#eaf3ed,#f7f0e3);
+}
+.app td,.app th{border-bottom:1px solid #e8eee9}
+.app tbody tr:nth-child(even){background:#fafcf9}
+.app tbody tr:hover td{background:#eff7f2}
+.app td{color:#35544f}
+.app .status{border-color:#eee0bd}
+.app .status.completed{background:#e5f5eb;color:#24744e;border-color:#cce8d5}
+.app .status.in-progress{background:#e5f1f4;color:#286b78;border-color:#d1e5e8}
+.app .status.rejected{background:#fff0ed;color:#a64e42;border-color:#f2d5cf}
+.app .form-grid>div,.app .modal .form-grid>div{
+ border:1px solid #e2ebe4;
+ background:linear-gradient(145deg,#fff,#f7faf7);
+ border-radius:11px;
+}
+.app .modal{
+ border:1px solid #e0e9e3;border-radius:18px;
+ box-shadow:0 25px 75px #102f3855;
+}
+.app .modal .panel-head{border-bottom:1px solid #e8eee9}
+.app .notification-menu{
+ border:1px solid #e0e9e3;border-radius:15px;
+ box-shadow:0 14px 36px #123c4326;
+}
+.app .notification-item:hover{background:#eff7f2}
+.app .profile-hero{
+ background:
+  radial-gradient(circle at 90% 10%,#ffffff24 0,transparent 34%),
+  linear-gradient(115deg,#123c43 0%,#176d68 62%,#9a713e 100%);
+ border:1px solid #d6b47755;
+}
+.app .profile-role{
+ color:#ffe6b2;background:#d6b47720;border:1px solid #d6b47766;
+}
+.app .profile-detail{
+ border-color:#e0e9e3;
+ background:linear-gradient(145deg,#fff,#f6faf6);
+}
+.app .profile-detail:nth-child(3n+1){border-top:3px solid #267c73}
+.app .profile-detail:nth-child(3n+2){border-top:3px solid #d0a15c}
+.app .profile-detail:nth-child(3n){border-top:3px solid #8baea0}
+@media(max-width:900px){
+ .app .sidebar{box-shadow:12px 0 35px #102f3840}
+ .app header{padding:15px;margin:0 0 18px}
+}
+@media(max-width:560px){
+ .app .panel,.app .stat{border-radius:14px}
+ .app .stat{min-height:98px}
+}
