@@ -17,11 +17,9 @@ on public.case_returns for select to authenticated
 using (supervisor_id = auth.uid());
 
 drop policy if exists "Verifier can add own case return reason" on public.case_returns;
-create policy "Verifier can add own case return reason"
-on public.case_returns for insert to authenticated
-with check (verifier_id = auth.uid());
 
-grant select, insert on public.case_returns to authenticated;
+grant select on public.case_returns to authenticated;
+revoke insert, update, delete on public.case_returns from authenticated;
 
 create or replace function public.return_case_to_supervisor(p_case_id uuid, p_reason text)
 returns jsonb
