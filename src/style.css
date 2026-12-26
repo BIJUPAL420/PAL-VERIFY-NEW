@@ -296,3 +296,84 @@ tbody tr:hover td{background:#f1f8ff}
  .panel{border-radius:15px}
  .sidebar{padding-top:18px}
 }
+
+
+/* PAL VERIFY — full-colour experience across every dashboard and workflow */
+:root{
+  --pv-royal:#2457d6;--pv-violet:#7654d8;--pv-aqua:#08a9b8;
+  --pv-mint:#18a987;--pv-amber:#f2a93b;--pv-rose:#e66b86;
+}
+body{
+  background:
+    radial-gradient(ellipse at 8% 12%,#e5eaff 0,transparent 30%),
+    radial-gradient(ellipse at 92% 35%,#dcf8f5 0,transparent 28%),
+    radial-gradient(ellipse at 65% 100%,#fff0e5 0,transparent 32%),
+    #f3f6ff;
+}
+.main{background:transparent}
+header{
+  background:linear-gradient(112deg,#ffffff 0%,#edf3ff 48%,#e5fbfa 100%);
+  border-color:#d9e5fa;
+}
+header:after{background:linear-gradient(180deg,#315fe0,#13b5bd,#f3b844,#8b63df)}
+.stats .stat:nth-child(4n+1){background:linear-gradient(145deg,#fff,#edf2ff);border-color:#dce5ff}
+.stats .stat:nth-child(4n+2){background:linear-gradient(145deg,#fff,#e9faf7);border-color:#d4f0e9}
+.stats .stat:nth-child(4n+3){background:linear-gradient(145deg,#fff,#fff4e8);border-color:#f8e5ce}
+.stats .stat:nth-child(4n){background:linear-gradient(145deg,#fff,#f3edff);border-color:#e6dcfa}
+.stats .stat:nth-child(4n+1):before{background:linear-gradient(#4168ed,#8296ff)}
+.stats .stat:nth-child(4n+2):before{background:linear-gradient(#0c9c91,#51d4b4)}
+.stats .stat:nth-child(4n+3):before{background:linear-gradient(#ed9b35,#ffd078)}
+.stats .stat:nth-child(4n):before{background:linear-gradient(#7956d6,#b49af5)}
+.stats .stat:nth-child(4n+1) svg{background:linear-gradient(145deg,#315bdd,#7189f3)}
+.stats .stat:nth-child(4n+2) svg{background:linear-gradient(145deg,#078d83,#35c7a8)}
+.stats .stat:nth-child(4n+3) svg{background:linear-gradient(145deg,#e28b27,#f6bb59)}
+.stats .stat:nth-child(4n) svg{background:linear-gradient(145deg,#6946c7,#9b7be8)}
+.panel{
+  background:linear-gradient(145deg,#fff 0%,#fbfcff 68%,#f2f8ff 100%);
+  border-color:#dfe8f7;
+}
+.panel:nth-of-type(odd){background:linear-gradient(145deg,#fff 0%,#f7f9ff 100%)}
+.panel-head{border-bottom:1px solid #e8edf8;padding-bottom:12px}
+.panel-head h2{color:#18366f}
+.primary{background:linear-gradient(105deg,#315cdb,#087fba 58%,#0a9e9a)}
+.primary:hover{filter:saturate(1.2) brightness(.96)}
+.secondary{background:linear-gradient(110deg,#edf1ff,#e5f8f7);border-color:#d9e5f8;color:#28477f}
+button:not(.primary):not(.secondary):not(.logout):not(.mobile-menu):not(.icon-btn):not(.link):not(.notification-item){
+  transition:filter .18s,transform .18s;
+}
+input,select,textarea{
+  background-color:#fff;
+  border-color:#dce5f3;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:#6483e9;
+  box-shadow:0 0 0 3px #6483e91c;
+}
+.form-grid>div,.modal .form-grid>div{
+  background:linear-gradient(145deg,#fff,#f1f6ff);
+  border-color:#dfe8f7;
+}
+th{background:linear-gradient(90deg,#e9efff,#e4f8f6,#fff3e5);color:#40577e}
+tbody tr:nth-child(odd){background:#fff}
+tbody tr:nth-child(even){background:#f5f8ff}
+tbody tr:hover td{background:#eaf4ff}
+.status{background:#fff2d8;color:#96600b;border-color:#f4dfb6}
+.status.completed{background:#dcf8eb;color:#08764e;border-color:#bdebd4}
+.status.in-progress{background:#e5edff;color:#3658bd;border-color:#d0dcff}
+.status.examin-complete{background:#f0eaff;color:#7047b6;border-color:#dfd1ff}
+.status.rejected{background:#ffeaee;color:#b43d59;border-color:#f7ccd6}
+.notice{background:linear-gradient(100deg,#fff1df,#fff8e9);border-color:#f5dfb9}
+.empty{background:linear-gradient(135deg,#f0f3ff,#eaf9f7);border-color:#d4e2f2}
+.user-row:nth-child(even),.attendance-row:nth-child(even){background:#f5f8ff}
+.notification-menu{background:linear-gradient(145deg,#fff,#f2f7ff)}
+.notification-item{background:transparent}
+.profile-detail:nth-child(4n+1){background:linear-gradient(145deg,#fff,#eef2ff)}
+.profile-detail:nth-child(4n+2){background:linear-gradient(145deg,#fff,#eaf9f6)}
+.profile-detail:nth-child(4n+3){background:linear-gradient(145deg,#fff,#fff4e9)}
+.profile-detail:nth-child(4n){background:linear-gradient(145deg,#fff,#f4efff)}
+.auth-card{background:linear-gradient(145deg,#fff 0%,#f7f9ff 65%,#effafa 100%)}
+.modal{background:linear-gradient(145deg,#fff,#f7f9ff)}
+@media(max-width:560px){
+  .stats .stat{box-shadow:0 6px 18px #243d7610}
+  .panel{background:linear-gradient(145deg,#fff,#f6f9ff)}
+}
