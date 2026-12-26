@@ -524,3 +524,60 @@ input,select,textarea{
 @media(max-width:900px){
  .sidebar{background:linear-gradient(165deg,#090b1b,#11132b 65%,#101a35)}
 }
+
+
+/* PAL VERIFY — readability and high-contrast typography */
+:root{--pv-text:#f7f8ff;--pv-muted:#c2c8e2}
+body,.app,.main{color:#f3f5ff}
+p,span,div,li,label,strong,b,small,td,th{
+ text-rendering:optimizeLegibility;
+}
+.main p,.main label,.main span,.main li,.main td,.main th,
+.panel,.panel p,.panel label,.panel span,.panel small,
+.stat span,.user-row,.attendance-row{
+ color:#e9ecff;
+}
+.main .muted,.main small,.panel .muted,.tiny,
+.user small,.user-row small,.attendance-row span,
+td small,.profile-detail label{
+ color:#c0c7e2!important;
+}
+header h1,.panel h2,.panel h3,.panel-head h2,
+.stat strong,.profile-detail strong,.profile-section-title{
+ color:#ffffff!important;
+ font-weight:750;
+}
+.sidebar nav button,.sidebar .user b,.sidebar .logout{
+ color:#f0f2ff;
+ font-weight:650;
+}
+.sidebar .user small,.sidebar .role-chip{color:#e0e5ff}
+th{color:#f0edff!important;font-weight:800;letter-spacing:.7px}
+td{color:#f1f3ff!important;font-weight:550}
+.search{color:#e7eaff}
+.search input{color:#fff!important}
+input,select,textarea{
+ color:#fff!important;
+ font-weight:550;
+}
+input::placeholder,textarea::placeholder{color:#aeb6d5!important;opacity:1}
+.auth label,.modal label,.form-grid label{color:#f0edff!important;font-weight:750}
+.auth-card h1,.setup h1,.auth-card .brand{color:#fff!important}
+.notice{color:#ffe4b8}
+.error{color:#ffb3c0!important;font-weight:700}
+.link{color:#8edcff!important;font-weight:700}
+.empty{color:#e4e8ff!important}
+.status{font-weight:800}
+.status.completed{color:#8ff0c2!important}
+.status.in-progress{color:#b9d4ff!important}
+.status.examin-complete{color:#e0caff!important}
+.status.rejected{color:#ffb9c5!important}
+.secondary{color:#f0edff!important}
+.table-actions button{color:#8edcff!important}
+.table-actions .danger{color:#ff9eae!important}
+.notification-item,.notification-item span{color:#f2f3ff!important}
+.notification-item small{color:#c0c7e2!important}
+.profile-heading p,.profile-heading h2,.profile-kicker{color:#fff!important}
+@media(max-width:560px){
+ .main p,.main label,.main span,.main li,.main td,.main th{font-size:inherit}
+}
