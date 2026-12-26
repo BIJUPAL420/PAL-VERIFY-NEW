@@ -581,3 +581,67 @@ input::placeholder,textarea::placeholder{color:#aeb6d5!important;opacity:1}
 @media(max-width:560px){
  .main p,.main label,.main span,.main li,.main td,.main th{font-size:inherit}
 }
+
+
+/* FINAL ACCESSIBILITY PASS — consistent readable text across every screen */
+html,body,#root{color-scheme:dark;color:#f7f8ff}
+body,#root,.app,.main,.content,.dashboard,.page-content,
+.panel,.card,.modal,.auth-card,.setup,
+.profile-detail,.form-grid>div,.notification-menu{
+  color:#f4f6ff;
+}
+h1,h2,h3,h4,h5,h6,
+.panel h1,.panel h2,.panel h3,.panel h4,
+header h1,.page-title,.section-title,
+.stat strong,.profile-detail strong{
+  color:#fff!important;
+  font-weight:750;
+  text-shadow:0 1px 1px #0006;
+}
+p,li,label,td,th,dd,dt,
+.panel p,.panel label,.panel li,
+.main p,.main li,.main label,.main td,.main th,
+.profile-detail,.user-row,.attendance-row,
+.notification-item,.empty{
+  color:#edf0ff;
+}
+small,.muted,.hint,.subtle,.help-text,
+.panel small,.main small,.profile-detail label,
+.user-row small,.attendance-row small,
+.notification-item small,td small{
+  color:#cbd2ec!important;
+  opacity:1!important;
+}
+a,.link{color:#8fdcff!important}
+button,.button,.btn,.sidebar nav button,.table-actions button{
+  color:#f7f8ff;
+  font-weight:650;
+}
+input,select,textarea{
+  color:#fff!important;
+  background-color:#0b1021!important;
+  border-color:#596184!important;
+  caret-color:#fff;
+}
+input::placeholder,textarea::placeholder{
+  color:#bfc8e3!important;
+  opacity:1!important;
+}
+input:disabled,select:disabled,textarea:disabled{
+  color:#d7dcef!important;
+  opacity:1!important;
+}
+:focus-visible{
+  outline:2px solid #a98bff!important;
+  outline-offset:2px;
+}
+table th{background:#202441;color:#fff!important}
+table td{color:#f1f3ff!important}
+.status{opacity:1!important;font-weight:800}
+.error{color:#ffb8c4!important}
+.success{color:#91f0bd!important}
+@media(prefers-contrast:more){
+  body,#root,.app,.main,.panel,.modal,.auth-card{color:#fff}
+  small,.muted,.hint,.subtle{color:#fff!important}
+  input,select,textarea{border:2px solid #aeb9e8!important}
+}
