@@ -706,3 +706,9 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
 .team-user-mini-expanded .team-user-actions{gap:4px}
 .team-user-mini-expanded .team-user-actions button,.team-user-mini-expanded .team-user-actions select{flex:1 1 65px;min-width:0;min-height:27px;padding:4px 5px;font-size:9px}
 @media(max-width:340px){.team-users-two-line{grid-template-columns:minmax(0,1fr)!important}}
+
+
+/* Team & Users: one user per single horizontal row */
+.team-users-two-line{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
+.team-user-mini-summary{min-height:38px;padding:5px 9px}
+.team-user-mini-text b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
