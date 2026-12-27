@@ -113,14 +113,13 @@ function App(){
     if(employeeUploadError)throw employeeUploadError;
     payload.employee_photo_path=employeePath;
    }else if(form.employee_photo_path)payload.employee_photo_path=form.employee_photo_path;
-   let savedCase;
    if(form.id){
-    const{data,error}=await db.from('cases').update(payload).eq('id',form.id).select('*').single();
-    if(error)throw error;savedCase=data;
+    const{error}=await db.from('cases').update(payload).eq('id',form.id);
+    if(error)throw error;
    }else{
     payload.created_by=session.user.id;
-    const{data,error}=await db.from('cases').insert(payload).select('*').single();
-    if(error)throw error;savedCase=data;
+    const{error}=await db.from('cases').insert(payload);
+    if(error)throw error;
    }
    setShowForm(false);setCasePhotos([]);setCasePhotoUrls([]);setEmployeePhotoFile(null);setEmployeePhotoUrl('');setVerificationPhotoFiles({});
    setForm({case_number:'',product_name:'',product_code:'',customer_name:'',phone:'',organization_name:'',employee_name:'',father_name:'',type:'',verification_types:[],verification_details:{},address:'',notes:'',triage:'',case_photo_paths:[],status:'Pending',supervisor_id:'',verifier_id:''});
