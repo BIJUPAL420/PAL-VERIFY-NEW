@@ -746,3 +746,12 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
 /* Refresh spinner enlarged as requested */
 .pull-refresh-spinner{width:24px;height:24px;border-width:3px}
 .pull-refresh-indicator{gap:9px;padding:9px;font-size:12px}
+
+
+/* Compact mobile sidebar drawer */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: min(280px, 78vw) !important;
+    max-width: 78vw !important;
+  }
+}
