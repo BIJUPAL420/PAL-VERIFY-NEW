@@ -370,16 +370,15 @@ function App(){
    ['EMPLOYEE ID',profile.employee_id||'Not assigned'],
    ['DESIGNATION',profile.designation||profile.role||'—'],
    ['EMAIL',profile.email||session.user.email||'—'],
-   ['EMPLOYEE PHONE',profile.phone||'—'],
-   ['EMPLOYEE ADDRESS',profile.address||'—']
+   ['PHONE',profile.phone||'—'],
+   ['ADDRESS',profile.address||'—']
   ];
   rows.forEach(([label,value],i)=>{
-   const yy=[36.5,36.5,40.1,43.7,47.1][i];
-   const x=i===0?32:i===1?57:32;
-   const width=i<2?21:46;
-   pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(2.8);pdf.text(label,x,yy);
-   pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(3.3);
-   pdf.text(pdf.splitTextToSize(String(value),width).slice(0,1),x,yy+1.8);
+   const yy=36.1+i*2.65;
+   pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(2.35);
+   pdf.text(label,32,yy);
+   pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(2.9);
+   pdf.text(pdf.splitTextToSize(String(value),32).slice(0,1),46,yy);
   });
   pdf.setDrawColor(...gold);pdf.setLineWidth(.5);pdf.line(6,49,80,49);
   pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(3.5);pdf.text('PAL VERIFICATION PRIVATE LIMITED',6,51);
