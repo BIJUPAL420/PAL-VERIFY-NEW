@@ -348,33 +348,32 @@ function App(){
   if(!profile||!session?.user)return;
   setLoading(true);setError('');
   try{
-   // Premium navy-and-gold employee card inspired by the supplied reference.
+   // Premium white, navy and gold layout based on the user's latest reference.
    const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:[85.6,135]});
-   const navy=[5,24,67],blue=[9,43,105],gold=[222,181,91],paleGold=[247,222,157],white=[255,255,255],muted=[213,224,243];
+   const navy=[5,28,76],blue=[12,54,125],gold=[224,178,64],pale=[244,247,253],ink=[16,31,54],muted=[91,109,139],white=[255,255,255],line=[202,213,232];
    const company=String(profile.company_name||'PAL VERIFY');
    const employeeName=String(profile.full_name||'Employee Name');
    const role=String(profile.designation||profile.role||'—').toUpperCase();
    const rounded=(x,y,w,h,r,color)=>{pdf.setFillColor(...color);pdf.roundedRect(x,y,w,h,r,r,'F')};
-   // Deep blue background, gold frame and subtle layered accents.
-   rounded(0.8,0.8,84,133.4,4,navy);
-   pdf.setDrawColor(...gold);pdf.setLineWidth(1);pdf.roundedRect(1.7,1.7,82.2,131.6,3.5,3.5,'S');
-   pdf.setFillColor(...blue);pdf.roundedRect(2.6,2.6,80.4,129.8,3,3,'F');
-   pdf.setDrawColor(30,75,151);pdf.setLineWidth(.35);
-   pdf.line(3,31,82,3);pdf.line(3,38,82,10);pdf.line(3,123,82,95);
-   // Logo from app's own public branding.
+   rounded(.8,.8,84,133.4,4,navy);
+   rounded(2,2,81.6,131,3,white);
+   // Navy brand header with gold accent.
+   rounded(2,2,81.6,31,3,navy);
+   pdf.setFillColor(...navy);pdf.rect(2,27,81.6,6,'F');
+   pdf.setDrawColor(...gold);pdf.setLineWidth(.75);pdf.line(2,32,83.6,32);
    let logoData=null;
    try{
     const logoResponse=await fetch(import.meta.env.BASE_URL+'pal-verify-user-logo.jpg');
     if(logoResponse.ok){const blob=await logoResponse.blob();logoData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)})}
    }catch(err){console.warn('Could not load PAL VERIFY logo:',err)}
-   if(logoData){try{pdf.addImage(logoData,'JPEG',5,4,22,19,undefined,'FAST')}catch(err){console.warn('Logo could not be added:',err)}}
-   pdf.setTextColor(...white);pdf.setFont('helvetica','bold');pdf.setFontSize(14);pdf.text('PAL VERIFY',30,12);
-   pdf.setTextColor(...paleGold);pdf.setFont('helvetica','normal');pdf.setFontSize(5.4);pdf.text('SECURITY  •  TRUST  •  VERIFICATION',30,18);
-   pdf.setDrawColor(...gold);pdf.setLineWidth(.45);pdf.line(7,25,78.6,25);
-   pdf.setTextColor(...white);pdf.setFont('times','bold');pdf.setFontSize(15);pdf.text('EMPLOYEE',42.8,33,{align:'center'});
-   pdf.setTextColor(...gold);pdf.setFontSize(22);pdf.text('ID CARD',42.8,42,{align:'center'});
-   pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(5.4);pdf.text('AUTHORIZED PAL VERIFY PERSONNEL',42.8,47.5,{align:'center'});
-   // Employee photo panel.
+   if(logoData){try{pdf.addImage(logoData,'JPEG',5,4,22,20,undefined,'FAST')}catch(err){console.warn('Logo could not be added:',err)}}
+   pdf.setTextColor(...white);pdf.setFont('helvetica','bold');pdf.setFontSize(14);pdf.text('PAL VERIFY',29,12);
+   pdf.setTextColor(255,211,92);pdf.setFont('helvetica','normal');pdf.setFontSize(5.1);pdf.text('SECURE  •  TRUST  •  VERIFICATION',29,18);
+   pdf.setTextColor(...white);pdf.setFontSize(5.2);pdf.text('OFFICIAL EMPLOYEE IDENTITY',29,24);
+   // Gold title ribbon.
+   rounded(16,29,53.6,9,4.2,gold);
+   pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(9.5);pdf.text('EMPLOYEE ID CARD',42.8,35.1,{align:'center'});
+   // Employee photograph.
    let employeePhotoData=null;
    if(profile.id_card_photo_path){
     try{
@@ -385,35 +384,43 @@ function App(){
      }
     }catch(err){console.warn('Could not load employee ID photo:',err)}
    }
-   rounded(6,54,28,43,2.5,gold);rounded(6.8,54.8,26.4,41.4,2,white);
-   if(employeePhotoData){try{pdf.addImage(employeePhotoData,String(employeePhotoData).startsWith('data:image/png')?'PNG':String(employeePhotoData).startsWith('data:image/webp')?'WEBP':'JPEG',7.2,55.2,25.6,40.6,undefined,'FAST')}catch(err){pdf.setTextColor(...navy);pdf.setFontSize(6);pdf.text('PHOTO',20,76,{align:'center'})}}
-   else{pdf.setTextColor(100,115,135);pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text('PHOTO',20,76,{align:'center'})}
-   // Right-side identity details, matching the reference layout.
-   const detailRows=[
-    ['EMPLOYEE NAME',employeeName],
+   rounded(5.5,43,31,43,2.8,gold);rounded(6.2,43.7,29.6,41.6,2.2,pale);
+   if(employeePhotoData){
+    try{pdf.addImage(employeePhotoData,String(employeePhotoData).startsWith('data:image/png')?'PNG':String(employeePhotoData).startsWith('data:image/webp')?'WEBP':'JPEG',6.5,44,29,41,undefined,'FAST')}
+    catch(err){pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text('PHOTO',21,65,{align:'center'})}
+   }else{pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text('PHOTO',21,65,{align:'center'})}
+   // Compact details column with the user's actual saved profile data.
+   const rows=[
+    ['NAME',employeeName],
     ['EMPLOYEE ID',profile.employee_id||'Not assigned'],
     ['DEPARTMENT',company],
     ['DESIGNATION',role],
     ['PHONE',profile.phone||'—']
    ];
-   let y=58;
-   detailRows.forEach(([label,value],index)=>{
-    pdf.setFillColor(...gold);pdf.circle(39.5,y-1.5,2.1,'F');
-    pdf.setTextColor(...paleGold);pdf.setFont('helvetica','bold');pdf.setFontSize(4.8);pdf.text(label,43,y);
-    pdf.setTextColor(...white);pdf.setFont('helvetica','normal');pdf.setFontSize(index===0?6.1:5.6);
-    const lines=pdf.splitTextToSize(String(value),34).slice(0,2);
-    pdf.text(lines,43,y+4);
-    pdf.setDrawColor(177,192,220);pdf.setLineWidth(.2);pdf.line(43,y+10,78,y+10);
-    y+=index===0?16:14;
+   let y=47;
+   rows.forEach(([label,value],index)=>{
+    pdf.setFillColor(...navy);pdf.circle(41.5,y+1.1,2.4,'F');
+    pdf.setTextColor(...white);pdf.setFont('helvetica','bold');pdf.setFontSize(4.8);pdf.text(index===0?'•':index===1?'ID':index===2?'D':index===3?'W':'T',41.5,y+2.1,{align:'center'});
+    pdf.setTextColor(...blue);pdf.setFont('helvetica','bold');pdf.setFontSize(5.1);pdf.text(label,46,y);
+    pdf.setTextColor(...ink);pdf.setFont('helvetica','bold');pdf.setFontSize(index===0?6.2:5.6);
+    const valueLines=pdf.splitTextToSize(String(value??'—'),32).slice(0,2);
+    pdf.text(valueLines,46,y+4.2);
+    pdf.setDrawColor(...line);pdf.setLineWidth(.25);pdf.line(46,y+10,79,y+10);
+    y+=index===0?15:13;
    });
-   // Authorized personnel strip and signature area.
-   pdf.setDrawColor(...gold);pdf.setLineWidth(.45);pdf.roundedRect(6,101,73.6,8,2,2,'S');
-   pdf.setTextColor(...paleGold);pdf.setFont('helvetica','bold');pdf.setFontSize(6);pdf.text('✓  AUTHORIZED PERSONNEL',42.8,106.2,{align:'center'});
-   pdf.setTextColor(...white);pdf.setFont('times','italic');pdf.setFontSize(15);pdf.text('Signature',42.8,120,{align:'center'});
-   pdf.setDrawColor(...gold);pdf.setLineWidth(.35);pdf.line(21,122,64.6,122);
-   pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(4.8);pdf.text('AUTHORIZED SIGNATURE',42.8,126,{align:'center'});
-   pdf.setFillColor(...navy);pdf.rect(2.6,128,80.4,4,'F');
-   pdf.setTextColor(...paleGold);pdf.setFont('helvetica','bold');pdf.setFontSize(5);pdf.text('PAL VERIFY  •  VERIFIED IDENTITY',42.8,130.8,{align:'center'});
+   // Authorization panel.
+   rounded(5.5,91,74.6,10,2.5,navy);
+   pdf.setDrawColor(...gold);pdf.setLineWidth(.6);pdf.circle(12,96,3.1,'S');
+   pdf.setTextColor(...gold);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text('✓',12,98.1,{align:'center'});
+   pdf.setTextColor(...white);pdf.setFont('helvetica','bold');pdf.setFontSize(7.1);pdf.text('PAL VERIFY',18,95.7);
+   pdf.setFont('helvetica','normal');pdf.setFontSize(5.4);pdf.text('AUTHORIZED PERSONNEL',18,98.7);
+   // Signature and footer waves.
+   pdf.setDrawColor(...gold);pdf.setLineWidth(.45);pdf.line(46,115,78,115);
+   pdf.setTextColor(...blue);pdf.setFont('times','italic');pdf.setFontSize(12);pdf.text('Signature',62,112,{align:'center'});
+   pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(4.6);pdf.text('AUTHORIZED SIGNATURE',62,118,{align:'center'});
+   pdf.setFillColor(...navy);pdf.rect(2,123,81.6,10,'F');
+   pdf.setDrawColor(...gold);pdf.setLineWidth(1.2);pdf.line(2,123,25,128);pdf.line(25,128,83.6,124);
+   pdf.setTextColor(...white);pdf.setFont('helvetica','bold');pdf.setFontSize(5.3);pdf.text('PAL VERIFY  •  VERIFIED IDENTITY',42.8,130.2,{align:'center'});
    await saveGeneratedPdf(pdf,'PAL-VERIFY-Employee-ID-Card.pdf');
   }catch(err){
    console.error('PAL VERIFY ID-card download failed:',err);
