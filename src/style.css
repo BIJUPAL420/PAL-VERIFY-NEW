@@ -606,3 +606,30 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
   .verifier-case-card{max-width:100%;padding:8px 10px}
   .verifier-case-card-actions{gap:4px}
 }
+
+
+/* Match verifier case cards to the compact Dashboard summary-tab design. */
+.verifier-case-list{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+.verifier-case-card{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  width:100%;
+  max-width:none;
+  padding:11px 14px;
+  background:var(--panel,#fff);
+  border:1px solid var(--border,#e8edf2);
+  border-radius:11px;
+  box-shadow:0 4px 14px rgba(23,50,77,.06);
+}
+.verifier-case-card-top{padding:0;border:0;align-items:center}
+.verifier-case-card-top>b{font-size:12px}
+.verifier-case-card .status{font-size:10px;padding:4px 8px}
+.verifier-case-customer{font-size:13px;font-weight:750;margin-top:2px}
+.verifier-case-meta{font-size:10px;margin-top:1px;line-height:1.35}
+.verifier-case-card-actions{margin-top:5px;gap:6px}
+.verifier-case-card-actions button,
+.verifier-case-card-actions a{font-size:10px;padding:6px 9px;min-height:29px}
+.verifier-case-open-hint{font-size:9px;margin-top:1px}
+@media(max-width:900px){.verifier-case-list{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:560px){.verifier-case-card{padding:9px 11px}.verifier-case-card-actions{gap:5px}}
