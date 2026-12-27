@@ -368,10 +368,10 @@ function App(){
   rounded(30,34,50,14,pale);
   const rows=[
    ['EMPLOYEE ID',profile.employee_id||'Not assigned'],
-   ['DESIGNATION',profile.designation||profile.role||'—'],
-   ['EMAIL',profile.email||session.user.email||'—'],
-   ['PHONE',profile.phone||'—'],
-   ['ADDRESS',profile.address||'—']
+   ['EMPLOYEE DESIGNATION',profile.designation||profile.role||'—'],
+   ['EMPLOYEE EMAIL',profile.email||session.user.email||'—'],
+   ['EMPLOYEE PHONE',profile.phone||'—'],
+   ['EMPLOYEE ADDRESS',profile.address||'—']
   ];
   rows.forEach(([label,value],i)=>{
    const yy=36.1+i*2.65;
