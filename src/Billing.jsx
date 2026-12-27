@@ -17,6 +17,7 @@ export default function Billing({db,profile}){
  const [error,setError]=useState('');
  const [selectedCaseIds,setSelectedCaseIds]=useState([]);
  const range=useMemo(()=>{const [y,m]=month.split('-').map(Number);const start=new Date(y,m-1,1);const end=new Date(y,m,1);return {start:start.toISOString(),end:end.toISOString(),date:y+'-'+String(m).padStart(2,'0')+'-01'}},[month]);
+ const ownerForCase=c=>companies.find(x=>x.id===c.created_by)||companies.find(x=>String(x.company_name||'').trim().toLowerCase()===String(c.organization_name||'').trim().toLowerCase());
 
  async function load(){
   setError('');
@@ -61,8 +62,7 @@ export default function Billing({db,profile}){
  async function createSelectedInvoice(){
   const rows=completedCases.filter(c=>selectedCaseIds.includes(c.id));
   if(!rows.length){setError('Select at least one completed case.');return}
-  const ownerForCase=c=>companies.find(x=>x.id===c.created_by)||companies.find(x=>String(x.company_name||'').trim().toLowerCase()===String(c.organization_name||'').trim().toLowerCase());
-  const companyIds=[...new Set(rows.map(c=>ownerForCase(c)?.id).filter(Boolean))];
+    const companyIds=[...new Set(rows.map(c=>ownerForCase(c)?.id).filter(Boolean))];
   if(companyIds.length!==1||rows.some(c=>!ownerForCase(c))){setError('Select cases from one Company only.');return}
   const company=companies.find(c=>c.id===companyIds[0]);
   if(!company){setError('Could not identify the selected Company.');return}
