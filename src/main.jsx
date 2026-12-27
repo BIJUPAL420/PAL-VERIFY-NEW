@@ -345,54 +345,61 @@ function App(){
   if(!profile||!session?.user)return;
   setLoading(true);setError('');
   try{
-  const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:[86,54]});
-  const navy=[13,35,57],deep=[8,25,43],teal=[0,153,145],gold=[211,170,91],ink=[31,48,65],muted=[105,122,137],pale=[239,247,247],line=[220,231,234];
-  const company='PAL VERIFICATION PRIVATE LIMITED';
-  const address='DUBRAJPUR, BIRBHUM PIN CODE- 731123';
-  const companyEmail=String(profile.company_email||'');
-  const companyPhone=String(profile.company_phone||'');
-  const rounded=(x,y,w,h,r,fill)=>{if(!Array.isArray(fill)||fill.length<3)throw new Error('Invalid ID-card background colour');pdf.setFillColor(Number(fill[0]),Number(fill[1]),Number(fill[2]));pdf.roundedRect(x,y,w,h,r,r,'F')};
-  const header=(label,back=false)=>{
-   rounded(1,1,84,52,3,deep);rounded(2,2,82,50,2.5,[255,255,255]);
-   pdf.setFillColor(navy[0],navy[1],navy[2]);pdf.rect(2,2,82,17,'F');
-   pdf.setFillColor(teal[0],teal[1],teal[2]);pdf.rect(2,16,82,3,'F');
-   pdf.setFillColor(gold[0],gold[1],gold[2]);pdf.rect(73,7,6,6,'F');pdf.setFillColor(navy[0],navy[1],navy[2]);pdf.rect(74.5,8.5,3,3,'F');
-   pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.text('PAL VERIFY',6,9.5);
-   pdf.setFont('helvetica','normal');pdf.setFontSize(4.2);pdf.setTextColor(207,224,231);pdf.text(label.toUpperCase(),6,14);
-   pdf.setTextColor(teal[0],teal[1],teal[2]);pdf.setFont('helvetica','bold');pdf.setFontSize(4);pdf.text(back?'BACK • COMPANY':'FRONT • EMPLOYEE',80,51,{align:'right'});
-  };
-  let employeePhotoData=null;
-  if(profile.id_card_photo_path){try{const{data:photoData,error:photoError}=await db.storage.from('case-photos').createSignedUrl(profile.id_card_photo_path,300);if(!photoError&&photoData?.signedUrl){const response=await fetch(photoData.signedUrl);if(response.ok){const blob=await response.blob();employeePhotoData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)})}}}catch(err){console.warn('Could not load employee ID photo:',err)}}
-  // FRONT — employee identity
-  header('TRUST • VERIFY • SECURE');
-  pdf.setTextColor(muted[0],muted[1],muted[2]);pdf.setFont('helvetica','bold');pdf.setFontSize(4.3);pdf.text('AUTHORIZED PERSONNEL',6,25);
-  if(employeePhotoData){try{pdf.addImage(employeePhotoData,String(employeePhotoData).startsWith('data:image/png')?'PNG':'JPEG',6,27,21,21,undefined,'FAST')}catch(err){console.warn('Employee photo could not be added:',err)}}else{rounded(6,27,21,21,2,pale);pdf.setTextColor(teal[0],teal[1],teal[2]);pdf.setFont('helvetica','bold');pdf.setFontSize(4);pdf.text('PHOTO',16.5,38,{align:'center'})}
-  pdf.setTextColor(navy[0],navy[1],navy[2]);pdf.setFont('helvetica','bold');pdf.setFontSize(7.1);
-  pdf.text(String(profile.full_name||'Employee Name').slice(0,42),31,31);
-  rounded(30,34,50,14,2,pale);
-  const rows=[
-   ['EMPLOYEE ID',profile.employee_id||'Not assigned'],
-   ['DESIGNATION',profile.designation||profile.role||'—'],
-   ['EMPLOYEE EMAIL',profile.email||session.user.email||'—'],
-   ['EMPLOYEE PHONE',profile.phone||'—'],
-   ['EMPLOYEE ADDRESS',profile.address||'—']
-  ];
-  rows.forEach(([label,value],i)=>{
-   const yy=36.1+i*2.65;
-   pdf.setTextColor(teal[0],teal[1],teal[2]);pdf.setFont('helvetica','bold');pdf.setFontSize(2.35);
-   pdf.text(label,32,yy);
-   pdf.setTextColor(ink[0],ink[1],ink[2]);pdf.setFont('helvetica','normal');pdf.setFontSize(2.9);
-   pdf.text(String(value??'—').slice(0,29),46,yy);
-  });
-  pdf.setDrawColor(gold[0],gold[1],gold[2]);pdf.setLineWidth(.5);pdf.line(6,49,80,49);
-  pdf.setTextColor(muted[0],muted[1],muted[2]);pdf.setFont('helvetica','normal');pdf.setFontSize(3.5);pdf.text('PAL VERIFICATION PRIVATE LIMITED',6,51);
-  await saveGeneratedPdf(pdf,'PAL-VERIFY-Employee-ID-Card.pdf');
+   // One-sided, vertical employee ID card (85.6 x 135 mm).
+   const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:[85.6,135]});
+   const navy=[13,35,57],deep=[8,25,43],teal=[0,153,145],gold=[211,170,91],ink=[31,48,65],muted=[105,122,137],pale=[239,247,247],white=[255,255,255];
+   const company='PAL VERIFICATION PRIVATE LIMITED';
+   const address='DUBRAJPUR, BIRBHUM PIN CODE- 731123';
+   const rounded=(x,y,w,h,r,fill)=>{pdf.setFillColor(fill[0],fill[1],fill[2]);pdf.roundedRect(x,y,w,h,r,r,'F')};
+   rounded(1,1,83.6,133,4,deep);
+   rounded(2,2,81.6,131,3,white);
+   pdf.setFillColor(navy[0],navy[1],navy[2]);pdf.roundedRect(2,2,81.6,30,3,3,'F');pdf.rect(2,27,81.6,5,'F');
+   pdf.setFillColor(teal[0],teal[1],teal[2]);pdf.rect(2,29,81.6,3,'F');
+   pdf.setFillColor(gold[0],gold[1],gold[2]);pdf.circle(70,15,5,'F');
+   pdf.setTextColor(white[0],white[1],white[2]);pdf.setFont('helvetica','bold');pdf.setFontSize(17);pdf.text('PAL VERIFY',8,14);
+   pdf.setFont('helvetica','normal');pdf.setFontSize(6.2);pdf.setTextColor(207,224,231);pdf.text('EMPLOYEE IDENTITY CARD',8,21);
+   pdf.setFont('helvetica','bold');pdf.setFontSize(5.5);pdf.setTextColor(white[0],white[1],white[2]);pdf.text('AUTHORIZED PERSONNEL',42.8,28,{align:'center'});
+   let employeePhotoData=null;
+   if(profile.id_card_photo_path){
+    try{
+     const{data:photoData,error:photoError}=await db.storage.from('case-photos').createSignedUrl(profile.id_card_photo_path,300);
+     if(!photoError&&photoData?.signedUrl){
+      const response=await fetch(photoData.signedUrl);
+      if(response.ok){const blob=await response.blob();employeePhotoData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)})}
+     }
+    }catch(err){console.warn('Could not load employee ID photo:',err)}
+   }
+   if(employeePhotoData){
+    try{pdf.addImage(employeePhotoData,String(employeePhotoData).startsWith('data:image/png')?'PNG':String(employeePhotoData).startsWith('data:image/webp')?'WEBP':'JPEG',27.8,37,30,30,undefined,'FAST')}
+    catch(err){console.warn('Employee photo could not be added:',err);rounded(27.8,37,30,30,3,pale)}
+   }else{rounded(27.8,37,30,30,3,pale);pdf.setTextColor(teal[0],teal[1],teal[2]);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text('PHOTO',42.8,54,{align:'center'})}
+   pdf.setTextColor(navy[0],navy[1],navy[2]);pdf.setFont('helvetica','bold');pdf.setFontSize(12);
+   const employeeName=String(profile.full_name||'Employee Name');
+   const nameLines=pdf.splitTextToSize(employeeName,69);
+   pdf.text(nameLines.slice(0,2),42.8,75,{align:'center'});
+   rounded(7,82,71.6,39,3,pale);
+   const rows=[
+    ['EMPLOYEE ID',profile.employee_id||'Not assigned'],
+    ['DESIGNATION',profile.designation||profile.role||'—'],
+    ['EMAIL',profile.email||session.user.email||'—'],
+    ['PHONE',profile.phone||'—'],
+    ['ADDRESS',profile.address||'—']
+   ];
+   let y=89;
+   rows.forEach(([label,value],i)=>{
+    pdf.setTextColor(teal[0],teal[1],teal[2]);pdf.setFont('helvetica','bold');pdf.setFontSize(5.2);pdf.text(label,11,y);
+    pdf.setTextColor(ink[0],ink[1],ink[2]);pdf.setFont('helvetica','normal');pdf.setFontSize(6.2);
+    const valueLines=pdf.splitTextToSize(String(value??'—'),48).slice(0,i===4?2:1);
+    pdf.text(valueLines,34,y);
+    y+=i===4?9:6.5;
+   });
+   pdf.setDrawColor(gold[0],gold[1],gold[2]);pdf.setLineWidth(.6);pdf.line(8,124,77.6,124);
+   pdf.setTextColor(navy[0],navy[1],navy[2]);pdf.setFont('helvetica','bold');pdf.setFontSize(7.1);pdf.text(company,42.8,130,{align:'center'});
+   await saveGeneratedPdf(pdf,'PAL-VERIFY-Employee-ID-Card.pdf');
   }catch(err){
    console.error('PAL VERIFY ID-card download failed:',err);
    setError('ID Card download failed: '+(err?.message||String(err)));
-  }finally{
-   setLoading(false);
-  }
+  }finally{setLoading(false)}
  }
  async function exportPDF(){const pdf=new jsPDF();pdf.setFontSize(18);pdf.text('PAL VERIFY - CASE REPORT',14,18);pdf.setFontSize(9);pdf.text(new Date().toLocaleString(),14,25);let y=35;visible.forEach((c,i)=>{const line=[c.case_number||'-',c.customer_name||'-',c.type,c.status].join(' | ');pdf.text(line.slice(0,110),14,y);y+=7;if(y>280){pdf.addPage();y=18}});await saveGeneratedPdf(pdf,'pal-verify-report.pdf')}
  async function downloadCustomerReportsPDF(customerName,onlyReportId=null){
