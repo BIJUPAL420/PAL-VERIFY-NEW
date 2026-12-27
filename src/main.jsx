@@ -365,13 +365,21 @@ function App(){
   if(employeePhotoData){try{pdf.addImage(employeePhotoData,String(employeePhotoData).startsWith('data:image/png')?'PNG':'JPEG',6,27,21,21,undefined,'FAST')}catch(err){console.warn('Employee photo could not be added:',err)}}else{rounded(6,27,21,21,pale);pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(4);pdf.text('PHOTO',16.5,38,{align:'center'})}
   pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(7.1);
   pdf.text(pdf.splitTextToSize(String(profile.full_name||'Employee Name'),49).slice(0,1),31,31);
-  rounded(30,34,50,13,pale);
-  const rows=[['EMPLOYEE ID',profile.employee_id||'Not assigned'],['DESIGNATION',profile.designation||profile.role||'—'],['EMAIL',profile.email||session.user.email||'—'],['PHONE',profile.phone||'—']];
+  rounded(30,34,50,14,pale);
+  const rows=[
+   ['EMPLOYEE ID',profile.employee_id||'Not assigned'],
+   ['DESIGNATION',profile.designation||profile.role||'—'],
+   ['EMAIL',profile.email||session.user.email||'—'],
+   ['EMPLOYEE PHONE',profile.phone||'—'],
+   ['EMPLOYEE ADDRESS',profile.address||'—']
+  ];
   rows.forEach(([label,value],i)=>{
-   const x=i%2===0?32:57, yy=i<2?38:44;
-   pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(3.2);pdf.text(label,x,yy-1);
-   pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(3.7);
-   pdf.text(pdf.splitTextToSize(String(value),22).slice(0,1),x,yy+2.5);
+   const yy=[36.5,36.5,40.1,43.7,47.1][i];
+   const x=i===0?32:i===1?57:32;
+   const width=i<2?21:46;
+   pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(2.8);pdf.text(label,x,yy);
+   pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(3.3);
+   pdf.text(pdf.splitTextToSize(String(value),width).slice(0,1),x,yy+1.8);
   });
   pdf.setDrawColor(...gold);pdf.setLineWidth(.5);pdf.line(6,49,80,49);
   pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(3.5);pdf.text('PAL VERIFICATION PRIVATE LIMITED',6,51);
