@@ -386,22 +386,6 @@ function App(){
   });
   pdf.setDrawColor(gold[0],gold[1],gold[2]);pdf.setLineWidth(.5);pdf.line(6,49,80,49);
   pdf.setTextColor(muted[0],muted[1],muted[2]);pdf.setFont('helvetica','normal');pdf.setFontSize(3.5);pdf.text('PAL VERIFICATION PRIVATE LIMITED',6,51);
-  // BACK — company details
-  pdf.addPage([86,54],'landscape');header('COMPANY INFORMATION',true);
-  pdf.setTextColor(muted[0],muted[1],muted[2]);pdf.setFont('helvetica','bold');pdf.setFontSize(4.2);pdf.text('OFFICIAL COMPANY',6,25);
-  pdf.setTextColor(navy[0],navy[1],navy[2]);pdf.setFont('helvetica','bold');pdf.setFontSize(7.3);
-  pdf.text(company.slice(0,48),6,31);
-   pdf.setDrawColor(line[0],line[1],line[2]);pdf.setLineWidth(.35);pdf.line(6,34,80,34);
-   // Company phone and email appear before the registered address.
-   pdf.setTextColor(teal[0],teal[1],teal[2]);pdf.setFont('helvetica','bold');pdf.setFontSize(3.7);pdf.text('PHONE',6,38);
-   pdf.text('EMAIL',46,38);
-   pdf.setTextColor(ink[0],ink[1],ink[2]);pdf.setFont('helvetica','normal');pdf.setFontSize(4.1);
-   pdf.text(String(companyPhone||'Not updated by Admin').slice(0,25),6,42);
-   pdf.text(String(companyEmail||'Not updated by Admin').slice(0,25),46,42);
-   rounded(6,44,74,2,1,pale);
-   pdf.setTextColor(teal[0],teal[1],teal[2]);pdf.setFont('helvetica','bold');pdf.setFontSize(3.6);pdf.text('REGISTERED OFFICE ADDRESS',9,47);
-   pdf.setTextColor(ink[0],ink[1],ink[2]);pdf.setFont('helvetica','normal');pdf.setFontSize(4.4);
-   pdf.text(address.slice(0,48),9,50);
   await saveGeneratedPdf(pdf,'PAL-VERIFY-Employee-ID-Card.pdf');
   }catch(err){
    console.error('PAL VERIFY ID-card download failed:',err);
