@@ -384,3 +384,62 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
 .verifier-case-actions button{flex:1 1 125px;min-height:42px}
 .verifier-case-actions .case-location-link{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border-radius:10px;background:rgba(45,212,191,.1);color:#73e0d5;text-decoration:none;font-size:13px;font-weight:700}
 @media(max-width:420px){.verifier-case-card{padding:15px}.verifier-case-meta{gap:10px}.verifier-case-top h3{font-size:18px}}
+
+
+/* Final mobile drawer fix: smooth, predictable open/close on Android and tablets. */
+@media (max-width: 1024px) {
+  .mobile-menu {
+    display: inline-grid !important;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 7;
+  }
+  .sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: min(290px, 86vw) !important;
+    max-width: 86vw !important;
+    height: 100dvh !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    transform: translateX(-105%) !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: transform .28s cubic-bezier(.22,.8,.25,1), visibility 0s linear .28s !important;
+    z-index: 20 !important;
+  }
+  .sidebar.open {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transition: transform .28s cubic-bezier(.22,.8,.25,1), visibility 0s !important;
+  }
+  .mobile-sidebar-backdrop {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(5, 17, 32, .56) !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .22s ease, visibility 0s linear .22s !important;
+    z-index: 19 !important;
+  }
+  .sidebar.open ~ .mobile-sidebar-backdrop {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity .22s ease, visibility 0s !important;
+  }
+  .main { margin-left: 0 !important; }
+}
+@media (min-width: 1025px) {
+  .mobile-menu, .mobile-sidebar-backdrop { display: none !important; }
+  .sidebar { transform: none !important; visibility: visible !important; pointer-events: auto !important; }
+}
