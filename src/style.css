@@ -365,3 +365,22 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
 .sidebar .logout{border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:11px 13px;color:#c4d5e2}
 .sidebar .logout:hover{background:rgba(255,255,255,.08);color:#fff}
 @media(max-width:900px){.sidebar{padding-top:22px}.sidebar nav{gap:8px}.sidebar nav button{min-height:46px}}
+
+
+/* Verifier assigned-case cards */
+.verifier-case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:16px}
+.verifier-case-card{min-width:0;padding:18px;border:1px solid var(--border,#263548);border-radius:18px;background:linear-gradient(145deg,rgba(20,43,66,.96),rgba(10,25,42,.98));box-shadow:0 8px 24px rgba(0,0,0,.16);display:flex;flex-direction:column;gap:15px}
+.verifier-case-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,.18)}
+.verifier-case-label{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#69d5d0}
+.verifier-case-top h3{margin:5px 0 0;font-size:20px;letter-spacing:.5px;color:var(--text,#f8fafc)}
+.verifier-case-customer{display:flex;flex-direction:column;gap:4px}
+.verifier-case-customer strong{font-size:17px;color:var(--text,#f8fafc)}
+.verifier-case-customer small{color:var(--muted,#aab8c8)}
+.verifier-case-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.verifier-case-meta>div{min-width:0;display:flex;flex-direction:column;gap:5px}
+.verifier-case-meta span{font-size:11px;color:var(--muted,#aab8c8)}
+.verifier-case-meta b{font-size:13px;line-height:1.45;color:var(--text,#e7eef7);overflow-wrap:anywhere}
+.verifier-case-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto;padding-top:12px;border-top:1px solid rgba(148,163,184,.18)}
+.verifier-case-actions button{flex:1 1 125px;min-height:42px}
+.verifier-case-actions .case-location-link{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border-radius:10px;background:rgba(45,212,191,.1);color:#73e0d5;text-decoration:none;font-size:13px;font-weight:700}
+@media(max-width:420px){.verifier-case-card{padding:15px}.verifier-case-meta{gap:10px}.verifier-case-top h3{font-size:18px}}
