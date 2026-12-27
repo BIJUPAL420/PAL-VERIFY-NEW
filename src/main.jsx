@@ -32,7 +32,7 @@ async function saveGeneratedPdf(pdf,fileName){
   const base64=dataUri.split(',')[1];
   if(!base64)throw new Error('Could not prepare the PDF file.');
   const saved=await Filesystem.writeFile({path:fileName,data:base64,directory:Directory.Cache,recursive:true});
-  await Share.share({title:fileName,text:'PAL VERIFY PDF document',url:saved.uri,dialogTitle:'Save or share PDF'});
+  await Share.share({title:fileName,text:'PAL VERIFY PDF document',files:[saved.uri],dialogTitle:'Save or share PDF'});
   return;
  }
  pdf.save(fileName);
