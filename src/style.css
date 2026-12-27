@@ -443,3 +443,37 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
   .mobile-menu, .mobile-sidebar-backdrop { display: none !important; }
   .sidebar { transform: none !important; visibility: visible !important; pointer-events: auto !important; }
 }
+
+
+/* Compact verifier case cards */
+.verifier-case-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));
+  gap:10px;
+}
+.verifier-case-card{
+  padding:12px;
+  border-radius:14px;
+  gap:10px;
+}
+.verifier-case-top{padding-bottom:8px;gap:7px}
+.verifier-case-label{font-size:9px;letter-spacing:1px}
+.verifier-case-top h3{font-size:16px;margin-top:3px}
+.verifier-case-customer{gap:3px}
+.verifier-case-customer strong{font-size:14px}
+.verifier-case-customer small{font-size:11px}
+.verifier-case-meta{gap:8px}
+.verifier-case-meta>div{gap:3px}
+.verifier-case-meta span{font-size:10px}
+.verifier-case-meta b{font-size:11px;line-height:1.35}
+.verifier-case-actions{gap:6px;padding-top:8px}
+.verifier-case-actions button{flex:1 1 100px;min-height:34px;padding:7px 9px;font-size:11px}
+.verifier-case-actions .case-location-link{padding:7px 9px;font-size:11px}
+@media(max-width:420px){
+  .verifier-case-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .verifier-case-card{padding:10px;gap:8px}
+  .verifier-case-top h3{font-size:14px}
+  .verifier-case-customer strong{font-size:12px}
+  .verifier-case-meta{grid-template-columns:1fr;gap:6px}
+  .verifier-case-actions{flex-direction:column}
+  .verifier-case-actions button,.verifier-case-actions .case-location-link{width:100%;justify-content:center}
+}
