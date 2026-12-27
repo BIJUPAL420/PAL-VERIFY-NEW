@@ -229,3 +229,6 @@ button.link:hover,.link:hover{background:#d9f1eb;color:#075f5a}
 .modal-actions{gap:10px}
 .modal-actions button{min-width:100px}
 @media(max-width:560px){button.primary,.primary,button.secondary,.secondary,button.danger,.danger{min-height:38px;padding:9px 12px;border-radius:9px}.table-actions button{min-height:34px}}
+
+/* Keep the mobile navigation drawer closed until the menu button is tapped. */
+@media(max-width:1024px){.sidebar:not(.open){transform:translate3d(-110%,0,0)!important;visibility:hidden!important;pointer-events:none!important}.sidebar.open{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}.mobile-sidebar-backdrop{display:none!important}}
