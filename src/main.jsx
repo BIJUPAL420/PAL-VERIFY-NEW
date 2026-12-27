@@ -368,7 +368,7 @@ function App(){
   rounded(30,34,50,14,pale);
   const rows=[
    ['EMPLOYEE ID',profile.employee_id||'Not assigned'],
-   ['EMPLOYEE DESIGNATION',profile.designation||profile.role||'—'],
+   ['DESIGNATION',profile.designation||profile.role||'—'],
    ['EMPLOYEE EMAIL',profile.email||session.user.email||'—'],
    ['EMPLOYEE PHONE',profile.phone||'—'],
    ['EMPLOYEE ADDRESS',profile.address||'—']
