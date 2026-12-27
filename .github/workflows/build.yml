@@ -23,8 +23,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick librsvg2-bin
-          convert public/pal-verify-eagle.jpg -resize 192x192^ -gravity center -extent 192x192 public/pal-verify-icon-192.png
-          convert public/pal-verify-eagle.jpg -resize 512x512^ -gravity center -extent 512x512 public/pal-verify-icon-512.png
+          convert public/pal-verify-user-logo.jpg -resize 192x192^ -gravity center -extent 192x192 public/pal-verify-icon-192.png
+          convert public/pal-verify-user-logo.jpg -resize 512x512^ -gravity center -extent 512x512 public/pal-verify-icon-512.png
       - run: npm install
       - name: Build web app
         run: npm run build
@@ -45,8 +45,8 @@ jobs:
       - name: Generate native Android app icons
         run: |
           mkdir -p assets
-          convert public/pal-verify-eagle.jpg -resize 1024x1024^ -gravity center -extent 1024x1024 assets/icon.png
-          convert public/pal-verify-eagle.jpg -resize 2732x2732^ -gravity center -extent 2732x2732 assets/splash.png
+          convert public/pal-verify-user-logo.jpg -resize 1024x1024^ -gravity center -extent 1024x1024 assets/icon.png
+          convert public/pal-verify-user-logo.jpg -resize 2732x2732^ -gravity center -extent 2732x2732 assets/splash.png
           npx --yes @capacitor/assets generate --android --iconBackgroundColor '#062a91' --splashBackgroundColor '#062a91'
       - name: Sync Android project
         run: npx cap sync android
