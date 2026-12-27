@@ -755,3 +755,42 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
     max-width: 78vw !important;
   }
 }
+
+
+/* Extra-compact mobile sidebar so more dashboard remains visible */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: min(220px, 62vw) !important;
+    max-width: 62vw !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  .sidebar>.brand {
+    gap: 7px;
+    padding-left: 7px;
+    padding-right: 7px;
+    font-size: 15px;
+  }
+  .sidebar>.brand .logo-img {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+  }
+  .sidebar nav button {
+    min-height: 42px;
+    padding: 8px 9px;
+    gap: 9px;
+    font-size: 12px;
+  }
+  .sidebar nav button svg {
+    width: 17px;
+    height: 17px;
+    padding: 6px;
+  }
+  .sidebar .role-chip {
+    font-size: 10px;
+    padding: 6px 9px;
+    margin-left: 2px;
+    margin-right: 2px;
+  }
+}
