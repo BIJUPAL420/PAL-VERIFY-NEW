@@ -22,7 +22,7 @@ function getVerificationFields(type){
   'Office Verification':[['meet_person','Meet Person'],['relationship_with_meet_person','Relationship with Meet Person'],['designation','Designation'],['office_setup','Office Setup'],['sign_board','Sign Board'],['sign_in_years','Since in Years'],['office_staff','Office Staff'],['building','Building'],['address_pin','Address & Pin'],['neighbor_feedback','Neighbour Feedback']],
   'Employee Verification':[['employee_meet_person','Meet Person'],['employee_relationship','Relationship with Employee'],['employee_family_member','Family Member'],['employee_earning_member','Earning Member'],['employee_building_structure','Building Structure'],['employee_visit_address','Address with Pin Code'],['employee_neighbor_feedback','Neighbour Feedback']],
   'Document Verification':[['document_meet_person','Meet Person'],['document_designation','Designation'],['document_address','Address'],['document_building_structure','Building / Office Structure'],['document_verification_mark','Verification Report Mark']],
-  'Address Verification':[['visited_address','Address visited'],['address_match','Does address match?'],['person_met','Person met at address'],['local_confirmation','Local confirmation']]
+  'Address Verification':[['address_meet_person','Meet Person'],['address_relationship_with_applicant','Relationship with Applicant'],['address_family_member','Family Member'],['address_earning_member','Earning Member'],['address_building_office_structure','Building / Office Structure'],['address_neighbour_feedback','Neighbour Feedback']]
  };
  return fields[type]||[['observations','Field observations'],['verification_result','Verification result']];
 }
