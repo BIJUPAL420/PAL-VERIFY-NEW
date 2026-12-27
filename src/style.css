@@ -349,3 +349,19 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
   .table-actions button{min-height:34px;padding:7px 9px}
   .modal-actions button{min-width:0;flex:1}
 }
+
+
+/* Premium PAL VERIFY sidebar navigation */
+.sidebar{background:linear-gradient(165deg,#0b2036 0%,#123a50 58%,#0d2a40 100%);padding:24px 15px}
+.sidebar .brand{padding:4px 7px 12px;font-size:18px;letter-spacing:1px}
+.sidebar .role-chip{margin:18px 5px 22px;background:rgba(91,214,190,.12);border:1px solid rgba(91,214,190,.22);color:#8ce5d1}
+.sidebar nav{gap:9px;padding:0 2px}
+.sidebar nav button{position:relative;width:100%;min-height:48px;padding:11px 13px;border:1px solid transparent;border-radius:13px;background:rgba(255,255,255,.035);color:#c4d5e2;font-size:13px;font-weight:650;letter-spacing:.1px;transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.sidebar nav button svg{width:19px;height:19px;flex:0 0 19px;padding:8px;box-sizing:content-box;border-radius:10px;background:rgba(123,183,205,.13);color:#83d9d0;transition:all .18s ease}
+.sidebar nav button:hover{transform:translateX(2px);background:rgba(255,255,255,.09);border-color:rgba(133,210,215,.18);color:#fff}
+.sidebar nav button.active{background:linear-gradient(105deg,rgba(35,170,151,.27),rgba(53,116,153,.2));border-color:rgba(105,226,204,.32);color:#fff;box-shadow:0 7px 20px rgba(0,0,0,.15),inset 3px 0 0 #58d6bd}
+.sidebar nav button.active svg{background:#45bda9;color:#082d3b;box-shadow:0 3px 10px rgba(69,189,169,.25)}
+.sidebar .side-bottom .user{border-top:1px solid rgba(180,218,231,.17);padding:16px 5px}
+.sidebar .logout{border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:11px 13px;color:#c4d5e2}
+.sidebar .logout:hover{background:rgba(255,255,255,.08);color:#fff}
+@media(max-width:900px){.sidebar{padding-top:22px}.sidebar nav{gap:8px}.sidebar nav button{min-height:46px}}
