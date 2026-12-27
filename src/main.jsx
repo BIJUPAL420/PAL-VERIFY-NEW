@@ -341,6 +341,8 @@ function App(){
  async function saveProfile(e){e.preventDefault();if(profile?.role!=='admin'){setShowProfileForm(false);setError('Only Admin can change profile details.');return}setLoading(true);setError('');const payload={full_name:profileForm.full_name.trim(),...(profile?.role==='admin'?{company_name:profileForm.company_name.trim()||null,company_email:profileForm.company_email.trim()||null,company_phone:profileForm.company_phone.trim()||null}:{})};const{data,error}=await db.from('profiles').update(payload).eq('id',session.user.id).select('*').single();if(error){setError('Profile update failed: '+error.message)}else{setProfile(data);setShowProfileForm(false);setError('Profile updated successfully.')}setLoading(false)}
  async function downloadMyIdCard(){
   if(!profile||!session?.user)return;
+  setLoading(true);setError('');
+  try{
   const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:[86,54]});
   const navy=[13,35,57],deep=[8,25,43],teal=[0,153,145],gold=[211,170,91],ink=[31,48,65],muted=[105,122,137],pale=[239,247,247],line=[220,231,234];
   const company='PAL VERIFICATION PRIVATE LIMITED';
@@ -398,7 +400,13 @@ function App(){
    pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(3.6);pdf.text('REGISTERED OFFICE ADDRESS',9,47);
    pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(4.4);
    pdf.text(pdf.splitTextToSize(address,67).slice(0,1),9,50);
-  pdf.save('PAL-VERIFY-Employee-ID-Card.pdf');
+  await saveGeneratedPdf(pdf,'PAL-VERIFY-Employee-ID-Card.pdf');
+  }catch(err){
+   console.error('PAL VERIFY ID-card download failed:',err);
+   setError('ID Card download failed: '+(err?.message||String(err)));
+  }finally{
+   setLoading(false);
+  }
  }
  async function exportPDF(){const pdf=new jsPDF();pdf.setFontSize(18);pdf.text('PAL VERIFY - CASE REPORT',14,18);pdf.setFontSize(9);pdf.text(new Date().toLocaleString(),14,25);let y=35;visible.forEach((c,i)=>{const line=[c.case_number||'-',c.customer_name||'-',c.type,c.status].join(' | ');pdf.text(line.slice(0,110),14,y);y+=7;if(y>280){pdf.addPage();y=18}});await saveGeneratedPdf(pdf,'pal-verify-report.pdf')}
  async function downloadCustomerReportsPDF(customerName,onlyReportId=null){
