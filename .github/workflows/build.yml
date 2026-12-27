@@ -45,7 +45,8 @@ jobs:
       - name: Generate native Android app icons
         run: |
           mkdir -p assets
-          cp public/pal-verify-logo.svg assets/logo.svg
+          convert public/pal-verify-eagle.jpg -resize 1024x1024^ -gravity center -extent 1024x1024 assets/icon.png
+          convert public/pal-verify-eagle.jpg -resize 2732x2732^ -gravity center -extent 2732x2732 assets/splash.png
           npx --yes @capacitor/assets generate --android --iconBackgroundColor '#062a91' --splashBackgroundColor '#062a91'
       - name: Sync Android project
         run: npx cap sync android
