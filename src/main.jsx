@@ -118,7 +118,7 @@ function App(){
     const{data,error}=await db.from('cases').update(payload).eq('id',form.id).select('*').single();
     if(error)throw error;savedCase=data;
    }else{
-    payload.created_by=session.user.id;
+    payload.created_by=profile?.role==='admin'?(users.find(u=>u.role==='company'&&String(u.company_name||'').trim().toLowerCase()===String(form.organization_name||'').trim().toLowerCase())?.id||session.user.id):session.user.id;
     const{data,error}=await db.from('cases').insert(payload).select('*').single();
     if(error)throw error;savedCase=data;
    }
