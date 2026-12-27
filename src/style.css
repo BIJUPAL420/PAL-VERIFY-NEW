@@ -633,3 +633,9 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
 .verifier-case-open-hint{font-size:9px;margin-top:1px}
 @media(max-width:900px){.verifier-case-list{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:560px){.verifier-case-card{padding:9px 11px}.verifier-case-card-actions{gap:5px}}
+
+
+/* Distinctive assigned-person buttons in case tables */
+.assigned-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 12px;border:1px solid #9bd8d0;border-radius:999px;background:linear-gradient(135deg,#e8fbf7,#f1f7ff);color:#08796f;font-size:12px;font-weight:700;line-height:1.25;white-space:normal;text-align:left;box-shadow:0 2px 7px rgba(8,121,111,.10);cursor:default;opacity:1!important}
+.assigned-chip:disabled{color:#08796f;opacity:1!important;-webkit-text-fill-color:#08796f}
+.assigned-chip-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#10a88f;box-shadow:0 0 0 3px rgba(16,168,143,.14)}
