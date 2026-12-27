@@ -380,15 +380,17 @@ function App(){
   pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(4.2);pdf.text('OFFICIAL COMPANY',6,25);
   pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(7.3);
   pdf.text(pdf.splitTextToSize(company,73).slice(0,1),6,31);
-  pdf.setDrawColor(...line);pdf.setLineWidth(.35);pdf.line(6,34,80,34);
-  rounded(6,37,74,10,pale);
-  pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(3.8);pdf.text('REGISTERED OFFICE',9,41);
-  pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(5);
-  pdf.text(pdf.splitTextToSize(address,67).slice(0,1),9,44.5);
-  pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(3.7);pdf.text('EMAIL',6,50);
-  pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(4.2);pdf.text(pdf.splitTextToSize(companyEmail||'Not updated by Admin',31).slice(0,1),6,52);
-  pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(3.7);pdf.text('PHONE',46,50);
-  pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(4.2);pdf.text(pdf.splitTextToSize(companyPhone||'Not updated by Admin',33).slice(0,1),46,52);
+   pdf.setDrawColor(...line);pdf.setLineWidth(.35);pdf.line(6,34,80,34);
+   // Company phone and email appear before the registered address.
+   pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(3.7);pdf.text('PHONE',6,38);
+   pdf.text('EMAIL',46,38);
+   pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(4.1);
+   pdf.text(pdf.splitTextToSize(companyPhone||'Not updated by Admin',34).slice(0,1),6,42);
+   pdf.text(pdf.splitTextToSize(companyEmail||'Not updated by Admin',34).slice(0,1),46,42);
+   rounded(6,44,74,7,pale);
+   pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(3.6);pdf.text('REGISTERED OFFICE ADDRESS',9,47);
+   pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(4.4);
+   pdf.text(pdf.splitTextToSize(address,67).slice(0,1),9,50);
   pdf.save('PAL-VERIFY-Employee-ID-Card.pdf');
  }
  async function exportPDF(){const pdf=new jsPDF();pdf.setFontSize(18);pdf.text('PAL VERIFY - CASE REPORT',14,18);pdf.setFontSize(9);pdf.text(new Date().toLocaleString(),14,25);let y=35;visible.forEach((c,i)=>{const line=[c.case_number||'-',c.customer_name||'-',c.type,c.status].join(' | ');pdf.text(line.slice(0,110),14,y);y+=7;if(y>280){pdf.addPage();y=18}});await saveGeneratedPdf(pdf,'pal-verify-report.pdf')}
