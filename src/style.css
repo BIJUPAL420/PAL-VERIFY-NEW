@@ -202,3 +202,30 @@ header .mobile-menu{color:#176f70;border-radius:8px;padding:7px}
 .case-location-link:hover{transform:translateY(-1px);box-shadow:0 5px 13px rgba(20,105,100,.2);background:linear-gradient(135deg,#d9f7ee,#dfeaff)}
 .case-location-pin{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(145deg,#12a58b,#2868b5);box-shadow:0 2px 5px rgba(21,100,130,.25)}
 .case-location-arrow{font-size:14px;color:#3672a0;margin-left:1px}
+
+
+/* PAL VERIFY — unified premium button system across every screen */
+button{font-weight:750;letter-spacing:.08px;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease; -webkit-tap-highlight-color:transparent}
+button:focus-visible,a.primary:focus-visible,a.secondary:focus-visible{outline:3px solid #6ccbbb;outline-offset:2px}
+button:active:not(:disabled){transform:translateY(1px) scale(.985)}
+button:disabled{opacity:.55;cursor:not-allowed;box-shadow:none;transform:none}
+button.primary,.primary{min-height:38px;padding:9px 15px;border-radius:10px;background:linear-gradient(120deg,#087f78,#16a18f);border:1px solid #08766f;color:#fff;box-shadow:0 4px 11px #087f7828}
+button.primary:hover,.primary:hover{background:linear-gradient(120deg,#066d68,#108878);box-shadow:0 6px 15px #087f7838;transform:translateY(-1px)}
+button.secondary,.secondary{min-height:36px;padding:8px 13px;border-radius:10px;background:linear-gradient(135deg,#f0f6fb,#e4eef7);border:1px solid #cbdce9;color:#28516d;box-shadow:0 2px 6px #23475e0c}
+button.secondary:hover,.secondary:hover{background:linear-gradient(135deg,#e5f0f8,#d9e8f3);border-color:#aac8dc;box-shadow:0 4px 10px #23475e18;transform:translateY(-1px)}
+button.danger,.danger{min-height:35px;padding:8px 12px;border-radius:9px;background:linear-gradient(120deg,#fff1f0,#ffe5e3);border:1px solid #f2c8c5;color:#ad3935;box-shadow:0 2px 6px #a8323210}
+button.danger:hover,.danger:hover{background:linear-gradient(120deg,#ffe6e3,#ffd8d5);border-color:#e8aaa5;transform:translateY(-1px)}
+button.link,.link{padding:5px 7px;border-radius:7px;color:#087f78;background:#e9f7f4;font-weight:800}
+button.link:hover,.link:hover{background:#d9f1eb;color:#075f5a}
+.table-actions button:not(.secondary):not(.danger){padding:8px 11px;border-radius:9px;background:linear-gradient(135deg,#e9f7f3,#dff1ee);border:1px solid #c7e8df;color:#08766e}
+.table-actions button:not(.secondary):not(.danger):hover{background:linear-gradient(135deg,#d9f1ea,#cce9e4);transform:translateY(-1px)}
+.icon-btn,.mobile-menu{width:36px;height:36px;display:inline-grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#edf5fa,#e4edf5);border:1px solid #d5e3ed;color:#315a75;box-shadow:0 2px 7px #17324d10}
+.icon-btn:hover,.mobile-menu:hover{background:#dcecf4;color:#126f70;transform:translateY(-1px)}
+.sidebar nav button{border:1px solid transparent;border-radius:10px;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.sidebar nav button:hover{border-color:#ffffff18;transform:translateX(2px)}
+.sidebar nav button.active{border-color:#ffffff20}
+.logout{border:1px solid transparent;border-radius:10px}
+.logout:hover{background:#ffffff12;color:#fff;border-color:#ffffff20}
+.modal-actions{gap:10px}
+.modal-actions button{min-width:100px}
+@media(max-width:560px){button.primary,.primary,button.secondary,.secondary,button.danger,.danger{min-height:38px;padding:9px 12px;border-radius:9px}.table-actions button{min-height:34px}}
