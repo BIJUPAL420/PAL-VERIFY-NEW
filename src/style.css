@@ -639,3 +639,19 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
 .assigned-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:5px 8px;border:1px solid #9bd8d0;border-radius:999px;background:linear-gradient(135deg,#e8fbf7,#f1f7ff);color:#08796f;font-size:10px;font-weight:700;line-height:1.2;white-space:normal;text-align:left;box-shadow:0 1px 4px rgba(8,121,111,.09);cursor:default;opacity:1!important}
 .assigned-chip:disabled{color:#08796f;opacity:1!important;-webkit-text-fill-color:#08796f}
 .assigned-chip-dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#10a88f;box-shadow:0 0 0 2px rgba(16,168,143,.14)}
+
+
+/* Compact Team & Users member cards */
+.team-users-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:9px}
+.team-user-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;border:1px solid var(--border,#dce4ec);border-radius:12px;background:var(--card,#fff);box-shadow:0 3px 10px rgba(20,40,70,.05)}
+.team-user-head{display:flex;align-items:center;gap:8px;min-width:0}
+.team-user-avatar{width:36px!important;height:36px!important;min-width:36px!important;border-radius:10px!important;font-size:14px!important}
+.team-user-identity{display:flex;flex:1;flex-direction:column;gap:2px;min-width:0}
+.team-user-identity b{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+.team-user-identity small{font-size:10px;line-height:1.25;opacity:.72;overflow-wrap:anywhere}
+.team-user-employee{padding:6px 8px;border-radius:8px;background:var(--soft,#f3f6fa);font-size:11px;line-height:1.25}
+.team-user-employee span{display:block;opacity:.7;font-size:10px}
+.team-user-employee b{display:block;margin-top:2px;font-size:11px;overflow-wrap:anywhere}
+.team-user-actions{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:auto}
+.team-user-actions button,.team-user-actions select{flex:1 1 70px;min-width:0;min-height:29px;padding:5px 7px;font-size:10px;border-radius:7px}
+@media(max-width:420px){.team-users-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.team-user-card{padding:8px;gap:7px}.team-user-actions button,.team-user-actions select{font-size:9px;padding:5px 4px}}
