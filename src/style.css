@@ -712,3 +712,14 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
 .team-users-two-line{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
 .team-user-mini-summary{min-height:38px;padding:5px 9px}
 .team-user-mini-text b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+
+/* Team & Users: all member info and controls stay visible on one row */
+.team-users-two-line{display:flex!important;flex-direction:column!important;gap:5px!important}
+.team-user-row{display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important;min-width:0!important;padding:6px 8px!important;border-radius:8px!important;white-space:nowrap!important}
+.team-user-row .team-user-mini-avatar{width:24px;height:24px;flex:0 0 24px;font-size:10px}
+.team-user-row-name{flex:0 1 95px;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10px;font-weight:700}
+.team-user-row-email{flex:1 1 100px;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10px;opacity:.75}
+.team-user-row-actions{display:flex;flex:0 0 auto;align-items:center;gap:4px}
+.team-user-row-actions button,.team-user-row-actions select{min-height:26px;padding:4px 6px;font-size:9px;border-radius:6px}
+@media(max-width:420px){.team-user-row{gap:4px!important;padding:5px 6px!important}.team-user-row-name{flex-basis:65px;font-size:9px}.team-user-row-email{font-size:9px}.team-user-row-actions button,.team-user-row-actions select{padding:4px;font-size:8px}}
