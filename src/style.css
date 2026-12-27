@@ -512,3 +512,25 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
   .verifier-case-actions{flex-direction:row}
   .verifier-case-actions button{flex:1 1 125px;min-height:40px}
 }
+
+
+/* Verifier cases: keep the normal original size and layout, with a clean card appearance. */
+.verifier-case-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));
+  justify-content:stretch;
+  gap:16px;
+}
+.verifier-case-card{
+  width:auto;
+  max-width:none;
+  padding:18px;
+  border:1px solid var(--border,#263548);
+  border-radius:16px;
+  background:var(--panel,rgba(20,43,66,.96));
+  box-shadow:0 4px 14px rgba(0,0,0,.12);
+  gap:15px;
+}
+@media(max-width:560px){
+  .verifier-case-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .verifier-case-card{width:100%;max-width:none;padding:16px;gap:13px}
+}
