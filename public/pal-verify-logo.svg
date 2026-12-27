@@ -1,10 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071b49"/><stop offset="1" stop-color="#06102d"/></linearGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0a0"/><stop offset=".45" stop-color="#e9ad24"/><stop offset="1" stop-color="#a96508"/></linearGradient><linearGradient id="blue" x2="1" y2="1"><stop stop-color="#35d39a"/><stop offset="1" stop-color="#07834f"/></linearGradient></defs>
-<circle cx="256" cy="256" r="246" fill="url(#bg)" stroke="url(#gold)" stroke-width="12"/><circle cx="256" cy="256" r="226" fill="none" stroke="url(#blue)" stroke-width="7"/>
-<path d="M74 210 Q103 95 230 73 Q190 105 183 137 Q235 91 294 103 Q269 121 259 145 Q321 119 374 156 L327 171 369 195 312 204 346 230 278 224 246 267 187 246 139 269 111 239Z" fill="#f5fbff" stroke="#8ebbe9" stroke-width="5" stroke-linejoin="round"/>
-<path d="M280 164 Q329 137 372 158 L344 183 381 198 342 213 310 205 283 187Z" fill="url(#gold)" stroke="#fff0a0" stroke-width="4"/><circle cx="300" cy="154" r="8" fill="#ffcf35" stroke="#081735" stroke-width="4"/>
-<path d="M352 238 L414 260 402 343 352 374 302 343 290 260Z" fill="url(#blue)" stroke="url(#gold)" stroke-width="8"/><path d="M322 302l23 23 49-55" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M74 366 Q256 337 438 366 L424 420 Q256 447 88 420Z" fill="#071a43" stroke="url(#gold)" stroke-width="6"/>
-<text x="256" y="398" text-anchor="middle" font-family="Arial,sans-serif" font-size="47" font-weight="900" letter-spacing="1" fill="#fff">PAL VERIFY</text>
-<text x="256" y="444" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2.5" fill="#48d4df">TRUSTED VERIFICATION PARTNER</text>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06143d"/><stop offset=".48" stop-color="#087fe4"/><stop offset="1" stop-color="#061b54"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4a8"/><stop offset=".38" stop-color="#ffca28"/><stop offset=".72" stop-color="#f49a00"/><stop offset="1" stop-color="#ffe36b"/></linearGradient>
+ <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#dcecff"/><stop offset="1" stop-color="#86b9f4"/></linearGradient>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#36f0d2"/><stop offset="1" stop-color="#00a6d8"/></linearGradient>
+ <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08a9f5"/><stop offset="1" stop-color="#06184c"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect x="8" y="8" width="496" height="496" rx="76" fill="url(#bg)" stroke="url(#gold)" stroke-width="12"/>
+<rect x="23" y="23" width="466" height="466" rx="63" fill="none" stroke="#24c8ee" stroke-width="5"/>
+<path d="M44 245C55 113 167 43 302 55c-79 15-128 46-159 96 67-42 145-40 210-5-57-1-97 17-132 46 65-16 125 1 177 43-72-16-127-7-177 27 54 7 93 29 127 65-74-22-134-12-193 31-50-18-88-54-111-113Z" fill="url(#teal)" opacity=".9"/>
+<path d="M64 239C83 124 177 66 291 72c-66 17-110 45-145 91 67-38 128-36 184-12-57 3-98 23-132 51 67-9 119 9 164 43-66-8-115 3-157 30 46 10 81 31 109 60-66-20-119-13-166 20-45-20-70-55-84-116Z" fill="url(#ice)" stroke="#9fcaff" stroke-width="4"/>
+<path d="M93 229c42-81 103-122 185-128-42 21-68 43-87 72 47-24 89-26 130-10-44 8-74 25-98 48 46-7 84 4 117 27-51-3-87 9-119 30 35 8 61 23 83 46-51-15-91-9-129 17-40-16-67-49-82-102Z" fill="#09245b"/>
+<path d="M105 218c44-75 101-111 172-116-35 17-58 39-76 64 43-20 79-20 113-8-36 8-63 23-84 43 39-5 70 5 99 24-43-1-73 9-101 28 31 8 52 20 71 39-44-12-76-7-108 16-37-16-66-46-86-90Z" fill="#fff"/>
+<path d="M277 145c36-24 76-25 112-8l-24 20 30 17-42 9-37-12-39-26Z" fill="url(#gold)" stroke="#fff1a6" stroke-width="4"/>
+<path d="M284 158c19-10 39-12 57-7-11 4-20 9-28 17l-29-1Z" fill="#071638"/>
+<circle cx="292" cy="141" r="13" fill="#061b48"/><circle cx="294" cy="140" r="8" fill="url(#gold)"/><circle cx="296" cy="137" r="3" fill="#fff"/>
+<path d="M367 198 439 224 426 316 367 354 309 316 296 224Z" fill="#06163d" stroke="url(#gold)" stroke-width="11"/>
+<path d="M367 209 426 231 415 307 367 337 320 307 309 231Z" fill="url(#shield)" stroke="#29c9ef" stroke-width="4"/>
+<path d="m337 270 22 23 44-50" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45 354Q256 333 467 354L455 397Q256 420 57 397Z" fill="#fff" opacity=".97"/>
+<text x="256" y="382" text-anchor="middle" font-family="Arial,sans-serif" font-size="78" font-weight="900" letter-spacing="-4" fill="#061b50">PAL</text>
+<path d="M138 386Q238 319 325 346" fill="none" stroke="url(#gold)" stroke-width="9"/>
+<rect x="34" y="397" width="444" height="76" rx="25" fill="#06194d" stroke="#26c9f4" stroke-width="5"/>
+<text x="256" y="454" text-anchor="middle" font-family="Arial,sans-serif" font-size="57" font-weight="900" letter-spacing="2" fill="#fff">VERIFY</text>
+<path d="M55 437h43m-37 12h31M414 437h43m-37 12h31" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
 </svg>
