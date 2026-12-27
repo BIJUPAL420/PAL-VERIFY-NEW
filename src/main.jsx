@@ -349,12 +349,12 @@ function App(){
   const address='DUBRAJPUR, BIRBHUM PIN CODE- 731123';
   const companyEmail=String(profile.company_email||'');
   const companyPhone=String(profile.company_phone||'');
-  const rounded=(x,y,w,h,r,fill)=>{pdf.setFillColor(...fill);pdf.roundedRect(x,y,w,h,r,r,'F')};
+  const rounded=(x,y,w,h,r,fill)=>{pdf.setFillColor(...fill);pdf.rect(x,y,w,h,'F')};
   const header=(label,back=false)=>{
    rounded(1,1,84,52,3,deep);rounded(2,2,82,50,2.5,[255,255,255]);
-   pdf.setFillColor(...navy);pdf.roundedRect(2,2,82,17,2.5,2.5,'F');
+   pdf.setFillColor(...navy);pdf.rect(2,2,82,17,'F');
    pdf.setFillColor(...teal);pdf.rect(2,16,82,3,'F');
-   pdf.setFillColor(...gold);pdf.circle(76,10,4,'F');pdf.setFillColor(...navy);pdf.circle(76,10,2.2,'F');
+   pdf.setFillColor(...gold);pdf.rect(73,7,6,6,'F');pdf.setFillColor(...navy);pdf.rect(74.5,8.5,3,3,'F');
    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.text('PAL VERIFY',6,9.5);
    pdf.setFont('helvetica','normal');pdf.setFontSize(4.2);pdf.setTextColor(207,224,231);pdf.text(label.toUpperCase(),6,14);
    pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(4);pdf.text(back?'BACK • COMPANY':'FRONT • EMPLOYEE',80,51,{align:'right'});
@@ -385,7 +385,7 @@ function App(){
   pdf.setDrawColor(...gold);pdf.setLineWidth(.5);pdf.line(6,49,80,49);
   pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(3.5);pdf.text('PAL VERIFICATION PRIVATE LIMITED',6,51);
   // BACK — company details
-  pdf.addPage([86,54],'landscape');header('COMPANY INFORMATION',true);
+  pdf.addPage([86,54]);header('COMPANY INFORMATION',true);
   pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(4.2);pdf.text('OFFICIAL COMPANY',6,25);
   pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(7.3);
   pdf.text(company.slice(0,48),6,31);
