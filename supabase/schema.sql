@@ -414,3 +414,8 @@ begin
   return new;
 end;
 $$;
+
+
+-- Company contact details maintained by Admin and printed on employee I-Cards.
+alter table public.profiles add column if not exists company_email text;
+alter table public.profiles add column if not exists company_phone text;
