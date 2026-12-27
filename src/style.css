@@ -575,3 +575,34 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
 .verifier-case-open-hint{font-size:9px;opacity:.55;margin-top:6px}
 @media(max-width:900px){.verifier-case-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
 @media(max-width:560px){.verifier-case-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.verifier-case-card{padding:8px}.verifier-case-card-actions{gap:4px}.verifier-case-card-actions button,.verifier-case-card-actions a{padding:5px 6px;font-size:9px}}
+
+
+/* Verifier cases: one compact, narrow card per row across the full screen. */
+.verifier-case-list{
+  display:grid;
+  width:100%;
+  grid-template-columns:minmax(0,1fr);
+  gap:7px;
+}
+.verifier-case-card{
+  width:100%;
+  max-width:100%;
+  padding:8px 11px;
+  border-radius:9px;
+  gap:5px;
+}
+.verifier-case-card-top>b{font-size:11px}
+.verifier-case-customer{font-size:12px;margin-top:3px}
+.verifier-case-meta{font-size:10px;margin-top:2px}
+.verifier-case-card-actions{gap:5px;margin-top:6px}
+.verifier-case-card-actions button,
+.verifier-case-card-actions a{font-size:10px;padding:5px 8px;min-height:28px}
+.verifier-case-open-hint{font-size:9px;margin-top:3px}
+@media(max-width:900px){
+  .verifier-case-list{grid-template-columns:minmax(0,1fr);gap:7px}
+}
+@media(max-width:560px){
+  .verifier-case-list{grid-template-columns:minmax(0,1fr);gap:6px}
+  .verifier-case-card{max-width:100%;padding:8px 10px}
+  .verifier-case-card-actions{gap:4px}
+}
