@@ -118,7 +118,7 @@ function App(){
     const{data,error}=await db.from('cases').update(payload).eq('id',form.id).select('*').single();
     if(error)throw error;savedCase=data;
    }else{
-    payload.created_by=profile?.role==='admin'?(users.find(u=>u.role==='company'&&String(u.company_name||'').trim().toLowerCase()===String(form.organization_name||'').trim().toLowerCase())?.id||session.user.id):session.user.id;
+    payload.created_by=session.user.id;
     const{data,error}=await db.from('cases').insert(payload).select('*').single();
     if(error)throw error;savedCase=data;
    }
@@ -341,7 +341,7 @@ function App(){
  }
  const visibleFieldReports=profile?.role==='supervisor'?fieldReports.filter(r=>cases.some(c=>c.id===r.case_id&&c.supervisor_id===session?.user?.id)):profile?.role==='company'?fieldReports.filter(r=>cases.some(c=>c.id===r.case_id&&c.created_by===session?.user?.id)):fieldReports;
  const formatReportCaseNumber=(value)=>{const digits=String(value||'').replace(/\D/g,'');return digits?'PV-'+String(Number(digits)):'Not available'};
- const visible=useMemo(()=>cases.filter(c=>[c.case_number,c.customer_name,c.phone,c.type,c.status].join(' ').toLowerCase().includes(query.toLowerCase())&&(profile?.role==='admin'||(profile?.role==='company'&&c.created_by===session?.user?.id)||(profile?.role==='supervisor'&&c.supervisor_id===session?.user?.id)||(profile?.role==='verifier'&&c.verifier_id===session?.user?.id))),[cases,query,profile,session]);
+ const visible=useMemo(()=>cases.filter(c=>[c.case_number,c.customer_name,c.phone,c.type,c.status].join(' ').toLowerCase().includes(query.toLowerCase())&&(profile?.role==='admin'||(profile?.role==='company'&&(c.created_by===session?.user?.id||String(c.organization_name||'').trim().toLowerCase()===String(profile?.company_name||'').trim().toLowerCase()))||(profile?.role==='supervisor'&&c.supervisor_id===session?.user?.id)||(profile?.role==='verifier'&&c.verifier_id===session?.user?.id))),[cases,query,profile,session]);
  const stats=[['Total Cases',visible.length,ClipboardList],['Pending',visible.filter(c=>c.status==='Pending').length,Clock],['In Progress',visible.filter(c=>c.status==='In Progress').length,RefreshCw],['Examin Complete',visible.filter(c=>c.status==='Examin Complete').length,ClipboardList],['Completed',visible.filter(c=>c.status==='Completed').length,CheckCircle]];
  const companyStats=profile?.role==='admin'?users.filter(u=>u.role==='company').map(u=>{const rows=cases.filter(c=>c.created_by===u.id||(String(c.organization_name||'').trim()&&String(c.organization_name).trim().toLowerCase()===String(u.company_name||'').trim().toLowerCase()));return {user:u,rows,total:rows.length,pending:rows.filter(c=>c.status==='Pending').length,inProgress:rows.filter(c=>c.status==='In Progress').length,examinComplete:rows.filter(c=>c.status==='Examin Complete').length,completed:rows.filter(c=>c.status==='Completed').length}}).sort((a,b)=>(a.user.company_name||a.user.full_name||a.user.email||'').localeCompare(b.user.company_name||b.user.full_name||b.user.email||'')):[];
  const selectedCompany=companyStats.find(x=>x.user.id===selectedCompanyId)||null;
