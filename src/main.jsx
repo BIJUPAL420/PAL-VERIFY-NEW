@@ -366,7 +366,7 @@ function App(){
   pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(4.3);pdf.text('AUTHORIZED PERSONNEL',6,25);
   if(employeePhotoData){try{pdf.addImage(employeePhotoData,String(employeePhotoData).startsWith('data:image/png')?'PNG':'JPEG',6,27,21,21,undefined,'FAST')}catch(err){console.warn('Employee photo could not be added:',err)}}else{rounded(6,27,21,21,pale);pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(4);pdf.text('PHOTO',16.5,38,{align:'center'})}
   pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(7.1);
-  pdf.text(pdf.splitTextToSize(String(profile.full_name||'Employee Name'),49).slice(0,1),31,31);
+  pdf.text(String(profile.full_name||'Employee Name').slice(0,42),31,31);
   rounded(30,34,50,14,pale);
   const rows=[
    ['EMPLOYEE ID',profile.employee_id||'Not assigned'],
@@ -380,7 +380,7 @@ function App(){
    pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(2.35);
    pdf.text(label,32,yy);
    pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(2.9);
-   pdf.text(pdf.splitTextToSize(String(value),32).slice(0,1),46,yy);
+   pdf.text(String(value??'—').slice(0,29),46,yy);
   });
   pdf.setDrawColor(...gold);pdf.setLineWidth(.5);pdf.line(6,49,80,49);
   pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(3.5);pdf.text('PAL VERIFICATION PRIVATE LIMITED',6,51);
@@ -388,18 +388,18 @@ function App(){
   pdf.addPage([86,54],'landscape');header('COMPANY INFORMATION',true);
   pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(4.2);pdf.text('OFFICIAL COMPANY',6,25);
   pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(7.3);
-  pdf.text(pdf.splitTextToSize(company,73).slice(0,1),6,31);
+  pdf.text(company.slice(0,48),6,31);
    pdf.setDrawColor(...line);pdf.setLineWidth(.35);pdf.line(6,34,80,34);
    // Company phone and email appear before the registered address.
    pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(3.7);pdf.text('PHONE',6,38);
    pdf.text('EMAIL',46,38);
    pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(4.1);
-   pdf.text(pdf.splitTextToSize(companyPhone||'Not updated by Admin',34).slice(0,1),6,42);
-   pdf.text(pdf.splitTextToSize(companyEmail||'Not updated by Admin',34).slice(0,1),46,42);
+   pdf.text(String(companyPhone||'Not updated by Admin').slice(0,25),6,42);
+   pdf.text(String(companyEmail||'Not updated by Admin').slice(0,25),46,42);
    rounded(6,44,74,7,pale);
    pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(3.6);pdf.text('REGISTERED OFFICE ADDRESS',9,47);
    pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(4.4);
-   pdf.text(pdf.splitTextToSize(address,67).slice(0,1),9,50);
+   pdf.text(address.slice(0,48),9,50);
   await saveGeneratedPdf(pdf,'PAL-VERIFY-Employee-ID-Card.pdf');
   }catch(err){
    console.error('PAL VERIFY ID-card download failed:',err);
