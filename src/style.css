@@ -560,3 +560,17 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
   .stats .stat strong{font-size:19px}
   .stats .stat svg{width:29px;height:29px;flex-basis:29px}
 }
+
+
+/* Verifier assigned cases: compact cards open the examination form on tap. */
+.verifier-case-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.verifier-case-card{min-width:0;padding:12px;border:1px solid var(--border,#303744);border-radius:12px;background:var(--panel,#171c26);cursor:pointer;transition:border-color .18s,transform .18s}
+.verifier-case-card:hover{border-color:var(--primary,#718cff);transform:translateY(-1px)}
+.verifier-case-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.verifier-case-card-top>b{font-size:13px;letter-spacing:.2px}
+.verifier-case-customer{font-size:14px;font-weight:700;margin-top:8px;overflow-wrap:anywhere}
+.verifier-case-meta{font-size:11px;opacity:.76;margin-top:4px;overflow-wrap:anywhere}
+.verifier-case-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.verifier-case-card-actions button,.verifier-case-card-actions a{font-size:11px;padding:7px 9px}
+.verifier-case-open-hint{font-size:10px;opacity:.55;margin-top:8px}
+@media(max-width:560px){.verifier-case-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.verifier-case-card{padding:9px}.verifier-case-card-actions{gap:5px}.verifier-case-card-actions button,.verifier-case-card-actions a{padding:6px 7px;font-size:10px}}
