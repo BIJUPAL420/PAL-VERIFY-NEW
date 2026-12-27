@@ -741,3 +741,8 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
 .team-user-row-actions select{max-width:112px;border:1px solid #d5e0e9;background:#fff;color:#334155}
 @media(max-width:520px){.team-user-row{gap:6px!important;padding:6px 7px!important;min-height:44px}.team-user-row .team-user-mini-avatar{width:26px!important;height:26px!important;flex-basis:26px!important;border-radius:8px!important}.team-user-row-name{flex-basis:78px;font-size:10px}.team-user-row-email{font-size:9px}.team-user-row-actions{gap:3px}.team-user-row-actions button,.team-user-row-actions select{min-height:26px;padding:4px 6px;font-size:9px}.team-user-row-actions select{max-width:88px}}
 @media(max-width:370px){.team-user-row{gap:4px!important;padding:5px!important}.team-user-row-name{flex-basis:58px;font-size:9px}.team-user-row-email{font-size:8px}.team-user-row-actions button,.team-user-row-actions select{padding:3px 4px;font-size:8px;min-height:24px}.team-user-row-actions select{max-width:72px}}
+
+
+/* Refresh spinner enlarged as requested */
+.pull-refresh-spinner{width:24px;height:24px;border-width:3px}
+.pull-refresh-indicator{gap:9px;padding:9px;font-size:12px}
