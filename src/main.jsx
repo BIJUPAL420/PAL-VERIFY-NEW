@@ -364,10 +364,10 @@ function App(){
   // FRONT — employee identity
   header('TRUST • VERIFY • SECURE');
   pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(4.3);pdf.text('AUTHORIZED PERSONNEL',6,25);
-  if(employeePhotoData){try{pdf.addImage(employeePhotoData,String(employeePhotoData).startsWith('data:image/png')?'PNG':'JPEG',6,27,21,21,undefined,'FAST')}catch(err){console.warn('Employee photo could not be added:',err)}}else{rounded(6,27,21,21,pale);pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(4);pdf.text('PHOTO',16.5,38,{align:'center'})}
+  if(employeePhotoData){try{pdf.addImage(employeePhotoData,String(employeePhotoData).startsWith('data:image/png')?'PNG':'JPEG',6,27,21,21,undefined,'FAST')}catch(err){console.warn('Employee photo could not be added:',err)}}else{rounded(6,27,21,21,2,pale);pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(4);pdf.text('PHOTO',16.5,38,{align:'center'})}
   pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(7.1);
   pdf.text(String(profile.full_name||'Employee Name').slice(0,42),31,31);
-  rounded(30,34,50,14,pale);
+  rounded(30,34,50,14,2,pale);
   const rows=[
    ['EMPLOYEE ID',profile.employee_id||'Not assigned'],
    ['DESIGNATION',profile.designation||profile.role||'—'],
