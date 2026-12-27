@@ -387,20 +387,23 @@ function App(){
   pdf.setFillColor(255,255,255);pdf.roundedRect(2,2,82,50,2,2,'F');
   pdf.setFillColor(...navy);pdf.roundedRect(2,2,82,11,2,2,'F');
   pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.text('PAL VERIFY',6,9);
-  pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(6.2);pdf.text('EMPLOYEE DETAILS',6,18);
+  pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(5.5);pdf.text('EMPLOYEE DETAILS',6,18);
   pdf.setDrawColor(...silver);pdf.line(6,20,80,20);
-  const backFields=[['EMPLOYEE NAME',employee],['EMPLOYEE ID',employeeId],['DESIGNATION',designation],['COMPANY',company],['ADDRESS',address],['EMAIL',emailAddress]];
-  let y=25;
-  backFields.forEach(([label,value],i)=>{
-   const col=i%2,row=Math.floor(i/2),x=6+col*38;
-   if(col===0&&row>0)y+=8;
-   pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(3.8);pdf.text(label,x,y);
-   pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(4.8);
-   pdf.text(pdf.splitTextToSize(String(value||'—'),34).slice(0,1),x,y+3.5);
+  const smallFields=[['EMPLOYEE NAME',employee],['EMPLOYEE ID',employeeId],['DESIGNATION',designation],['EMAIL',emailAddress]];
+  smallFields.forEach(([label,value],i)=>{
+   const col=i%2,row=Math.floor(i/2),x=6+col*38,y=24+row*8;
+   pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(3.4);pdf.text(label,x,y);
+   pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(4.3);
+   pdf.text(pdf.splitTextToSize(String(value||'—'),35).slice(0,1),x,y+3.2);
   });
-  pdf.setFillColor(...silver);pdf.roundedRect(6,45,74,5,1,1,'F');
-  pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(4.3);
-  pdf.text('IF FOUND, PLEASE RETURN THIS CARD TO PAL VERIFY.',43,48.2,{align:'center'});
+  pdf.setFillColor(239,244,249);pdf.roundedRect(5,34,76,10,1.2,1.2,'F');
+  pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(4);pdf.text('COMPANY NAME',7,37);
+  pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(8);
+  const companyLines=pdf.splitTextToSize(company,72).slice(0,1);pdf.text(companyLines,7,41);
+  pdf.setFillColor(239,244,249);pdf.roundedRect(5,45,76,7,1.2,1.2,'F');
+  pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(3.5);pdf.text('COMPANY ADDRESS',7,47.5);
+  pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(5);
+  const addressLines=pdf.splitTextToSize(address,72).slice(0,1);pdf.text(addressLines,7,50.5);
   await saveGeneratedPdf(pdf,'PAL-VERIFY-ID-CARD.pdf');
  }
  async function exportPDF(){const pdf=new jsPDF();pdf.setFontSize(18);pdf.text('PAL VERIFY - CASE REPORT',14,18);pdf.setFontSize(9);pdf.text(new Date().toLocaleString(),14,25);let y=35;visible.forEach((c,i)=>{const line=[c.case_number||'-',c.customer_name||'-',c.type,c.status].join(' | ');pdf.text(line.slice(0,110),14,y);y+=7;if(y>280){pdf.addPage();y=18}});await saveGeneratedPdf(pdf,'pal-verify-report.pdf')}
