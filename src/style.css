@@ -195,7 +195,7 @@ header .mobile-menu{color:#176f70;border-radius:8px;padding:7px}
 @media(min-width:1025px){.mobile-sidebar-backdrop{display:none!important}}
 
 /* Pull-to-refresh loading indicator */
-.pull-refresh-indicator{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;margin:-12px 0 16px;color:#4f46e5;font-size:12px;font-weight:750;animation:pullRefreshFade .18s ease-out}.pull-refresh-spinner{width:22px;height:22px;border:3px solid #dfe3ff;border-top-color:#4f46e5;border-right-color:#159b91;border-radius:50%;animation:pullRefreshSpin .7s linear infinite;display:inline-block}@keyframes pullRefreshSpin{to{transform:rotate(360deg)}}@keyframes pullRefreshFade{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.pull-refresh-indicator{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;margin:-8px 0 12px;color:#4f46e5;font-size:11px;font-weight:750;animation:pullRefreshFade .18s ease-out}.pull-refresh-spinner{width:16px;height:16px;border:2px solid #dfe3ff;border-top-color:#4f46e5;border-right-color:#159b91;border-radius:50%;animation:pullRefreshSpin .7s linear infinite;display:inline-block}@keyframes pullRefreshSpin{to{transform:rotate(360deg)}}@keyframes pullRefreshFade{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 
 /* Distinct case location / Google Maps action */
 .case-location-link{display:inline-flex;align-items:center;gap:7px;padding:6px 10px 6px 6px;border-radius:999px;text-decoration:none;white-space:nowrap;font-size:11px;font-weight:800;color:#126b65;background:linear-gradient(135deg,#e8fbf6,#eaf2ff);border:1px solid #b9e6dc;box-shadow:0 3px 9px rgba(20,105,100,.12);transition:transform .18s ease,box-shadow .18s ease}
