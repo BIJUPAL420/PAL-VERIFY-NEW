@@ -398,7 +398,7 @@ function App(){
    pdf.setTextColor(ink[0],ink[1],ink[2]);pdf.setFont('helvetica','normal');pdf.setFontSize(4.1);
    pdf.text(String(companyPhone||'Not updated by Admin').slice(0,25),6,42);
    pdf.text(String(companyEmail||'Not updated by Admin').slice(0,25),46,42);
-   rounded(6,44,74,2,pale);
+   rounded(6,44,74,2,1,pale);
    pdf.setTextColor(teal[0],teal[1],teal[2]);pdf.setFont('helvetica','bold');pdf.setFontSize(3.6);pdf.text('REGISTERED OFFICE ADDRESS',9,47);
    pdf.setTextColor(ink[0],ink[1],ink[2]);pdf.setFont('helvetica','normal');pdf.setFontSize(4.4);
    pdf.text(address.slice(0,48),9,50);
