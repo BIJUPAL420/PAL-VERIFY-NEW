@@ -60,6 +60,27 @@ function App(){
  useEffect(()=>{if(!db){setAuthReady(true);return}let active=true;const{data:{subscription}}=db.auth.onAuthStateChange((event,s)=>{if(!active)return;if(event==='PASSWORD_RECOVERY')setRecovery(true);setSession(s);setAuthReady(true)});db.auth.getSession().then(({data,error})=>{if(!active)return;if(error){console.error('PAL VERIFY session restore error:',error);setError('Could not restore your login session. Please reload and sign in again.')}setSession(data?.session||null)}).catch(err=>{if(active){console.error('PAL VERIFY session restore failed:',err);setError('Could not restore your login session. Please reload and sign in again.')}}).finally(()=>{if(active)setAuthReady(true)});return()=>{active=false;subscription.unsubscribe()}},[]);
  useEffect(()=>{setMobile(false)},[session?.user?.id]);
   useEffect(()=>{if(!session?.user?.id)return;try{localStorage.setItem('pal-verify-current-page',page);sessionStorage.setItem('pal-verify-current-page',page)}catch{try{sessionStorage.setItem('pal-verify-current-page',page)}catch{}}},[session?.user?.id,page]);
+ useEffect(()=>{
+  if(!session?.user?.id||String(profile?.role||'').toLowerCase()!=='verifier'||!db)return;
+  let active=true,busy=false;
+  const track=async()=>{
+   if(busy||!active)return;busy=true;
+   try{
+    const now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),now.getDate()).toISOString();
+    const{data,error}=await db.from('attendance').select('action').eq('user_id',session.user.id).gte('marked_at',start).order('marked_at',{ascending:false}).limit(1).maybeSingle();
+    if(error)throw error;
+    if(data?.action!=='Check In'){if(data?.action==='Check Out')await db.from('verifier_locations').update({is_tracking:false,updated_at:new Date().toISOString()}).eq('user_id',session.user.id);return}
+    if(!navigator.geolocation)return;
+    const coords=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(p=>resolve(p.coords),reject,{enableHighAccuracy:true,timeout:15000,maximumAge:5000}));
+    if(!active)return;
+    const{error:saveError}=await db.from('verifier_locations').upsert({user_id:session.user.id,latitude:coords.latitude,longitude:coords.longitude,accuracy:coords.accuracy,updated_at:new Date().toISOString(),is_tracking:true},{onConflict:'user_id'});
+    if(saveError)console.warn('Live location save failed:',saveError.message);
+   }catch(e){console.warn('Live location update unavailable:',e?.message||e)}
+   finally{busy=false}
+  };
+  track();const timer=setInterval(track,15000);
+  return()=>{active=false;clearInterval(timer)};
+ },[session?.user?.id,profile?.role]);
  useEffect(()=>{let active=true;setProfilePhotoUrl('');const path=profile?.id_card_photo_path;if(path&&db){db.storage.from('case-photos').createSignedUrl(path,3600).then(({data,error})=>{if(active&&!error&&data?.signedUrl)setProfilePhotoUrl(data.signedUrl)}).catch(err=>console.warn('Could not load profile photo:',err))}return()=>{active=false}},[profile?.id_card_photo_path]);
  useEffect(()=>{if(session&&!recovery)loadData();else if(!session){setProfile(null);setCases([]);previousCasesRef.current=null;setNotifications([])}},[session,recovery]);
  useEffect(()=>{if(session&&!recovery&&profile?.role==='admin'&&page==='Field Reports')loadFieldReports()},[session,recovery,profile?.role,page]);
@@ -678,16 +699,7 @@ function Attendance({db,user,role,users=[]}){
  const lastTodayAction=todayAttendance[0]?.action;
  const canCheckIn=!lastTodayAction;
  const canCheckOut=lastTodayAction==='Check In';
- useEffect(()=>{
-  if(role!=='verifier'||!canCheckOut)return;
-  let active=true;
-  const update=async()=>{
-   try{const position=await getVerifierPosition();if(!active)return;const{error}=await db.from('verifier_locations').upsert(position,{onConflict:'user_id'});if(error)console.warn('Verifier location update failed:',error.message)}
-   catch(e){console.warn('Verifier GPS update failed:',e.message)}
-  };
-  const timer=setInterval(update,15000);
-  return()=>{active=false;clearInterval(timer)};
- },[role,canCheckOut,user.id]);
+
  const dayStates={};
  visibleRows.forEach(r=>{const key=dateKey(r.marked_at||r.created_at);const state=(r.approval_status||'Pending').toLowerCase();if(!dayStates[key]||state==='approved'||(state==='pending'&&dayStates[key]!=='approved'))dayStates[key]=state});
  const first=new Date(month.getFullYear(),month.getMonth(),1),offset=first.getDay(),days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
