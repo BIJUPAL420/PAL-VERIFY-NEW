@@ -1643,3 +1643,84 @@ table thead th{font-size:10px!important}
  .billing-dashboard .billing-rate-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .billing-dashboard .billing-rate-card{padding:9px!important}
 }
+
+
+/* Compact invoice selection and history sections */
+.billing-dashboard .billing-select-toolbar{
+  padding:9px 11px!important;
+  margin:12px 0 8px!important;
+  border-radius:10px!important;
+  gap:8px!important;
+}
+.billing-dashboard .billing-select-toolbar h3{
+  font-size:13px!important;
+  line-height:1.25!important;
+  margin:0 0 3px!important;
+}
+.billing-dashboard .billing-select-toolbar p.muted{
+  font-size:10px!important;
+  line-height:1.35!important;
+  margin:2px 0!important;
+}
+.billing-dashboard .billing-select-toolbar p.muted:last-child{
+  padding:3px 7px!important;
+  margin-top:5px!important;
+  font-size:10px!important;
+}
+.billing-dashboard .billing-select-toolbar button{
+  min-height:29px!important;
+  padding:5px 8px!important;
+  border-radius:7px!important;
+  font-size:10px!important;
+}
+.billing-dashboard .billing-history-title{
+  margin:14px 0 7px!important;
+  padding-top:9px!important;
+  gap:7px!important;
+  font-size:14px!important;
+}
+.billing-dashboard .billing-history-title:before{
+  width:4px!important;
+  height:15px!important;
+}
+.billing-dashboard .billing-history-table thead th{
+  padding:7px 8px!important;
+  font-size:9px!important;
+}
+.billing-dashboard .billing-history-table tbody td{
+  padding:7px 8px!important;
+  font-size:10px!important;
+}
+.billing-dashboard .billing-history-table .status{
+  min-width:56px!important;
+  padding:3px 6px!important;
+  font-size:9px!important;
+}
+.billing-dashboard .billing-history-table .table-actions button{
+  min-height:26px!important;
+  padding:4px 7px!important;
+  font-size:9px!important;
+}
+@media(max-width:650px){
+  .billing-dashboard .billing-select-toolbar{
+    padding:9px!important;
+    margin:10px 0 7px!important;
+  }
+  .billing-dashboard .billing-select-toolbar>div:last-child{
+    gap:5px!important;
+  }
+  .billing-dashboard .billing-select-toolbar button{
+    min-height:28px!important;
+    padding:5px 6px!important;
+    font-size:9px!important;
+  }
+  .billing-dashboard .billing-history-title{
+    margin-top:12px!important;
+    padding-top:8px!important;
+    font-size:13px!important;
+  }
+  .billing-dashboard .billing-history-table thead th,
+  .billing-dashboard .billing-history-table tbody td{
+    padding:6px 7px!important;
+  }
+}
