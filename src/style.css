@@ -1580,3 +1580,15 @@ table thead th{font-size:10px!important}
 .verification-case-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
 .verification-case-card-actions button{min-height:31px!important;padding:5px 8px!important;font-size:10px!important;flex:1 1 auto}
 @media(max-width:600px){.verification-case-cards{grid-template-columns:1fr;gap:8px}.verification-case-card{padding:10px}.verification-case-card-actions button{min-height:33px!important}}
+
+
+/* Field Reports: compact customer PDF and submitted report cards */
+.customer-pdf-cards,.submitted-report-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:9px;margin-top:10px}
+.customer-pdf-card{min-width:0;display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #d8e8e6;border-radius:12px;background:linear-gradient(140deg,#fff,#f1f8f7);box-shadow:0 3px 9px rgba(16,65,66,.05)}
+.customer-pdf-card-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:10px;background:#e1f2ef;color:#087b78}
+.customer-pdf-card-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.customer-pdf-card-copy strong{font-size:13px;color:#203b3b;overflow-wrap:anywhere}.customer-pdf-card-copy small{font-size:10px;color:#718181}.customer-pdf-card>button{flex:0 0 auto;min-height:32px!important;padding:6px 9px!important;font-size:10px!important}
+.submitted-report-card{min-width:0;display:flex;flex-direction:column;gap:8px;padding:11px;border:1px solid #d8e5e8;border-radius:12px;background:linear-gradient(145deg,#fff,#f3f8fa);box-shadow:0 3px 9px rgba(20,57,74,.05)}
+.submitted-report-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.submitted-report-card-head>div{display:flex;flex-direction:column;gap:3px;min-width:0}.submitted-report-card-head b{font-size:12px;color:#087b78}.submitted-report-card-head strong{font-size:13px;color:#243d49;overflow-wrap:anywhere}.submitted-report-card-meta{display:flex;flex-direction:column;gap:4px;font-size:10px;line-height:1.4;color:#637780;overflow-wrap:anywhere}.submitted-report-card-meta b{color:#3b5660}.submitted-report-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.submitted-report-card-actions button{flex:1 1 auto;min-height:32px!important;padding:6px 9px!important;font-size:10px!important}
+@media(max-width:600px){.customer-pdf-cards,.submitted-report-cards{grid-template-columns:1fr;gap:8px}.customer-pdf-card,.submitted-report-card{padding:10px}.customer-pdf-card>button{font-size:9px!important;padding:6px 7px!important}}
+/* Slightly tighter Verification Cases cards on phones */
+@media(max-width:600px){.verification-case-cards{gap:7px;margin-top:9px}.verification-case-card{padding:9px;gap:5px;border-radius:11px}.verification-case-card-customer{font-size:13px}.verification-case-card-meta{font-size:10px}.verification-case-card-actions{gap:5px;margin-top:3px}.verification-case-card-actions button{min-height:31px!important;padding:5px 7px!important;font-size:9px!important}}
