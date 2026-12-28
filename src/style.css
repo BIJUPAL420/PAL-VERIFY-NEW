@@ -1345,3 +1345,41 @@ nav button,[role=tab],.tabs button{border-radius:11px!important}
   .main[class*="page-"]>header{border-radius:15px!important}
   .main[class*="page-"] .panel{box-shadow:0 6px 18px rgba(25,55,45,.06)!important}
 }
+
+/* MOBILE TABLE SCROLL — keep real tables, swipe horizontally */
+@media(max-width:768px){
+  .main,.main>section,.main .panel,.main .billing-dashboard{min-width:0;max-width:100%}
+  .table-wrap,
+  [class*="table-wrap"],
+  .field-reports-table-wrap,
+  .report-table-wrap{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-x:contain!important;
+    touch-action:pan-x pan-y!important;
+    scrollbar-width:thin!important;
+    border-radius:12px!important;
+  }
+  .table-wrap table,
+  [class*="table-wrap"] table,
+  .field-reports-table-wrap table,
+  .report-table-wrap table{
+    width:max-content!important;
+    min-width:680px!important;
+    max-width:none!important;
+    table-layout:auto!important;
+    white-space:nowrap!important;
+  }
+  .table-wrap th,.table-wrap td,
+  [class*="table-wrap"] th,[class*="table-wrap"] td{
+    white-space:nowrap!important;
+  }
+  .table-wrap::-webkit-scrollbar,
+  [class*="table-wrap"]::-webkit-scrollbar{height:5px}
+  .table-wrap::-webkit-scrollbar-thumb,
+  [class*="table-wrap"]::-webkit-scrollbar-thumb{background:#78a99a;border-radius:10px}
+}
