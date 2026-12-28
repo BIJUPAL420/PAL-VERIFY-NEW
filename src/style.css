@@ -1932,3 +1932,22 @@ button.primary,button.secondary,button.danger{
 /* Notification button: slightly larger, balanced touch target */
 .notification-button{min-width:50px!important;min-height:46px!important;padding:11px 16px!important;font-size:15px!important;border-radius:12px!important;gap:8px!important;box-shadow:0 3px 10px rgba(18,51,74,.12)!important}
 .notification-button b{min-width:18px;min-height:18px;display:inline-flex;align-items:center;justify-content:center}
+
+
+/* Admin live map for currently checked-in Verifiers */
+.live-map-card{margin:14px 0 18px;padding:14px;border:1px solid #cfe4e8;border-radius:16px;background:linear-gradient(145deg,#f7fcfd,#edf7f8);box-shadow:0 5px 16px rgba(25,75,90,.07)}
+.live-map-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.live-map-heading h3{margin:3px 0;font-size:17px;color:#173b50}
+.live-map-heading p{margin:2px 0;color:#668092;font-size:11px}
+.live-map-layout{display:grid;grid-template-columns:minmax(150px,.75fr) minmax(0,2fr);gap:12px}
+.live-map-people{display:flex;flex-direction:column;gap:7px;max-height:300px;overflow:auto}
+.live-map-person{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px!important;border:1px solid #d8e7eb!important;border-radius:10px!important;background:#fff!important;color:#25465a!important;text-align:left}
+.live-map-person.active{border-color:#0b928b!important;background:#e6f7f4!important;box-shadow:inset 3px 0 #0b928b!important}
+.live-map-person b{font-size:11px}
+.live-map-person small{font-size:9px;color:#647b8a}
+.live-map-view{min-width:0;overflow:hidden;border:1px solid #d5e4e8;border-radius:12px;background:#fff}
+.live-map-view iframe{display:block;width:100%;height:250px;border:0}
+.live-map-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;padding:9px 11px;font-size:10px}
+.live-map-meta b{color:#183e52}.live-map-meta span{color:#667d8b}.live-map-meta a{color:#087f8c;font-weight:700;text-decoration:none}
+.live-map-empty{padding:18px;text-align:center;border:1px dashed #b7d2d9;border-radius:11px;color:#668092;font-size:12px;background:#fff}
+@media(max-width:600px){.live-map-card{padding:10px;margin:10px 0 13px}.live-map-heading h3{font-size:14px}.live-map-layout{grid-template-columns:1fr;gap:8px}.live-map-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:180px}.live-map-person{padding:7px!important}.live-map-view iframe{height:220px}.live-map-meta{padding:8px;font-size:9px}}
