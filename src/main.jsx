@@ -1,7 +1,7 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import{createRoot}from'react-dom/client';
 import{createClient}from'@supabase/supabase-js';
-import{ShieldCheck,LayoutDashboard,ClipboardList,Users,MapPin,LogOut,Plus,Search,FileDown,CheckCircle,Clock,Menu,X,Building2,UserRound,KeyRound,Camera,RefreshCw,Wallet}from'lucide-react';
+import{ShieldCheck,LayoutDashboard,ClipboardList,Users,MapPin,LogOut,Plus,Search,FileDown,FileText,CheckCircle,Clock,Menu,X,Building2,UserRound,KeyRound,Camera,RefreshCw,Wallet}from'lucide-react';
 import{jsPDF}from'jspdf';
 import{Capacitor}from'@capacitor/core';
 import{Directory,Filesystem}from'@capacitor/filesystem';
