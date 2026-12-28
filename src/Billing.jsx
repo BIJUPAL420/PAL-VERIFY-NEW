@@ -14,7 +14,8 @@ export default function Billing({db,profile}){
  const [companies,setCompanies]=useState([]);
  const [invoices,setInvoices]=useState([]);
  const [completedCases,setCompletedCases]=useState([]);
- const [rates,setRates]=useState({...DEFAULT_RATES});\n const [rateRows,setRateRows]=useState([]);
+ const [rates,setRates]=useState({...DEFAULT_RATES});
+ const [rateRows,setRateRows]=useState([]);
  const [month,setMonth]=useState(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')});
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState('');
@@ -61,7 +62,7 @@ export default function Billing({db,profile}){
   setBusy(true);setError('');setMessage('');
   const rows=BILLABLE_TYPES.map(verification_type=>({company_id:selectedCompanyId,verification_type,rate:Number(rates[verification_type])}));
   const {error}=await db.from('company_verification_rates').upsert(rows,{onConflict:'company_id,verification_type'});
-  if(error)setError('Could not save Company rates: '+error.message);else setMessage('Separate verification rates saved for '+(selectedCompany?.company_name||selectedCompany?.full_name||'this Company')+'.');
+  if(error)setError('Could not save Company rates: '+error.message);else{setRateRows(prev=>[...prev.filter(row=>row.company_id!==selectedCompanyId),...rows.map(row=>({...row,id:'local-'+row.verification_type}))]);setMessage('Separate verification rates saved for '+(selectedCompany?.company_name||selectedCompany?.full_name||'this Company')+'.');}
   setBusy(false);
  }
  async function createInvoice(company){
