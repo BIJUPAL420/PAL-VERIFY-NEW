@@ -2205,3 +2205,38 @@ button.primary,button.secondary,button.danger{
 .main.page-company-summary>header .mobile-menu{
   color:#ffffff!important;
 }
+
+
+/* Verifier field form — soft, calm green theme */
+.verifier-fill-form{
+  background:linear-gradient(155deg,#f1faf3 0%,#e8f5eb 52%,#f7fbf7 100%)!important;
+  border:1px solid #c9e3ce!important;
+  box-shadow:0 12px 34px rgba(37,91,54,.13)!important;
+}
+.verifier-fill-form .panel-head{
+  background:linear-gradient(110deg,#d8efdd 0%,#e9f6eb 100%)!important;
+  border:1px solid #c8e3ce!important;
+  border-radius:12px!important;
+  padding:12px 14px!important;
+}
+.verifier-fill-form .panel-head h2{color:#245b37!important;}
+.verifier-fill-form h3{color:#286640!important;}
+.verifier-fill-form label{color:#315c40!important;font-weight:650!important;}
+.verifier-fill-form input:not([type="file"]),
+.verifier-fill-form textarea,
+.verifier-fill-form select{
+  background:#fbfffb!important;
+  border:1px solid #c8dfcd!important;
+  color:#203c2a!important;
+  border-radius:9px!important;
+}
+.verifier-fill-form input:focus,
+.verifier-fill-form textarea:focus,
+.verifier-fill-form select:focus{
+  border-color:#65a978!important;
+  box-shadow:0 0 0 3px rgba(101,169,120,.14)!important;
+  outline:none!important;
+}
+.verifier-fill-form .muted{color:#64816b!important;}
+.verifier-fill-form .modal-actions{border-top:1px solid #d5e8d8!important;}
+.verifier-fill-form .modal-actions .primary{background:#398653!important;border-color:#398653!important;}
