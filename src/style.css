@@ -978,3 +978,39 @@ select,textarea{font-size:12px}
  .modal-actions button{flex:1}
  .auth-card{padding:21px}
 }
+
+
+/* Compact Billing KPI cards — 2 by 2 on every screen */
+.billing-dashboard .billing-kpis{
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:7px !important;
+  margin:10px 0 16px !important;
+}
+.billing-dashboard .billing-kpis article{
+  min-height:0 !important;
+  padding:8px 9px 7px 11px !important;
+  border-radius:10px !important;
+  box-shadow:0 2px 7px rgba(20,40,70,.035) !important;
+}
+.billing-dashboard .billing-kpis article:before{width:3px !important}
+.billing-dashboard .billing-kpis article span{
+  font-size:8px !important;
+  letter-spacing:.2px !important;
+  line-height:1.25 !important;
+}
+.billing-dashboard .billing-kpis article strong{
+  margin:4px 0 2px !important;
+  font-size:16px !important;
+  line-height:1.1 !important;
+}
+.billing-dashboard .billing-kpis article small{
+  font-size:8px !important;
+  line-height:1.25 !important;
+}
+@media(max-width:650px){
+  .billing-dashboard .billing-kpis{gap:6px !important;margin:9px 0 14px !important}
+  .billing-dashboard .billing-kpis article{padding:7px 8px 6px 10px !important}
+  .billing-dashboard .billing-kpis article strong{font-size:15px !important}
+  .billing-dashboard .billing-kpis article span,
+  .billing-dashboard .billing-kpis article small{font-size:8px !important}
+}
