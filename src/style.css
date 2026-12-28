@@ -1724,3 +1724,58 @@ table thead th{font-size:10px!important}
     padding:6px 7px!important;
   }
 }
+
+
+/* Unified premium button styling across the app */
+button{
+  border:1px solid rgba(25,91,105,.20)!important;
+  border-radius:9px!important;
+  background:linear-gradient(135deg,#176b78 0%,#245b91 100%)!important;
+  color:#fff!important;
+  font-weight:650!important;
+  letter-spacing:.12px;
+  box-shadow:0 2px 5px rgba(24,75,105,.13);
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease,border-color .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+button:hover:not(:disabled){
+  filter:brightness(1.07) saturate(1.06);
+  box-shadow:0 4px 10px rgba(24,75,105,.20);
+  transform:translateY(-1px);
+}
+button:active:not(:disabled){
+  transform:translateY(0) scale(.975);
+  box-shadow:0 1px 3px rgba(24,75,105,.16);
+}
+button:focus-visible{
+  outline:3px solid rgba(37,155,164,.28)!important;
+  outline-offset:2px;
+}
+button:disabled{
+  opacity:.48!important;
+  cursor:not-allowed!important;
+  filter:grayscale(.25);
+  box-shadow:none!important;
+}
+button svg{flex-shrink:0}
+button[class*="danger"],button[class*="delete"],button[class*="remove"]{
+  background:linear-gradient(135deg,#c44752,#a92f45)!important;
+  border-color:rgba(169,47,69,.25)!important;
+}
+button[class*="secondary"],button[class*="cancel"],button[class*="back"]{
+  background:linear-gradient(135deg,#64748b,#475569)!important;
+  border-color:rgba(71,85,105,.25)!important;
+}
+button[class*="success"],button[class*="approve"],button[class*="complete"]{
+  background:linear-gradient(135deg,#16845b,#087b68)!important;
+  border-color:rgba(8,123,104,.25)!important;
+}
+button[class*="warning"],button[class*="review"]{
+  background:linear-gradient(135deg,#c17a19,#a85c13)!important;
+  border-color:rgba(168,92,19,.25)!important;
+}
+@media(max-width:600px){
+  button{border-radius:8px!important;box-shadow:0 2px 4px rgba(24,75,105,.11);touch-action:manipulation}
+  button:hover:not(:disabled){transform:none}
+  button:active:not(:disabled){transform:scale(.97)}
+}
