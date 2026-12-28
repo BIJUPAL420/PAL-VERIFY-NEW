@@ -2105,3 +2105,20 @@ button.primary,button.secondary,button.danger{
 .add-case-modal button.secondary{
   background:#fceaf1!important;color:#805267!important;border-color:#edcfdb!important;
 }
+
+
+/* Team & Users — smaller dashboard-style member cards */
+.team-users-panel .team-users-profile-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))!important;gap:7px!important}
+.team-users-panel .team-user-profile-card{padding:8px!important;gap:7px!important;border-radius:10px!important;box-shadow:0 2px 7px rgba(20,40,70,.05)!important}
+.team-users-panel .team-user-profile-head{gap:6px!important;align-items:center!important}
+.team-users-panel .team-user-profile-avatar{width:29px!important;height:29px!important;flex-basis:29px!important;border-radius:8px!important;font-size:11px!important}
+.team-users-panel .team-user-profile-identity b{font-size:11px!important;line-height:1.2!important}
+.team-users-panel .team-user-profile-identity small{font-size:8px!important;line-height:1.2!important}
+.team-users-panel .team-user-role{padding:3px 5px!important;font-size:8px!important}
+.team-users-panel .team-user-profile-details{gap:4px!important}
+.team-users-panel .team-user-profile-details>div{padding:5px 6px!important;border-radius:7px!important}
+.team-users-panel .team-user-profile-details small{font-size:8px!important}
+.team-users-panel .team-user-profile-details b{font-size:9px!important;margin-top:2px!important}
+.team-users-panel .team-user-profile-actions{gap:4px!important}
+.team-users-panel .team-user-profile-actions button,.team-users-panel .team-user-profile-actions select{min-height:26px!important;padding:4px 5px!important;font-size:8px!important;border-radius:7px!important}
+@media(max-width:600px){.team-users-panel .team-users-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}.team-users-panel .team-user-profile-card{padding:7px!important}.team-users-panel .team-user-profile-head{flex-wrap:wrap!important}.team-users-panel .team-user-profile-identity{flex-basis:calc(100% - 36px)!important}.team-users-panel .team-user-profile-details{grid-template-columns:1fr!important}}
