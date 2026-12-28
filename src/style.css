@@ -1526,3 +1526,24 @@ table thead th{font-size:10px!important}
  .dashboard-case-side>small{display:none}
  .dashboard-case-side button{font-size:9px!important;padding:5px 6px!important}
 }
+
+
+/* Dashboard KPI cards are compact, selectable case filters */
+.dashboard-stat-card{
+ cursor:pointer!important;display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:7px!important;
+ min-height:58px!important;padding:8px 10px!important;
+ border-radius:11px!important;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease!important;
+}
+.dashboard-stat-card>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dashboard-stat-card span{font-size:10px!important;line-height:1.2!important}
+.dashboard-stat-card strong{font-size:19px!important;line-height:1.1!important}
+.dashboard-stat-card>svg{width:17px;height:17px;flex:0 0 17px;color:var(--page-a,#176b55)}
+.dashboard-stat-card.selected{border:1.5px solid var(--page-a,#176b55)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--page-a,#176b55) 12%,transparent)!important}
+.dashboard-stat-card:active{transform:scale(.98)}
+@media(max-width:768px){
+ .dashboard-stat-card{min-height:52px!important;padding:7px 8px!important}
+ .dashboard-stat-card span{font-size:9px!important}
+ .dashboard-stat-card strong{font-size:17px!important}
+ .dashboard-stat-card>svg{width:15px;height:15px}
+}
