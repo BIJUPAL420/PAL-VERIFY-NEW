@@ -62,7 +62,14 @@ export default function Billing({db,profile}){
   const unitRate=Number(rate);
   if(!Number.isFinite(unitRate)||unitRate<0){setError('Set a valid per-verification rate first.');return}
   setBusy(true);setError('');setMessage('');
-  const payload={company_id:company.id,company_name:company.company_name||company.full_name||company.email,billing_month:range.date,completed_case_count:rows.length,verification_count:totalVerifications,rate_per_case:unitRate,total_amount:Number((totalVerifications*unitRate).toFixed(2)),case_ids:rows.map(c=>c.id)};
+  const existing=currentInvoices.find(i=>i.company_id===company.id);
+  const oldCaseIds=Array.isArray(existing?.case_ids)?existing.case_ids:[];
+  const oldVerificationCount=Number(existing?.verification_count??existing?.completed_case_count??0);
+  const oldCaseCount=Number(existing?.completed_case_count||0);
+  const oldAmount=Number(existing?.total_amount||0);
+  const combinedVerificationCount=oldVerificationCount+totalVerifications;
+  const combinedAmount=Number((oldAmount+totalVerifications*unitRate).toFixed(2));
+  const payload={company_id:company.id,company_name:company.company_name||company.full_name||company.email,billing_month:range.date,completed_case_count:oldCaseCount+rows.length,verification_count:combinedVerificationCount,rate_per_case:combinedVerificationCount?Number((combinedAmount/combinedVerificationCount).toFixed(2)):unitRate,total_amount:combinedAmount,case_ids:[...new Set([...oldCaseIds,...rows.map(c=>c.id)])]};
   const {error}=await db.from('company_invoices').upsert(payload,{onConflict:'company_id,billing_month'});
   if(error)setError('Invoice generation failed: '+error.message);
   else{setMessage('Bill generated/updated for '+payload.company_name+'.');await load()}
@@ -80,7 +87,14 @@ export default function Billing({db,profile}){
   if(!totalVerifications){setError('The selected cases have no verification types.');return}
   if(!Number.isFinite(unitRate)||unitRate<0){setError('Set a valid per-verification rate first.');return}
   setBusy(true);setError('');setMessage('');
-  const payload={company_id:company.id,company_name:company.company_name||company.full_name||company.email,billing_month:range.date,completed_case_count:rows.length,verification_count:totalVerifications,rate_per_case:unitRate,total_amount:Number((totalVerifications*unitRate).toFixed(2)),case_ids:rows.map(c=>c.id)};
+  const existing=currentInvoices.find(i=>i.company_id===company.id);
+  const oldCaseIds=Array.isArray(existing?.case_ids)?existing.case_ids:[];
+  const oldVerificationCount=Number(existing?.verification_count??existing?.completed_case_count??0);
+  const oldCaseCount=Number(existing?.completed_case_count||0);
+  const oldAmount=Number(existing?.total_amount||0);
+  const combinedVerificationCount=oldVerificationCount+totalVerifications;
+  const combinedAmount=Number((oldAmount+totalVerifications*unitRate).toFixed(2));
+  const payload={company_id:company.id,company_name:company.company_name||company.full_name||company.email,billing_month:range.date,completed_case_count:oldCaseCount+rows.length,verification_count:combinedVerificationCount,rate_per_case:combinedVerificationCount?Number((combinedAmount/combinedVerificationCount).toFixed(2)):unitRate,total_amount:combinedAmount,case_ids:[...new Set([...oldCaseIds,...rows.map(c=>c.id)])]};
   const {error}=await db.from('company_invoices').upsert(payload,{onConflict:'company_id,billing_month'});
   if(error)setError('Bill generation failed: '+error.message);
   else{setMessage('Bill generated/updated for '+payload.company_name+' with '+rows.length+' selected cases.');setSelectedCaseIds([]);await load()}
