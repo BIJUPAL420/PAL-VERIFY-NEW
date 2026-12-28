@@ -2189,3 +2189,74 @@ label,th{color:#403b58!important}.table-wrap th,thead th{background:#f0edf4!impo
 .overlay{background:rgba(29,27,53,.58)!important}.modal{background:#fffefa!important}
 hr,.divider{border-color:#e7e0d5!important}a{color:#655681}
 @media(max-width:700px){.sidebar{background:linear-gradient(180deg,#393354,#211f39)!important}.main{background:#f7f5f1!important}}
+
+
+/* GLOBAL PURE BLACK + WHITE THEME */
+:root{
+  color-scheme:dark!important;
+  --app-bg:#000!important;
+  --surface:#000!important;
+  --card-bg:#000!important;
+  --text:#fff!important;
+  --muted:#fff!important;
+  --border:#555!important;
+  --primary:#fff!important;
+  --accent:#fff!important;
+}
+html,body,#root,#app,.app,.app-container,.main,.main-content,.content,.page,.page-content,
+.dashboard,.dashboard-content,.layout,.workspace,.container,.shell,
+section,article,aside,header,footer,nav,main,
+.sidebar,.sidebar-menu,.topbar,.navbar,.header,.toolbar,.panel,.card,.stat-card,
+.metric-card,.dashboard-card,.case-card,.user-card,.table-wrap,.table-container,
+.modal,.modal-content,.dialog,.drawer,.dropdown-menu,.popover,.menu,.submenu,
+.form-card,.form-section,.report-card,.invoice-card,.profile-card,.tab-content,
+[class*="card"],[class*="panel"],[class*="modal"],[class*="section"],[class*="container"]{
+  background:#000!important;
+  color:#fff!important;
+  border-color:#555!important;
+  box-shadow:none!important;
+}
+*{
+  scrollbar-color:#777 #000!important;
+  border-color:#555!important;
+}
+body,html{background:#000!important;color:#fff!important}
+h1,h2,h3,h4,h5,h6,p,span,label,small,strong,b,th,td,li,legend,
+.stat-value,.stat-label,.muted,.text-muted,.subtitle,.description,
+.menu-label,.nav-link,.sidebar a,.breadcrumb,.helper-text{
+  color:#fff!important;
+}
+a,a:visited,a:hover,a:active{color:#fff!important}
+button,.btn,[role="button"],input[type="button"],input[type="submit"],
+.action-button,.primary-button,.secondary-button,.tab-button,.menu-button{
+  background:#000!important;color:#fff!important;border:1px solid #777!important;
+  box-shadow:none!important;
+}
+button:hover,.btn:hover,[role="button"]:hover{background:#222!important;color:#fff!important}
+input,textarea,select,.form-control,.input,.select,.textarea{
+  background:#000!important;color:#fff!important;border:1px solid #777!important;
+  caret-color:#fff!important;box-shadow:none!important;
+}
+input::placeholder,textarea::placeholder{color:#aaa!important;opacity:1!important}
+option{background:#000!important;color:#fff!important}
+table,thead,tbody,tr,th,td{background:#000!important;color:#fff!important}
+.status,.badge,.chip,.role-chip,.assigned-chip,.case-location-link,
+.dashboard-return-reason,.dashboard-returned-by,.tag,.label-chip{
+  background:#000!important;color:#fff!important;border:1px solid #777!important;
+}
+.success,.completed,.pending,.in-progress,.warning,.danger,.error,.info,
+[class*="success"],[class*="pending"],[class*="complete"],[class*="warning"],
+[class*="danger"],[class*="info"],[class*="status"]{
+  background:#000!important;color:#fff!important;border-color:#777!important;
+}
+.avatar,.icon-box,.dashboard-case-icon,.notification-badge{
+  background:#000!important;color:#fff!important;border:1px solid #777!important;
+}
+svg,svg *{color:#fff!important;stroke:currentColor!important}
+hr,.divider{border-color:#555!important}
+.overlay{background:rgba(0,0,0,.9)!important}
+.modal,.modal-content{background:#000!important;color:#fff!important}
+::selection{background:#fff!important;color:#000!important}
+@media(max-width:900px){
+  .sidebar,.main,.main-content,.page,.dashboard{background:#000!important;color:#fff!important}
+}
