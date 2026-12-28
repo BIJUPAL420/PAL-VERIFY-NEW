@@ -1313,3 +1313,35 @@ nav button,[role=tab],.tabs button{border-radius:11px!important}
   button,.primary,.secondary,.link{min-height:43px!important}
   input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{min-height:44px!important;font-size:15px!important}
 }
+
+/* PAGE-SPECIFIC ACCENT THEMES — each workspace has its own identity */
+.main.page-dashboard{--page-a:#145943;--page-b:#65a88a;--page-bg:#f1f7f1}
+.main.page-my-profile{--page-a:#475569;--page-b:#94a3b8;--page-bg:#f3f5f8}
+.main.page-verification-cases{--page-a:#2456a6;--page-b:#68a5e8;--page-bg:#f0f5fc}
+.main.page-billing{--page-a:#94621b;--page-b:#d5a64d;--page-bg:#fbf6e9}
+.main.page-salary{--page-a:#68418c;--page-b:#ad8acb;--page-bg:#f6f1fa}
+.main.page-field-reports{--page-a:#087e78;--page-b:#58b8aa;--page-bg:#edf8f6}
+.main.page-team-users{--page-a:#5546a3;--page-b:#9788dc;--page-bg:#f3f1fb}
+.main.page-attendance{--page-a:#3156a5;--page-b:#83a7e8;--page-bg:#eff4fc}
+.main[class*="page-"]{background:linear-gradient(150deg,var(--page-bg),#fffefa 72%)!important}
+.main[class*="page-"]>header{
+  background:linear-gradient(112deg,var(--page-a),color-mix(in srgb,var(--page-a) 72%,var(--page-b)))!important;
+  box-shadow:0 10px 25px color-mix(in srgb,var(--page-a) 17%,transparent)!important
+}
+.main[class*="page-"] .panel{border-top:3px solid var(--page-b)!important}
+.main[class*="page-"] .panel:nth-of-type(3n+2){border-top-color:var(--page-a)!important}
+.main[class*="page-"] .stat{background:linear-gradient(145deg,#fffefa,var(--page-bg))!important;border-color:color-mix(in srgb,var(--page-b) 30%,white)!important}
+.main[class*="page-"] .primary,.main[class*="page-"] button.primary{
+  background:linear-gradient(110deg,var(--page-a),var(--page-b))!important;
+  box-shadow:0 5px 13px color-mix(in srgb,var(--page-a) 19%,transparent)!important
+}
+.main[class*="page-"] nav button.active{background:linear-gradient(110deg,var(--page-a),var(--page-b))!important;color:#fff!important}
+.main.page-billing table thead th{background:linear-gradient(95deg,#805318,#c08d32)!important}
+.main.page-salary table thead th{background:linear-gradient(95deg,#523477,#8660a9)!important}
+.main.page-field-reports table thead th{background:linear-gradient(95deg,#075e5b,#16968d)!important}
+.main.page-attendance .attendance-day{border-color:#c8d7f1}
+.main.page-attendance .attendance-day.approved{background:#dcefe5}
+@media(max-width:650px){
+  .main[class*="page-"]>header{border-radius:15px!important}
+  .main[class*="page-"] .panel{box-shadow:0 6px 18px rgba(25,55,45,.06)!important}
+}
