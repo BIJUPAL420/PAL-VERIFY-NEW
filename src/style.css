@@ -1404,3 +1404,88 @@ button:active,.primary:active,.secondary:active{transform:scale(.985)}
   header{border-radius:13px!important}
   .primary,.secondary,button{touch-action:manipulation}
 }
+
+
+/* PAL VERIFY — Login page only: Eagle Signature */
+.auth{
+ min-height:100svh;
+ position:relative;
+ overflow:hidden;
+ isolation:isolate;
+ padding:24px;
+ background:
+  radial-gradient(ellipse at 18% 12%,#1b5489 0,transparent 34%),
+  radial-gradient(ellipse at 88% 86%,#8d6b2b 0,transparent 30%),
+  linear-gradient(135deg,#06152d 0%,#0b2b50 55%,#123d51 100%);
+}
+.auth:before,.auth:after{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ width:clamp(220px,42vw,480px);
+ aspect-ratio:1;
+ border:1px solid #e8b84b35;
+ border-radius:50%;
+ pointer-events:none;
+}
+.auth:before{top:-22%;left:-12%;box-shadow:0 0 0 22px #e8b84b0a,0 0 0 48px #ffffff08}
+.auth:after{right:-18%;bottom:-30%;box-shadow:0 0 0 24px #ffffff08,0 0 0 52px #e8b84b0a}
+.auth-card{
+ position:relative;
+ width:min(100%,440px);
+ padding:clamp(25px,5vw,40px);
+ border:1px solid #e8b84b75;
+ border-radius:26px;
+ background:linear-gradient(145deg,#ffffff 0%,#fbfcff 72%,#f8f2e4 100%);
+ box-shadow:0 28px 90px #020d20a8,0 0 0 6px #ffffff0a;
+ animation:pv-login-rise .65s cubic-bezier(.2,.8,.2,1) both;
+}
+.auth-card:before{
+ content:"";
+ position:absolute;left:28px;right:28px;top:0;height:3px;
+ border-radius:0 0 8px 8px;
+ background:linear-gradient(90deg,#123f78,#e8b84b,#20a6b5);
+}
+.auth-card .brand{
+ display:flex;align-items:center;gap:14px;
+ color:#102747;font-size:21px;font-weight:900;letter-spacing:1.2px;
+}
+.auth-card .brand .logo-img{
+ width:66px;height:66px;object-fit:contain;
+ padding:5px;border-radius:18px;
+ border:1px solid #e8d8ad;
+ background:linear-gradient(145deg,#fff,#f7f0df);
+ box-shadow:0 8px 22px #123f781c;
+}
+.auth-card h1{color:#102747;font-size:27px;letter-spacing:-.7px}
+.auth-card .muted{color:#74839a}
+.auth label{color:#405873;font-weight:750}
+.auth input,.auth select{
+ min-height:47px;padding:12px 14px;
+ border:1px solid #dce4ee;border-radius:12px;
+ background:#fff;color:#102747;
+ transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.auth input:focus,.auth select:focus{
+ border-color:#b58b36;outline:0;
+ box-shadow:0 0 0 4px #e8b84b24;
+}
+.auth .primary{
+ min-height:49px;margin-top:16px;
+ border:1px solid #e8b84b80;border-radius:13px;
+ color:#fff;font-weight:800;letter-spacing:.35px;
+ background:linear-gradient(105deg,#0c315d,#174f79 62%,#876522);
+ box-shadow:0 9px 22px #0c315d35;
+ transition:transform .2s,box-shadow .2s,filter .2s;
+}
+.auth .primary:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 13px 27px #0c315d45}
+.auth .link{color:#164e7b;font-weight:750}
+.auth .tiny{color:#8793a2}
+@keyframes pv-login-rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:560px){
+ .auth{padding:16px}
+ .auth-card{border-radius:22px;padding:25px 21px}
+ .auth-card .brand .logo-img{width:58px;height:58px}
+ .auth-card h1{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){.auth-card{animation:none}.auth .primary{transition:none}}
