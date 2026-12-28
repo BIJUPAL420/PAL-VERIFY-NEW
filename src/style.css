@@ -2163,3 +2163,29 @@ label,th{color:#334762!important}.table-wrap th,thead th{background:#edf2f7!impo
 .overlay{background:rgba(13,27,48,.58)!important}.modal{background:#fff!important}
 hr,.divider{border-color:#dce3ec!important}a{color:#147d78}
 @media(max-width:700px){.sidebar{background:linear-gradient(180deg,#203b63,#142642)!important}.main{background:#f5f7fb!important}}
+
+
+/* PAL VERIFY — Midnight Indigo / Champagne / Pearl unique theme */
+:root{color-scheme:light;background:#f7f5f1;color:#29283a;--pv-indigo:#292544;--pv-indigo-deep:#1d1b35;--pv-champagne:#c9a96e;--pv-pearl:#f7f5f1;--pv-border:#e7e0d5}
+html,body,#root,.app,.main,.main-content{background:#f7f5f1!important;color:#29283a!important}
+.sidebar{background:linear-gradient(180deg,#393354 0%,#211f39 100%)!important;color:#fbf9f4!important;border-right:1px solid #4b4568!important}
+.brand,.brand span{color:#fffdf8!important}.brand svg{color:#e0c58e!important}.sidebar .role-chip{background:#f1e6d0!important;color:#51432e!important}
+.sidebar nav button,.logout{color:#e3deed!important}.sidebar nav button.active,.sidebar nav button:hover{background:#51496f!important;color:#fff!important;border-left:3px solid #d8bd88!important}
+.panel,.card,.stat-card,.dashboard-card,.verifier-case-card,.dashboard-case-row,.modal,.table-wrap,.profile-hero,.dashboard-stat,.report-card,.attendance-card,.billing-card{background:#fffefa!important;color:#302e40!important;border-color:#e7e0d5!important;box-shadow:0 7px 22px rgba(41,37,68,.065)!important}
+.panel h1,.panel h2,.panel h3,.dashboard-case-copy b,.dashboard-case-copy strong,.verifier-case-customer,.card h2,.card h3{color:#302b4b!important}
+p,small,.muted,.empty,.verifier-case-meta,.dashboard-case-copy small{color:#777386}
+button.primary,.primary,button:not(.secondary):not(.danger):not(.link):not(.logout):not(.status){background:#51476f!important;color:#fff!important;border:1px solid #51476f!important}
+button.primary:hover,.primary:hover,button:not(.secondary):not(.danger):not(.link):not(.logout):not(.status):hover{background:#393354!important}
+button.secondary,.secondary{background:#f1ecf5!important;color:#51476f!important;border:1px solid #ddd4e8!important}
+button.danger,.danger{background:#fff0ee!important;color:#a34c48!important;border:1px solid #efcfca!important}
+input,select,textarea{background:#fffefa!important;color:#302e40!important;border:1px solid #ded8cf!important}
+input::placeholder,textarea::placeholder{color:#9993a0!important}input:focus,select:focus,textarea:focus{outline:2px solid #e4d2ae!important;border-color:#b99b68!important}
+label,th{color:#403b58!important}.table-wrap th,thead th{background:#f0edf4!important;color:#393354!important}td{color:#454255!important;border-color:#ece7df!important}tr:hover td,table tr:hover td{background:#f8f5fa!important}
+.status{border:1px solid #e5dfd6!important}.status.completed,.status.examin-complete{background:#e6f2e9!important;color:#286545!important;border-color:#cce3d2!important}.status.pending{background:#fff3df!important;color:#8b641f!important;border-color:#eeddbb!important}.status.in-progress{background:#e9edfa!important;color:#465c9a!important;border-color:#d5dcf1!important}
+.role-chip,.assigned-chip{background:#f0edf5!important;color:#51476f!important;border-color:#ded7e9!important}
+.avatar,.dashboard-case-icon{background:#eeeaf5!important;color:#51476f!important}
+.case-location-link{background:#f0edf5!important;color:#51476f!important;border-color:#ded7e9!important}
+.dashboard-returned-row{background:linear-gradient(115deg,#fffdf8,#fff5e7)!important;border-color:#ead8b7!important}.dashboard-return-reason{background:#fff2dc!important;color:#805d27!important;border-color:#ead4a8!important}.dashboard-returned-by{background:#f0edf5!important;color:#51476f!important;border-color:#ded7e9!important}
+.overlay{background:rgba(29,27,53,.58)!important}.modal{background:#fffefa!important}
+hr,.divider{border-color:#e7e0d5!important}a{color:#655681}
+@media(max-width:700px){.sidebar{background:linear-gradient(180deg,#393354,#211f39)!important}.main{background:#f7f5f1!important}}
