@@ -2174,3 +2174,14 @@ button.primary,button.secondary,button.danger{
   border:1px solid #d7e8e5!important;
   border-radius:12px!important;
 }
+
+
+/* Verification Cases header matches the Dashboard header */
+.main.page-verification-cases>header{
+  background:linear-gradient(110deg,#ffffff 0%,#f7fbfc 72%,#eef7f5 100%)!important;
+  border:1px solid #e2eaf0!important;
+  border-radius:13px!important;
+  box-shadow:0 4px 14px rgba(23,50,77,.06)!important;
+}
+.main.page-verification-cases>header h1{color:#16364b!important;}
+.main.page-verification-cases>header .muted{color:#718697!important;}
