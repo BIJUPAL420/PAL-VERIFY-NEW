@@ -102,7 +102,7 @@ export default function Billing({db,profile}){
   if(error)setError('Payment status update failed: '+error.message);else{setMessage('Invoice marked '+status+'.');await load()}
   setBusy(false);
  }
- function downloadInvoice(invoice){
+ async function downloadInvoice(invoice){
   const pdf=new jsPDF({unit:'mm',format:'a4'});
   const W=210, navy=[16,39,66], teal=[17,126,119], ink=[35,49,66], muted=[105,119,135], line=[224,231,238], pale=[242,247,250];
   const completed=Number(invoice.completed_case_count||0);
