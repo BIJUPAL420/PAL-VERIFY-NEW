@@ -834,3 +834,55 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
  .billing-section-heading input[type=month]{width:100%;max-width:none}
  .billing-rate-card{padding:11px}
 }
+
+
+/* PAL VERIFY — refined finance workspace */
+.billing-dashboard{position:relative;padding:clamp(14px,2.2vw,24px);background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:20px}
+.billing-dashboard .billing-heading{position:relative;margin:-2px -2px 20px;padding:20px 18px;border:0;border-radius:16px;background:linear-gradient(118deg,#102746 0%,#174c72 58%,#147d78 100%);color:#fff}
+.billing-dashboard .billing-heading h2{color:#fff;font-size:clamp(19px,2.4vw,25px);letter-spacing:-.6px}
+.billing-dashboard .billing-heading .muted{color:rgba(255,255,255,.76)}
+.billing-dashboard .billing-eyebrow{color:#8ee4d4;letter-spacing:1.8px}
+.billing-dashboard .billing-refresh{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;min-height:38px;padding:8px 13px}
+.billing-dashboard .billing-kpis{gap:12px;margin:18px 0 24px}
+.billing-dashboard .billing-kpis article{position:relative;overflow:hidden;min-height:108px;padding:15px 15px 13px;border:1px solid var(--border,#e1e7ef);border-radius:15px;background:var(--card,#fff);box-shadow:0 5px 16px rgba(20,40,70,.055)}
+.billing-dashboard .billing-kpis article:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#16877c,#55b8ad)}
+.billing-dashboard .billing-kpis article:nth-child(2):before{background:linear-gradient(180deg,#3979c5,#79a9e5)}
+.billing-dashboard .billing-kpis article:nth-child(3):before{background:linear-gradient(180deg,#a17ad0,#c2a5e5)}
+.billing-dashboard .billing-kpis article:nth-child(4):before{background:linear-gradient(180deg,#d19a38,#f0c56b)}
+.billing-dashboard .billing-kpis article strong{font-size:clamp(18px,2.5vw,25px);letter-spacing:-.5px}
+.billing-dashboard .billing-rate-card{border:1px solid #d9e8e7;background:linear-gradient(120deg,rgba(20,135,124,.075),rgba(65,125,190,.045));border-radius:15px;padding:16px}
+.billing-dashboard .billing-rate-card input{background:var(--card,#fff)}
+.billing-dashboard .billing-section-heading{padding:15px 16px;margin:20px 0 12px;border:1px solid var(--border,#e1e7ef);border-radius:14px;background:var(--soft,#f7f9fc)}
+.billing-dashboard .billing-section-heading h3{font-size:16px;font-weight:850}
+.billing-dashboard .billing-section-heading input[type=month]{background:var(--card,#fff);border:1px solid var(--border,#dce4ed)}
+.billing-dashboard .billing-section-heading button{min-height:36px;border-radius:9px;font-weight:750}
+.billing-dashboard .table-wrap{border:1px solid var(--border,#e1e7ef);border-radius:14px;overflow:auto;margin:10px 0 18px}
+.billing-dashboard .table-wrap table{margin:0;min-width:720px}
+.billing-dashboard .table-wrap thead th{position:sticky;top:0;background:var(--soft,#eef3f8);color:var(--muted,#617187);font-size:10px;font-weight:850;letter-spacing:.45px;text-transform:uppercase;white-space:nowrap;padding:12px 11px}
+.billing-dashboard .table-wrap tbody td{padding:11px;font-size:12px;border-bottom:1px solid var(--border,#edf0f4);vertical-align:middle}
+.billing-dashboard .table-wrap tbody tr:last-child td{border-bottom:0}
+.billing-dashboard .table-wrap tbody tr:hover{background:rgba(20,135,124,.045)}
+.billing-dashboard .table-wrap button{border-radius:9px;font-size:11px;font-weight:750;white-space:nowrap}
+.billing-dashboard .billing-table-wrap table{min-width:760px}
+.billing-dashboard .billing-history-title{display:flex;align-items:center;gap:9px;margin:26px 0 12px;padding:15px 0 0;border-top:1px solid var(--border,#e4eaf1);font-size:18px;font-weight:850}
+.billing-dashboard .billing-history-title:before{content:"";width:5px;height:20px;border-radius:5px;background:#16877c}
+.billing-dashboard .empty{padding:24px 14px;text-align:center;color:var(--muted,#718096);font-size:13px}
+.billing-dashboard .success,.billing-dashboard .error{padding:11px 13px;border-radius:11px}
+@media(max-width:650px){
+ .billing-dashboard{padding:11px;border-radius:15px}
+ .billing-dashboard .billing-heading{padding:17px 14px;border-radius:13px;gap:10px}
+ .billing-dashboard .billing-heading h2{font-size:18px}
+ .billing-dashboard .billing-refresh{min-height:34px;padding:6px 10px;font-size:11px}
+ .billing-dashboard .billing-kpis{gap:8px}
+ .billing-dashboard .billing-kpis article{min-height:96px;padding:12px 10px 10px 13px}
+ .billing-dashboard .billing-kpis article span{font-size:9px}
+ .billing-dashboard .billing-kpis article strong{font-size:18px}
+ .billing-dashboard .billing-kpis article small{font-size:9px;line-height:1.35}
+ .billing-dashboard .billing-rate-card{padding:12px}
+ .billing-dashboard .billing-section-heading{padding:12px;margin:15px 0 9px}
+ .billing-dashboard .billing-section-heading>div:last-child{width:100%}
+ .billing-dashboard .billing-section-heading button{flex:1}
+ .billing-dashboard .table-wrap{border-radius:11px}
+ .billing-dashboard .table-wrap thead th,.billing-dashboard .table-wrap tbody td{padding:10px 9px}
+ .billing-dashboard .billing-history-title{font-size:16px}
+}
