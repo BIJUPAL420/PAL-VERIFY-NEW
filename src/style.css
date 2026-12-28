@@ -1560,3 +1560,10 @@ table thead th{font-size:10px!important}
 .company-case-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
 .company-case-card-actions button{min-height:30px!important;padding:5px 8px!important;font-size:10px!important;flex:1 1 auto}
 @media(max-width:600px){.company-case-cards{grid-template-columns:1fr;gap:8px}.company-case-card{padding:10px}.company-case-card-actions button{min-height:32px!important}}
+
+
+/* Separate admin Company Summary page */
+.company-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:11px}
+.company-summary-card{display:flex;flex-direction:column;gap:12px;padding:13px;border:1px solid #dce8e2;border-radius:13px;background:linear-gradient(145deg,#fff,#f2f8f5);box-shadow:0 3px 10px rgba(20,55,43,.05)}
+.company-summary-title{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.company-summary-title>div{display:flex;flex-direction:column;gap:3px;min-width:0}.company-summary-title b{font-size:13px;color:#203b31;overflow-wrap:anywhere}.company-summary-title small{font-size:10px;color:#718078;overflow-wrap:anywhere}.company-summary-title>span{font-size:11px;font-weight:700;color:#176b55;background:#e4f1e8;border-radius:20px;padding:5px 8px;white-space:nowrap}
+.company-summary-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.company-summary-counts>div{display:flex;justify-content:space-between;align-items:center;padding:7px 8px;border-radius:8px;background:#f3f6f5}.company-summary-counts small{font-size:10px;color:#66776e}.company-summary-counts b{font-size:14px;color:#203b31}.company-summary-card>button{min-height:34px!important;font-size:11px!important}
