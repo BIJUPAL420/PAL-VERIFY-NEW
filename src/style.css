@@ -2142,3 +2142,35 @@ button.primary,button.secondary,button.danger{
   border-top:1px solid #e7edf1!important;
   box-shadow:0 3px 12px rgba(23,50,77,.05)!important;
 }
+
+
+/* Verification Cases — elegant teal & lavender page theme */
+.main.page-verification-cases{
+  background:linear-gradient(135deg,#eaf7f5 0%,#f0f1fb 52%,#f8f3fb 100%)!important;
+  --page-bg:#eaf7f5;
+  --page-a:#176b68;
+  --page-b:#9b8bd2;
+}
+.main.page-verification-cases>header{
+  background:rgba(255,255,255,.72)!important;
+  border-bottom:1px solid #d6e9e6!important;
+  box-shadow:0 3px 14px rgba(33,91,91,.05)!important;
+}
+.main.page-verification-cases .panel{
+  background:rgba(255,255,255,.88)!important;
+  border:1px solid #d8e8e7!important;
+  border-top:3px solid #5b9d98!important;
+  border-radius:16px!important;
+  box-shadow:0 8px 24px rgba(45,82,105,.08)!important;
+}
+.main.page-verification-cases .panel-head h2{
+  color:#205b5b!important;
+}
+.main.page-verification-cases .muted{
+  color:#657b83!important;
+}
+.main.page-verification-cases .search{
+  background:#f7fbfa!important;
+  border:1px solid #d7e8e5!important;
+  border-radius:12px!important;
+}
