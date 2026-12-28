@@ -2325,3 +2325,78 @@ hr,.divider{border-color:#e5e9f1!important}
   .sidebar,.sidebar-menu{background:#edf0f8!important;color:#34405b!important}
   .main,.main-content,.page,.dashboard{background:#f5f7fc!important;color:#293247!important}
 }
+
+
+/* SIGNATURE THEME: FOREST SAGE + WARM IVORY + COPPER */
+:root{
+  color-scheme:light!important;
+  --app-bg:#f3f5ef;
+  --surface:#ffffff;
+  --card-bg:#ffffff;
+  --text:#293b32;
+  --muted:#718078;
+  --border:#e0e7dc;
+  --primary:#315b4b;
+  --accent:#b77b55;
+}
+html,body,#root,#app,.app,.app-container,.main,.main-content,.content,.page,.page-content,
+.dashboard,.dashboard-content,.layout,.workspace,.container,.shell,main{
+  background:#f3f5ef!important;color:#293b32!important;
+}
+.sidebar,.sidebar-menu,.topbar,.navbar,.header,.toolbar{
+  background:linear-gradient(155deg,#315b4b 0%,#244638 100%)!important;
+  color:#fff!important;border-color:#315b4b!important;
+}
+.sidebar h1,.sidebar h2,.sidebar h3,.sidebar p,.sidebar span,.sidebar label,
+.sidebar a,.sidebar button,.sidebar .nav-link,.sidebar-menu *{
+  color:#fff!important;
+}
+.panel,.card,.stat-card,.metric-card,.dashboard-card,.case-card,.user-card,
+.table-wrap,.table-container,.form-card,.form-section,.report-card,.invoice-card,
+.profile-card,.tab-content,.modal,.modal-content,.dialog,.drawer,
+[class*="card"],[class*="panel"],[class*="modal"]{
+  background:#fff!important;color:#293b32!important;border-color:#e0e7dc!important;
+  box-shadow:0 3px 12px rgba(44,76,59,.07)!important;
+}
+h1,h2,h3,h4,h5,h6,p,span,label,small,strong,b,th,td,li,legend,
+.stat-value,.stat-label,.menu-label,.nav-link,.breadcrumb,.helper-text{
+  color:#293b32!important;
+}
+.muted,.text-muted,.subtitle,.description,.secondary-text{color:#718078!important}
+a,a:visited{color:#47745e!important}
+a:hover{color:#294c3c!important}
+button,.btn,[role="button"],input[type="button"],input[type="submit"],
+.action-button,.primary-button,.secondary-button,.tab-button,.menu-button{
+  background:#e9efe6!important;color:#315b4b!important;border:1px solid #d5e1d2!important;
+  box-shadow:none!important;
+}
+button:hover,.btn:hover,[role="button"]:hover{background:#dce8d9!important;color:#244638!important}
+.primary-button,.btn-primary,.button-primary{
+  background:#315b4b!important;color:#fff!important;border-color:#315b4b!important;
+}
+input,textarea,select,.form-control,.input,.select,.textarea{
+  background:#fff!important;color:#293b32!important;border:1px solid #d8e2d6!important;
+  caret-color:#293b32!important;box-shadow:none!important;
+}
+input::placeholder,textarea::placeholder{color:#98a59b!important;opacity:1!important}
+option{background:#fff!important;color:#293b32!important}
+table,thead,tbody,tr,th,td{background:#fff!important;color:#293b32!important}
+.status,.badge,.chip,.role-chip,.assigned-chip,.case-location-link,.tag,.label-chip{
+  background:#edf2e9!important;color:#42634f!important;border:1px solid #dce7d8!important;
+}
+.status.completed,.completed,.success{background:#e5f1e7!important;color:#356b49!important;border-color:#cfe4d3!important}
+.status.pending,.pending,.warning{background:#fff1df!important;color:#94653e!important;border-color:#f0dfc9!important}
+.status.in-progress,.in-progress,.info{background:#e8f0ed!important;color:#416c69!important;border-color:#d5e5df!important}
+.danger,.error{background:#f9e9e5!important;color:#9b5145!important;border-color:#efd5cf!important}
+.avatar,.icon-box,.dashboard-case-icon,.notification-badge{
+  background:#e8efe5!important;color:#315b4b!important;border:1px solid #d9e4d6!important;
+}
+.dashboard-returned-row{background:#fff8ef!important;border-color:#ead9c6!important}
+.dashboard-return-reason{background:#fff1df!important;color:#94653e!important;border-color:#f0dfc9!important}
+hr,.divider{border-color:#e0e7dc!important}
+.overlay{background:rgba(28,48,38,.42)!important}
+::selection{background:#cbdac8!important;color:#293b32!important}
+@media(max-width:900px){
+  .sidebar,.sidebar-menu{background:linear-gradient(155deg,#315b4b,#244638)!important;color:#fff!important}
+  .main,.main-content,.page,.dashboard{background:#f3f5ef!important;color:#293b32!important}
+}
