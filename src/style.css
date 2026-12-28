@@ -2083,3 +2083,29 @@ input:focus,select:focus,textarea:focus{outline:2px solid #8bcda0!important;bord
 table tr:hover td{background:#f2faf4!important}
 .empty,.muted,.verifier-case-meta{color:#668174!important}
 @media(max-width:700px){.sidebar{background:linear-gradient(180deg,#145b38,#0d4029)!important}.main{background:#f0f8f2!important}}
+
+
+/* PAL VERIFY — Classic Professional theme */
+:root{color-scheme:light;background:#f4f6f8;color:#243447;--pv-navy:#172b4d;--pv-teal:#147d78;--pv-ivory:#f7f8fa;--pv-border:#dce3ea}
+body,.main{background:#f4f6f8!important;color:#243447!important}
+.sidebar{background:linear-gradient(180deg,#1b3154 0%,#13243f 100%)!important;color:#f7f9fc!important}
+.brand svg{color:#75d0c5!important}.sidebar .role-chip{background:#e2f1ef!important;color:#176d69!important}
+.sidebar nav button,.logout{color:#d7e0eb!important}.sidebar nav button.active,.sidebar nav button:hover{background:#2b456b!important;color:#fff!important}
+.panel,.card,.stat-card,.dashboard-card,.verifier-case-card,.dashboard-case-row,.modal,.table-wrap{background:#fff!important;color:#243447!important;border-color:#dce3ea!important;box-shadow:0 5px 18px rgba(23,43,77,.06)!important}
+.panel h1,.panel h2,.panel h3,.dashboard-case-copy b,.dashboard-case-copy strong,.verifier-case-customer{color:#1d3557!important}
+button.primary,.primary,button:not(.secondary):not(.danger):not(.link):not(.logout):not(.status){background:#147d78!important;color:#fff!important;border-color:#147d78!important}
+button.primary:hover,.primary:hover,button:not(.secondary):not(.danger):not(.link):not(.logout):not(.status):hover{background:#106762!important}
+button.secondary,.secondary{background:#e8f1f2!important;color:#176b68!important;border:1px solid #cbdedd!important}
+input,select,textarea{background:#fcfdff!important;color:#243447!important;border-color:#d4dde6!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #a8d5d1!important;border-color:#147d78!important}
+.status.completed,.status.examin-complete{background:#e2f2ed!important;color:#176a58!important;border-color:#c5e4d8!important}
+.status.pending{background:#fff4df!important;color:#8a641f!important;border-color:#f0dfbd!important}
+.status.in-progress{background:#e8eef8!important;color:#355b91!important;border-color:#d1dced!important}
+.role-chip,.assigned-chip{background:#e8f1f2!important;color:#176b68!important;border-color:#cbdedd!important}
+.avatar,.dashboard-case-icon{background:#e6f1f0!important;color:#176d69!important}
+.case-location-link{background:#e8f1f2!important;color:#176b68!important;border-color:#cbdedd!important}
+.table-wrap th{background:#edf1f5!important;color:#253d5e!important}
+table tr:hover td{background:#f6f9fb!important}
+.empty,.muted,.verifier-case-meta{color:#718096!important}
+.dashboard-returned-row{background:linear-gradient(115deg,#fffdf8,#fff8eb)!important}
+@media(max-width:700px){.sidebar{background:linear-gradient(180deg,#1b3154,#13243f)!important}.main{background:#f4f6f8!important}}
