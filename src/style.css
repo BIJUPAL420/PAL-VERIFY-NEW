@@ -2042,3 +2042,15 @@ button.primary,button.secondary,button.danger{
 .dashboard-return-label{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;border-radius:999px;background:#fff1cf;color:#80551b;font-size:10px;font-weight:800}
 .dashboard-reassign-button{padding:7px 10px!important;font-size:11px!important;white-space:nowrap}
 @media(max-width:600px){.dashboard-returned-row{gap:8px}.dashboard-return-reason{font-size:10px;padding:3px 7px}.dashboard-reassign-button{padding:6px 8px!important;font-size:10px!important}}
+
+
+/* Distinct compact return information chips */
+.dashboard-returned-row{position:relative;border:1px solid #e6c98d!important;background:linear-gradient(115deg,#fffdf7 0%,#fff7e7 100%)!important;box-shadow:0 3px 10px rgba(139,101,34,.08)}
+.dashboard-returned-row .dashboard-case-icon{background:#fff0c9;color:#98621b;border:1px solid #f0d9a8;border-radius:12px}
+.dashboard-return-reason{display:flex;align-items:center;gap:5px;width:fit-content;max-width:100%;margin-top:7px;padding:5px 10px;border-radius:8px;background:#fff0c9;border:1px solid #f0d59c;color:#744a12;font-size:11px;font-weight:750;line-height:1.35;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.dashboard-return-reason:before{content:"↩";display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#e9c77e;color:#67420f;font-size:12px;font-weight:900;flex:none}
+.dashboard-returned-by{display:inline-flex!important;align-items:center;gap:5px;width:fit-content;max-width:100%;margin-top:5px;padding:4px 9px;border-radius:999px;background:#eaf3f1;border:1px solid #c8ded8;color:#245d53!important;font-size:10px!important;font-weight:700}
+.dashboard-returned-by:before{content:"●";font-size:8px;color:#2f8a72}
+.dashboard-return-label{background:#8b5b1d!important;color:#fff!important;letter-spacing:.04em;box-shadow:0 2px 5px rgba(112,73,20,.15)}
+.dashboard-reassign-button{border-radius:9px!important;box-shadow:0 3px 8px rgba(22,105,91,.18)}
+@media(max-width:600px){.dashboard-return-reason{font-size:10px;padding:4px 8px}.dashboard-returned-by{font-size:9px!important;padding:4px 8px}.dashboard-returned-row .dashboard-case-icon{border-radius:10px}}
