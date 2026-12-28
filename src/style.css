@@ -1175,3 +1175,79 @@ select,textarea{font-size:12px}
   .profile-details{grid-template-columns:1fr}
   .attendance-stats article small{font-size:8px}
 }
+
+
+/* PAL VERIFY — unified colourful, touch-friendly app theme */
+:root{
+  --pv-ink:#17324d;--pv-muted:#60758b;--pv-line:#dce7f2;
+  --pv-blue:#2563eb;--pv-cyan:#0891b2;--pv-teal:#0f766e;
+  --pv-surface:#ffffff;--pv-canvas:#f2f7fc;
+}
+body{background:linear-gradient(145deg,#eef5ff 0%,#f7fbff 48%,#effcf9 100%);color:var(--pv-ink)}
+#root{min-height:100vh}
+.main{background:transparent}
+header{
+  background:linear-gradient(112deg,#142c52 0%,#1d4ed8 48%,#0891b2 100%)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;
+  border-radius:17px!important;box-shadow:0 9px 24px rgba(30,64,175,.17)!important
+}
+header h1,header h2,header .muted{color:#fff!important}
+.panel,.stat,.card,.modal,.auth-card,.billing-dashboard,.attendance-calendar-card{
+  border:1px solid var(--pv-line)!important;border-radius:15px!important;
+  box-shadow:0 5px 18px rgba(31,65,104,.065)!important
+}
+.panel{background:linear-gradient(155deg,#fff 0%,#fafdff 100%)!important}
+.panel:nth-of-type(3n+2){border-top:3px solid #60a5fa!important}
+.panel:nth-of-type(3n){border-top:3px solid #2dd4bf!important}
+.stat{background:linear-gradient(145deg,#fff 0%,#edf5ff 100%)!important}
+.stat:nth-child(3n+2){background:linear-gradient(145deg,#fff 0%,#ecfeff 100%)!important}
+.stat:nth-child(3n){background:linear-gradient(145deg,#fff 0%,#ecfdf5 100%)!important}
+.stat span{color:#536b83!important}
+.stat strong{color:#173b67!important}
+button,.primary,.secondary,.link{
+  border-radius:10px!important;font-weight:750!important;transition:transform .15s ease,box-shadow .15s ease
+}
+button:active,.primary:active,.secondary:active{transform:scale(.98)}
+.primary,button.primary{
+  background:linear-gradient(105deg,#2563eb,#0891b2)!important;color:#fff!important;
+  border:0!important;box-shadow:0 4px 11px rgba(37,99,235,.18)!important
+}
+.secondary,button.secondary{background:#eff6ff!important;color:#1d4ed8!important;border:1px solid #bfdbfe!important}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{
+  border:1px solid #cbdced!important;border-radius:10px!important;background:#fff!important;color:#183650!important
+}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(37,99,235,.16)!important;border-color:#60a5fa!important}
+.table-wrap{border:1px solid #dce8f4;border-radius:12px;background:#fff}
+table thead th{background:linear-gradient(95deg,#1e40af,#087e9b)!important;color:#fff!important}
+table tbody tr:nth-child(even){background:#f2f7ff}
+table tbody tr:hover{background:#e7f6ff}
+.status,.badge{border-radius:30px}
+nav button,.tabs button,[role=tab]{border-radius:10px}
+.search{border-color:#c8d9ec!important;background:#fff!important;border-radius:11px!important}
+.notification-menu,.dropdown-menu{border:1px solid #dce7f2!important;border-radius:14px!important;box-shadow:0 12px 30px rgba(20,50,80,.14)!important}
+@media(max-width:650px){
+  body{font-size:15px}
+  .main{padding:15px 12px 30px!important}
+  .panel,.stat{padding:14px!important;border-radius:14px!important}
+  .panel-head{align-items:center}
+  .panel-head h2{font-size:17px!important}
+  .stat{min-height:88px}
+  .stat span{font-size:12px!important}
+  .stat strong{font-size:23px!important}
+  button,.primary,.secondary,.link{min-height:42px;font-size:13px!important}
+  input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{font-size:15px!important;min-height:44px!important}
+  label{font-size:13px!important}
+  .billing-dashboard .billing-kpis article{padding:11px 10px!important}
+  .billing-dashboard .billing-kpis article span,
+  .billing-dashboard .billing-kpis article small{font-size:10px!important;line-height:1.3}
+  .billing-dashboard .billing-kpis article strong{font-size:18px!important}
+  .field-report-kpis article span,.attendance-stats article span{font-size:10px!important}
+  .field-report-kpis article small,.attendance-stats article small{font-size:10px!important}
+  .attendance-day{min-height:41px}
+}
+@media(max-width:380px){
+  .main{padding-left:10px!important;padding-right:10px!important}
+  .stat span{font-size:11px!important}
+  .billing-dashboard .billing-kpis article span,
+  .billing-dashboard .billing-kpis article small{font-size:10px!important}
+}
