@@ -4,14 +4,17 @@ import {jsPDF} from 'jspdf';
 const money=value=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(Number(value||0));
 const monthLabel=value=>new Date(value+'T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
 const dateTimeLabel=value=>value?new Date(value).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
-const verificationCount=c=>(Array.isArray(c.verification_types)&&c.verification_types.length?c.verification_types:[c.type].filter(Boolean)).length;
+const BILLABLE_TYPES=['Residence Verification','Business Verification','Office Verification','Document Verification','Employee Verification'];
+const DEFAULT_RATES={'Residence Verification':450,'Business Verification':500,'Office Verification':550,'Document Verification':300,'Employee Verification':400};
+const caseTypes=c=>(Array.isArray(c.verification_types)&&c.verification_types.length?c.verification_types:[c.type].filter(Boolean));
+const verificationCount=c=>caseTypes(c).length;
 
 export default function Billing({db,profile}){
  const isAdmin=profile?.role==='admin';
  const [companies,setCompanies]=useState([]);
  const [invoices,setInvoices]=useState([]);
  const [completedCases,setCompletedCases]=useState([]);
- const [rate,setRate]=useState('0');
+ const [rates,setRates]=useState({...DEFAULT_RATES});
  const [month,setMonth]=useState(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')});
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState('');
@@ -38,33 +41,36 @@ export default function Billing({db,profile}){
    else setInvoices(data||[]);
    return;
   }
-  const [p,i,s,c]=await Promise.all([
+  const [p,i,s,c,r]=await Promise.all([
    db.from('profiles').select('id,full_name,email,company_name').eq('role','company').order('company_name'),
    db.from('company_invoices').select('*').order('billing_month',{ascending:false}).order('issued_at',{ascending:false}),
    db.from('billing_settings').select('per_case_rate').eq('id',1).maybeSingle(),
-   db.from('cases').select('id,case_number,customer_name,created_by,organization_name,product_name,status,created_at,completed_at,type,verification_types,field_reports(submitted_at)').eq('status','Completed')
+   db.from('cases').select('id,case_number,customer_name,created_by,organization_name,product_name,status,created_at,completed_at,type,verification_types,field_reports(submitted_at)').eq('status','Completed'),
+   db.from('company_verification_rates').select('company_id,verification_type,rate')
   ]);
-  if(p.error||i.error||s.error||c.error){setError([p.error,i.error,s.error,c.error].filter(Boolean).map(x=>x.message).join(' · '));return}
-  const inMonth=(c.data||[]).filter(row=>{const reportDates=(row.field_reports||[]).map(r=>r.submitted_at).filter(Boolean).sort();const completedAt=row.completed_at||reportDates[reportDates.length-1]||row.created_at||null;if(!completedAt)return false;const stamp=new Date(completedAt).getTime();return stamp>=new Date(range.start).getTime()&&stamp<new Date(range.end).getTime()});setCompanies(p.data||[]);setSelectedCompanyId(prev=>(p.data||[]).some(x=>x.id===prev)?prev:'');setInvoices(i.data||[]);setRate(String(s.data?.per_case_rate??0));setCompletedCases(inMonth);
+  if(p.error||i.error||s.error||c.error||r.error){setError([p.error,i.error,s.error,c.error,r.error].filter(Boolean).map(x=>x.message).join(' · '));return}
+  const inMonth=(c.data||[]).filter(row=>{const reportDates=(row.field_reports||[]).map(r=>r.submitted_at).filter(Boolean).sort();const completedAt=row.completed_at||reportDates[reportDates.length-1]||row.created_at||null;if(!completedAt)return false;const stamp=new Date(completedAt).getTime();return stamp>=new Date(range.start).getTime()&&stamp<new Date(range.end).getTime()});setCompanies(p.data||[]);setSelectedCompanyId(prev=>(p.data||[]).some(x=>x.id===prev)?prev:'');setInvoices(i.data||[]);const rateMap={...DEFAULT_RATES};(r.data||[]).forEach(row=>{if(row.company_id===selectedCompanyId||!selectedCompanyId)rateMap[row.verification_type]=Number(row.rate)});setRates(rateMap);setCompletedCases(inMonth);
  }
  useEffect(()=>{setSelectedCaseIds([]);load()},[month,profile?.id,profile?.role]);
 
  async function saveRate(e){
-  e.preventDefault();const value=Number(rate);
-  if(!Number.isFinite(value)||value<0){setError('Enter a valid per-verification rate.');return}
+  e.preventDefault();
+  if(!selectedCompanyId){setError('Select a Company first.');return}
+  const invalid=BILLABLE_TYPES.find(type=>!Number.isFinite(Number(rates[type]))||Number(rates[type])<0);
+  if(invalid){setError('Enter a valid rate for '+invalid+'.');return}
   setBusy(true);setError('');setMessage('');
-  const {error}=await db.from('billing_settings').upsert({id:1,per_case_rate:value,updated_at:new Date().toISOString()});
-  if(error)setError('Could not save rate: '+error.message);else setMessage('Per-verification rate saved.');
+  const rows=BILLABLE_TYPES.map(verification_type=>({company_id:selectedCompanyId,verification_type,rate:Number(rates[verification_type])}));
+  const {error}=await db.from('company_verification_rates').upsert(rows,{onConflict:'company_id,verification_type'});
+  if(error)setError('Could not save Company rates: '+error.message);else setMessage('Separate verification rates saved for '+(selectedCompany?.company_name||selectedCompany?.full_name||'this Company')+'.');
   setBusy(false);
  }
  async function createInvoice(company){
   const rows=completedCases.filter(c=>c.status==='Completed'&&ownerForCase(c)?.id===company.id&&!billedCaseIds.has(c.id));
   const totalVerifications=rows.reduce((sum,c)=>sum+verificationCount(c),0);
   if(!totalVerifications){setError('No completed verification types found for '+(company.company_name||company.full_name||company.email)+' in '+monthLabel(range.date)+'.');return}
-  const unitRate=Number(rate);
-  if(!Number.isFinite(unitRate)||unitRate<0){setError('Set a valid per-verification rate first.');return}
+  const breakdown=BILLABLE_TYPES.map(type=>{const qty=rows.reduce((n,c)=>n+caseTypes(c).filter(t=>String(t).toLowerCase()===type.toLowerCase()).length,0);const unit=Number(rates[type]??DEFAULT_RATES[type]);return {type,quantity:qty,rate:unit,amount:Number((qty*unit).toFixed(2))}}).filter(x=>x.quantity>0);const totalAmount=breakdown.reduce((n,x)=>n+x.amount,0)
   setBusy(true);setError('');setMessage('');
-  const payload={company_id:company.id,company_name:company.company_name||company.full_name||company.email,billing_month:range.date,issued_at:new Date().toISOString(),completed_case_count:rows.length,verification_count:totalVerifications,rate_per_case:unitRate,total_amount:Number((totalVerifications*unitRate).toFixed(2)),case_ids:rows.map(c=>c.id)};
+  const payload={company_id:company.id,company_name:company.company_name||company.full_name||company.email,billing_month:range.date,issued_at:new Date().toISOString(),completed_case_count:rows.length,verification_count:totalVerifications,rate_per_case:0,rate_breakdown:breakdown,total_amount:Number(totalAmount.toFixed(2)),case_ids:rows.map(c=>c.id)};
   const {error}=await db.from('company_invoices').insert(payload);
   if(error)setError('Bill generation failed: '+error.message);
   else{setMessage('A new separate bill was generated for '+payload.company_name+'.');await load()}
@@ -78,11 +84,9 @@ export default function Billing({db,profile}){
   const company=companies.find(c=>c.id===companyIds[0]);
   if(!company){setError('Could not identify the selected Company.');return}
   if(rows.length!==selectedCaseIds.length){setError('Some selected cases have already been billed. Please select only unbilled cases.');return}
-  const totalVerifications=rows.reduce((sum,c)=>sum+verificationCount(c),0);const unitRate=Number(rate);
-  if(!totalVerifications){setError('The selected cases have no verification types.');return}
-  if(!Number.isFinite(unitRate)||unitRate<0){setError('Set a valid per-verification rate first.');return}
+  const totalVerifications=rows.reduce((sum,c)=>sum+verificationCount(c),0);if(!totalVerifications){setError('The selected cases have no verification types.');return}const breakdown=BILLABLE_TYPES.map(type=>{const qty=rows.reduce((n,c)=>n+caseTypes(c).filter(t=>String(t).toLowerCase()===type.toLowerCase()).length,0);const unit=Number(rates[type]??DEFAULT_RATES[type]);return {type,quantity:qty,rate:unit,amount:Number((qty*unit).toFixed(2))}}).filter(x=>x.quantity>0);const totalAmount=breakdown.reduce((n,x)=>n+x.amount,0)
   setBusy(true);setError('');setMessage('');
-  const payload={company_id:company.id,company_name:company.company_name||company.full_name||company.email,billing_month:range.date,issued_at:new Date().toISOString(),completed_case_count:rows.length,verification_count:totalVerifications,rate_per_case:unitRate,total_amount:Number((totalVerifications*unitRate).toFixed(2)),case_ids:rows.map(c=>c.id)};
+  const payload={company_id:company.id,company_name:company.company_name||company.full_name||company.email,billing_month:range.date,issued_at:new Date().toISOString(),completed_case_count:rows.length,verification_count:totalVerifications,rate_per_case:0,rate_breakdown:breakdown,total_amount:Number(totalAmount.toFixed(2)),case_ids:rows.map(c=>c.id)};
   const {error}=await db.from('company_invoices').insert(payload);
   if(error)setError('Bill generation failed: '+error.message);
   else{setMessage('A separate bill was generated for '+payload.company_name+' with '+rows.length+' selected cases.');setSelectedCaseIds([]);await load()}
@@ -99,7 +103,7 @@ export default function Billing({db,profile}){
   const W=210, navy=[16,39,66], teal=[17,126,119], ink=[35,49,66], muted=[105,119,135], line=[224,231,238], pale=[242,247,250];
   const completed=Number(invoice.completed_case_count||0);
   const verifications=Number(invoice.verification_count??invoice.completed_case_count??0);
-  const rateValue=Number(invoice.rate_per_case||0);
+  const rateValue=Number(invoice.rate_per_case||0);const breakdown=Array.isArray(invoice.rate_breakdown)?invoice.rate_breakdown:[];
   const total=Number(invoice.total_amount||0);
   const inr=value=>'INR '+Number(value||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
   const issued=invoice.issued_at?new Date(invoice.issued_at).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
@@ -174,8 +178,8 @@ export default function Billing({db,profile}){
   {(!isAdmin||Boolean(selectedCompany))&&<div className="billing-kpis">{isAdmin?<><article><span>Completed Cases</span><strong>{selectedCompanyCases.filter(c=>ownerForCase(c)?.id===selectedCompanyId).length}</strong><small>{selectedCompany?.company_name||selectedCompany?.full_name||"Selected Company"}</small></article><article><span>Verification Count</span><strong>{selectedCompanyCases.filter(c=>ownerForCase(c)?.id===selectedCompanyId).reduce((n,c)=>n+verificationCount(c),0)}</strong><small>Chargeable verifications</small></article><article><span>Invoices This Month</span><strong>{currentInvoices.length}</strong><small>{monthLabel(range.date)}</small></article><article><span>Monthly Bill Total</span><strong>{money(currentInvoices.reduce((n,i)=>n+Number(i.total_amount||0),0))}</strong><small>Selected Company only</small></article></>:<><article><span>Total Bills</span><strong>{invoices.length}</strong><small>Issued to your company</small></article><article><span>Paid Amount</span><strong>{money(invoices.filter(i=>i.payment_status==='Paid').reduce((n,i)=>n+Number(i.total_amount||0),0))}</strong><small>Payments completed</small></article><article><span>Due Amount</span><strong>{money(invoices.filter(i=>i.payment_status!=='Paid').reduce((n,i)=>n+Number(i.total_amount||0),0))}</strong><small>Awaiting payment</small></article></>}</div>}
   {isAdmin&&selectedCompany&&<>
    <form onSubmit={saveRate} className="form-grid billing-rate-card" style={{marginBottom:22}}>
-    <div><label>Per-verification rate (INR)</label><input type="number" min="0" step="0.01" required value={rate} onChange={e=>setRate(e.target.value)}/></div>
-    <div style={{display:'flex',alignItems:'end'}}><button className="primary" disabled={busy}>{busy?'Saving...':'Save Rate'}</button></div>
+    <div className="billing-rate-grid">{BILLABLE_TYPES.map(type=><div key={type}><label>{type} (INR)</label><input type="number" min="0" step="0.01" required value={rates[type]??DEFAULT_RATES[type]} onChange={e=>setRates(prev=>({...prev,[type]:e.target.value}))}/></div>)}</div>
+    <div style={{display:'flex',alignItems:'end'}}><button className="primary" disabled={busy}>{busy?'Saving...':'Save Company Rates'}</button></div>
    </form>
    <div className="panel-head billing-section-heading"><div><h3>{selectedCompany?.company_name||selectedCompany?.full_name||"Company"} Bill Desk</h3><p className="muted">Only this Company’s completed cases and invoices are shown. Each selected Verification Type counts as one charge.</p></div><input aria-label="Billing month" type="month" value={month} onChange={e=>setMonth(e.target.value)}/></div>
    <div className="panel-head billing-section-heading billing-select-toolbar" style={{marginTop:18}}><div><h3>Select cases for one invoice</h3><p className="muted">Choose completed cases for the selected Company. All selected cases will be combined into one separate invoice.</p><p className="muted" style={{marginTop:6}}>Selected: {selectedCaseIds.length} case(s)</p></div><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><button type="button" className="secondary" disabled={busy||!selectedCompanyCases.some(c=>ownerForCase(c)?.id===selectedCompanyId&&!billedCaseIds.has(c.id))} onClick={()=>setSelectedCaseIds(selectedCompanyCases.filter(c=>ownerForCase(c)?.id===selectedCompanyId&&!billedCaseIds.has(c.id)).map(c=>c.id))}>Select All Eligible</button><button type="button" className="secondary" disabled={busy||selectedCaseIds.length===0} onClick={()=>setSelectedCaseIds([])}>Clear</button><button type="button" className="primary" disabled={busy||selectedCaseIds.length===0} onClick={createSelectedInvoice}>Generate One Invoice ({selectedCaseIds.length})</button></div></div>
