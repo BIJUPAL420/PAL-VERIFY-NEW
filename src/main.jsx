@@ -601,22 +601,28 @@ function Attendance({db,user,role,users=[]}){
  visibleRows.forEach(r=>{const key=dateKey(r.marked_at||r.created_at);const state=(r.approval_status||'Pending').toLowerCase();if(!dayStates[key]||state==='approved'||(state==='pending'&&dayStates[key]!=='approved'))dayStates[key]=state});
  const first=new Date(month.getFullYear(),month.getMonth(),1),offset=first.getDay(),days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
  const cells=[...Array(offset).fill(null),...Array.from({length:days},(_,i)=>i+1)];
- return <section className="panel">
-  <h2>Attendance</h2><p className="muted">{role==='admin'?'Review team attendance and approval dates.':'Record your field duty check-in and check-out.'}</p>
+ const approvedCount=visibleRows.filter(r=>(r.approval_status||'Pending').toLowerCase()==='approved').length;
+ const pendingCount=visibleRows.filter(r=>(r.approval_status||'Pending').toLowerCase()==='pending').length;
+ const rejectedCount=visibleRows.filter(r=>(r.approval_status||'Pending').toLowerCase()==='rejected').length;
+ return <section className="panel attendance-dashboard">
+  <div className="attendance-hero"><div><span className="attendance-eyebrow">PAL VERIFY · WORKFORCE</span><h2>Attendance</h2><p>{role==='admin'?'Review team attendance and approval dates.':'Record your field duty check-in and check-out.'}</p></div><div className="attendance-hero-icon"><Clock size={30}/></div></div>
   {err&&<p className="error">{err}</p>}
-  {role!=='admin'&&<div className="attendance-actions">{canCheckIn&&<button disabled={busy} className="primary" onClick={()=>mark('Check In')}>Check In</button>}{canCheckOut&&<button disabled={busy} className="secondary" onClick={()=>mark('Check Out')}>Check Out</button>}{!canCheckIn&&!canCheckOut&&<p className="muted">You have completed today's Check In and Check Out.</p>}</div>}
-  <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,marginTop:20}}>
-   <button className="secondary" onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()-1,1))}>Previous</button>
-   <h3 style={{margin:0}}>{month.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h3>
-   <button className="secondary" onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()+1,1))}>Next</button>
+  {role!=='admin'&&<div className="attendance-actions attendance-action-card"><div><b>Today's Attendance</b><small>{canCheckIn?'You have not checked in yet.':canCheckOut?'Checked in successfully. Check out when your duty ends.':"Today's check-in and check-out are complete."}</small></div><div className="attendance-action-buttons">{canCheckIn&&<button disabled={busy} className="primary attendance-checkin" onClick={()=>mark('Check In')}>Check In</button>}{canCheckOut&&<button disabled={busy} className="secondary attendance-checkout" onClick={()=>mark('Check Out')}>Check Out</button>}</div></div>}
+  <div className="attendance-stats">
+   <article><span>Approved</span><strong>{approvedCount}</strong><small>Approved records</small></article>
+   <article><span>Pending</span><strong>{pendingCount}</strong><small>Waiting for review</small></article>
+   <article><span>Rejected</span><strong>{rejectedCount}</strong><small>Needs attention</small></article>
   </div>
-  <div style={{display:'grid',gridTemplateColumns:'repeat(7,minmax(0,1fr))',gap:6,marginTop:14,textAlign:'center'}}>
-   {['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=><b style={{padding:'8px 0'}}>{d}</b>)}
-   {cells.map((day,i)=>{if(!day)return <span key={'blank'+i}/>;const key=dateKey(new Date(month.getFullYear(),month.getMonth(),day));const state=dayStates[key];const bg=state==='approved'?'#16803c':state==='rejected'?'#b42318':state==='pending'?'#f3c969':'transparent';const color=state==='pending'?'#222':state?'#fff':'inherit';return <div key={key} title={state?state+' attendance':''} style={{padding:'10px 2px',borderRadius:8,background:bg,color,border:state?'1px solid transparent':'1px solid var(--border,#ddd)',fontWeight:state==='approved'?'700':'500'}}>{day}</div>})}
+  <div className="attendance-calendar-card">
+   <div className="attendance-calendar-heading"><div><span className="attendance-eyebrow">MONTHLY OVERVIEW</span><h3>{month.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h3></div><div className="attendance-month-controls"><button className="secondary" aria-label="Previous month" onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()-1,1))}>‹</button><button className="secondary" aria-label="Next month" onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()+1,1))}>›</button></div></div>
+   <div className="attendance-calendar-grid">
+    {['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=><b className="attendance-weekday" key={d}>{d}</b>)}
+    {cells.map((day,i)=>{if(!day)return <span className="attendance-calendar-empty" key={'blank'+i}/>;const key=dateKey(new Date(month.getFullYear(),month.getMonth(),day));const state=dayStates[key];return <div key={key} className={'attendance-day '+(state||'none')+(key===todayKey?' today':'')} title={state?state+' attendance':''}>{day}</div>})}
+   </div>
+   <div className="attendance-legend"><span><i className="approved"/>Approved</span><span><i className="pending"/>Pending</span><span><i className="rejected"/>Rejected</span></div>
   </div>
-  <p className="muted" style={{fontSize:12,marginTop:10}}>Green = Approved · Yellow = Pending · Red = Rejected</p>
-  <h3>{role==='admin'?'Team attendance':'My recent attendance'}</h3>
-  {visibleRows.map(r=><div className="attendance-row" key={r.id}><div><b>{r.action}</b><small>{role==='admin'?(()=>{const person=attendanceUsers.find(u=>u.id===r.user_id)||users.find(u=>u.id===r.user_id);return <><small>{person?.full_name||'Name unavailable'}</small><small>ID: {r.user_id}</small><small>{person?.email||'Email unavailable'}</small></>})():null}{new Date(r.marked_at||r.created_at).toLocaleString()}</small><small>Approval: {r.approval_status||'Pending'}</small></div>{role==='admin'&&(r.approval_status||'Pending')==='Pending'&&<div className="table-actions"><button disabled={busy} onClick={()=>review(r.id,'Approved')}>Approve</button><button disabled={busy} className="danger" onClick={()=>review(r.id,'Rejected')}>Reject</button></div>}</div>)}
+  <div className="attendance-list-heading"><div><span className="attendance-eyebrow">ACTIVITY LOG</span><h3>{role==='admin'?'Team attendance':'My recent attendance'}</h3></div><span>{visibleRows.length} records</span></div>
+  <div className="attendance-record-list">{visibleRows.map(r=>{const status=(r.approval_status||'Pending').toLowerCase();const person=attendanceUsers.find(u=>u.id===r.user_id)||users.find(u=>u.id===r.user_id);return <div className="attendance-row" key={r.id}><div className="attendance-record-main"><span className={'attendance-record-icon '+(r.action==='Check In'?'in':'out')}><Clock size={17}/></span><div className="attendance-record-copy"><b>{r.action}</b>{role==='admin'&&<><small>{person?.full_name||'Name unavailable'}</small><small>{person?.email||'Email unavailable'}</small></>}<small>{new Date(r.marked_at||r.created_at).toLocaleString()}</small></div></div><div className="attendance-record-side"><span className={'attendance-status '+status}>{r.approval_status||'Pending'}</span>{role==='admin'&&status==='pending'&&<div className="table-actions"><button disabled={busy} onClick={()=>review(r.id,'Approved')}>Approve</button><button disabled={busy} className="danger" onClick={()=>review(r.id,'Rejected')}>Reject</button></div>}</div></div>})}{!visibleRows.length&&<div className="empty">No attendance records found yet.</div>}</div>
  </section>;
 }
 createRoot(document.getElementById('root')).render(<AppErrorBoundary><App/></AppErrorBoundary>);
