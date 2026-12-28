@@ -165,7 +165,7 @@ export default function Billing({db,profile}){
   pdf.setDrawColor(...line);pdf.line(15,282,195,282);
   pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(8);
   pdf.text('Billing basis: each selected verification type is charged separately.',15,289);
-  pdf.setFont('helvetica','bold');pdf.setTextColor(...navy);pdf.text('Thank you for working with PAL VERIFY.',195,294,{align:'right'});
+  pdf.setFont('helvetica','bold');pdf.setTextColor(...navy);pdf.text('System generated bill. Signature not required.',195,294,{align:'right'});
   const fileName='PAL-VERIFY-Invoice-'+company.replace(/[^a-z0-9]+/gi,'-')+'-'+invoice.billing_month+'.pdf';
   if(Capacitor.isNativePlatform()){
    const dataUri=pdf.output('datauristring');
