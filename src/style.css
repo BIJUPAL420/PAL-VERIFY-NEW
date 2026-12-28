@@ -2185,3 +2185,23 @@ button.primary,button.secondary,button.danger{
 }
 .main.page-verification-cases>header h1{color:#16364b!important;}
 .main.page-verification-cases>header .muted{color:#718697!important;}
+
+
+/* Company Summary — distinctive premium header */
+.main.page-company-summary>header{
+  background:linear-gradient(115deg,#183b59 0%,#246b75 58%,#438b83 100%)!important;
+  border:1px solid #2d7180!important;
+  border-radius:15px!important;
+  box-shadow:0 7px 20px rgba(22,75,91,.18)!important;
+  padding:16px 20px!important;
+}
+.main.page-company-summary>header h1{
+  color:#ffffff!important;
+  font-weight:800!important;
+}
+.main.page-company-summary>header .muted{
+  color:#d9f0ed!important;
+}
+.main.page-company-summary>header .mobile-menu{
+  color:#ffffff!important;
+}
