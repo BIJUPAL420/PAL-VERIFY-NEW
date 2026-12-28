@@ -2137,3 +2137,29 @@ label,th{color:#cbd5e1!important} .table-wrap th,thead th{background:#1b2430!imp
 hr,.divider{border-color:#2b3441!important}
 a{color:#75d8c1}
 @media(max-width:700px){.sidebar{background:linear-gradient(180deg,#080a0e,#111722)!important}.main{background:#090b0f!important}}
+
+
+/* PAL VERIFY — Royal Navy + Teal + Gold premium theme */
+:root{color-scheme:light;background:#f5f7fb;color:#24334a;--pv-navy:#172b4d;--pv-teal:#147d78;--pv-gold:#c99a32;--pv-bg:#f5f7fb;--pv-border:#dce3ec}
+html,body,#root,.app,.main,.main-content{background:#f5f7fb!important;color:#24334a!important}
+.sidebar{background:linear-gradient(180deg,#203b63 0%,#142642 100%)!important;color:#f7f9fc!important;border-right:1px solid #263d5d!important}
+.brand,.brand span{color:#fff!important}.brand svg{color:#e0b64f!important}.sidebar .role-chip{background:#f4e8c8!important;color:#755617!important}
+.sidebar nav button,.logout{color:#dce5f0!important}.sidebar nav button.active,.sidebar nav button:hover{background:#315477!important;color:#fff!important;border-left:3px solid #d7ad48!important}
+.panel,.card,.stat-card,.dashboard-card,.verifier-case-card,.dashboard-case-row,.modal,.table-wrap,.profile-hero,.dashboard-stat,.report-card,.attendance-card,.billing-card{background:#fff!important;color:#26364d!important;border-color:#dce3ec!important;box-shadow:0 6px 20px rgba(23,43,77,.07)!important}
+.panel h1,.panel h2,.panel h3,.dashboard-case-copy b,.dashboard-case-copy strong,.verifier-case-customer,.card h2,.card h3{color:#1b3458!important}
+p,small,.muted,.empty,.verifier-case-meta,.dashboard-case-copy small{color:#68788e}
+button.primary,.primary,button:not(.secondary):not(.danger):not(.link):not(.logout):not(.status){background:#147d78!important;color:#fff!important;border:1px solid #147d78!important}
+button.primary:hover,.primary:hover,button:not(.secondary):not(.danger):not(.link):not(.logout):not(.status):hover{background:#106762!important}
+button.secondary,.secondary{background:#e8f1f2!important;color:#176b68!important;border:1px solid #cbdedd!important}
+button.danger,.danger{background:#fff0f0!important;color:#a12d36!important;border:1px solid #efc9cc!important}
+input,select,textarea{background:#fcfdff!important;color:#26364d!important;border:1px solid #d4deea!important}
+input::placeholder,textarea::placeholder{color:#8794a5!important}input:focus,select:focus,textarea:focus{outline:2px solid #b7d9d5!important;border-color:#147d78!important}
+label,th{color:#334762!important}.table-wrap th,thead th{background:#edf2f7!important;color:#243d60!important}td{color:#34445b!important;border-color:#e2e8f0!important}tr:hover td,table tr:hover td{background:#f5f8fb!important}
+.status{border:1px solid #dce3ec!important}.status.completed,.status.examin-complete{background:#e3f3eb!important;color:#176a58!important;border-color:#c5e4d8!important}.status.pending{background:#fff4df!important;color:#8a641f!important;border-color:#f0dfbd!important}.status.in-progress{background:#e8eef8!important;color:#355b91!important;border-color:#d1dced!important}
+.role-chip,.assigned-chip{background:#e8f1f2!important;color:#176b68!important;border-color:#cbdedd!important}
+.avatar,.dashboard-case-icon{background:#e6f1f0!important;color:#176d69!important}
+.case-location-link{background:#e8f1f2!important;color:#176b68!important;border-color:#cbdedd!important}
+.dashboard-returned-row{background:linear-gradient(115deg,#fffdf7,#fff6e4)!important;border-color:#ead9ad!important}.dashboard-return-reason{background:#fff3d6!important;color:#795817!important;border-color:#ead39c!important}.dashboard-returned-by{background:#e8f1f2!important;color:#176b68!important;border-color:#cbdedd!important}
+.overlay{background:rgba(13,27,48,.58)!important}.modal{background:#fff!important}
+hr,.divider{border-color:#dce3ec!important}a{color:#147d78}
+@media(max-width:700px){.sidebar{background:linear-gradient(180deg,#203b63,#142642)!important}.main{background:#f5f7fb!important}}
