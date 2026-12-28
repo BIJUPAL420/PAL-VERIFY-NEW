@@ -2034,3 +2034,11 @@ button.primary,button.secondary,button.danger{
 .returned-case-details .returned-case-footer{margin-top:7px;padding-top:6px;align-items:center;flex-direction:row}
 .returned-case-details .returned-case-footer button{width:auto;padding:6px 9px;font-size:9px}
 @media(max-width:600px){.returned-cases-panel{padding:8px;margin:7px 0 9px}.returned-case-card>summary{padding:7px 8px}.returned-case-details .returned-case-footer{align-items:center;flex-direction:row}.returned-case-details .returned-case-footer button{width:auto}}
+
+
+/* Supervisor dashboard: compact returned-case reason and reassignment */
+.dashboard-returned-row{border-color:#e7c98a;background:#fffaf0}
+.dashboard-return-reason{display:inline-flex;align-items:center;max-width:100%;width:max-content;margin-top:5px;padding:3px 8px;border:1px solid #e7c98a;border-radius:999px;background:#fff1cf;color:#80551b;font-size:11px;font-weight:700;line-height:1.35;white-space:normal}
+.dashboard-return-label{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;border-radius:999px;background:#fff1cf;color:#80551b;font-size:10px;font-weight:800}
+.dashboard-reassign-button{padding:7px 10px!important;font-size:11px!important;white-space:nowrap}
+@media(max-width:600px){.dashboard-returned-row{gap:8px}.dashboard-return-reason{font-size:10px;padding:3px 7px}.dashboard-reassign-button{padding:6px 8px!important;font-size:10px!important}}
