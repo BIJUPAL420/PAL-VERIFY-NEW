@@ -615,17 +615,63 @@ function CaseTable({rows,edit,remove,changeStatus,role,users,onView,onAssign,onA
 function Attendance({db,user,role,users=[]}){
  const [rows,setRows]=useState([]),[attendanceUsers,setAttendanceUsers]=useState(users),[busy,setBusy]=useState(false),[err,setErr]=useState('');
  const [month,setMonth]=useState(()=>new Date(new Date().getFullYear(),new Date().getMonth(),1));
+ const [liveLocations,setLiveLocations]=useState([]);
+ const [selectedLocationId,setSelectedLocationId]=useState('');
+ async function loadLiveLocations(){
+  if(role!=='admin')return;
+  const{data,error}=await db.from('verifier_locations').select('user_id,latitude,longitude,accuracy,updated_at,is_tracking').eq('is_tracking',true).order('updated_at',{ascending:false});
+  if(error){setErr('Live Map Tracking: '+error.message);return}
+  const ids=(data||[]).map(x=>x.user_id);
+  const p=ids.length?await db.from('profiles').select('id,full_name,email,employee_id').eq('role','verifier').in('id',ids):{data:[]};
+  if(p.error){setErr('Verifier names could not be loaded: '+p.error.message);return}
+  const mapped=(data||[]).map(x=>({...x,person:(p.data||[]).find(u=>u.id===x.user_id)})).filter(x=>x.person);
+  setLiveLocations(mapped);
+  setSelectedLocationId(current=>mapped.some(x=>x.user_id===current)?current:(mapped[0]?.user_id||''));
+ }
+ useEffect(()=>{if(role!=='admin')return;loadLiveLocations();const timer=setInterval(loadLiveLocations,15000);return()=>clearInterval(timer)},[role]);
+ useEffect(()=>{
+  if(role!=='verifier'||!canCheckOut)return;
+  let active=true;
+  const update=async()=>{
+   try{const position=await getVerifierPosition();if(!active)return;const{error}=await db.from('verifier_locations').upsert(position,{onConflict:'user_id'});if(error)console.warn('Verifier location update failed:',error.message)}
+   catch(e){console.warn('Verifier GPS update failed:',e.message)}
+  };
+  const timer=setInterval(update,15000);
+  return()=>{active=false;clearInterval(timer)};
+ },[role,canCheckOut,user.id]);
  async function load(){
   const{data,error}=await db.from('attendance').select('*').order('created_at',{ascending:false}).limit(500);
   if(error)setErr(error.message);else {setRows(data||[]);if(role==='admin'){const ids=[...new Set((data||[]).map(r=>r.user_id).filter(Boolean))];if(ids.length){const p=await db.from('profiles').select('id,full_name,email').in('id',ids);if(p.error)setErr('Attendance loaded, but employee names could not be loaded: '+p.error.message);else setAttendanceUsers(p.data||[]);}}}
  }
  useEffect(()=>{load()},[]);
+ async function getVerifierPosition(){
+  if(!navigator.geolocation)throw new Error('GPS is not supported on this device.');
+  return await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(
+   p=>resolve({user_id:user.id,latitude:p.coords.latitude,longitude:p.coords.longitude,accuracy:p.coords.accuracy,updated_at:new Date().toISOString(),is_tracking:true}),
+   e=>reject(new Error(e.code===1?'Please allow location permission to check in.':e.code===2?'GPS location is unavailable. Please enable Location/GPS.':'GPS request timed out. Try again.')),
+   {enableHighAccuracy:true,timeout:20000,maximumAge:0}
+  ));
+ }
  async function mark(action){
   if(action==='Check In'&&!canCheckIn){setErr('You have already checked in today.');return}
   if(action==='Check Out'&&!canCheckOut){setErr('Check Out is available only after Check In.');return}
   setBusy(true);setErr('');
-  const{error}=await db.from('attendance').insert({user_id:user.id,action,marked_at:new Date().toISOString()});
-  if(error)setErr(error.message);else await load();
+  try{
+   let position=null;
+   if(role==='verifier'&&action==='Check In')position=await getVerifierPosition();
+   const{error}=await db.from('attendance').insert({user_id:user.id,action,marked_at:new Date().toISOString()});
+   if(error)throw error;
+   if(role==='verifier'){
+    if(action==='Check In'){
+     const{error:locationError}=await db.from('verifier_locations').upsert(position,{onConflict:'user_id'});
+     if(locationError)throw new Error('Check-in saved, but Live Tracking could not start: '+locationError.message);
+    }else{
+     const{error:stopError}=await db.from('verifier_locations').update({is_tracking:false,updated_at:new Date().toISOString()}).eq('user_id',user.id);
+     if(stopError)throw new Error('Check-out saved, but tracking could not be stopped: '+stopError.message);
+    }
+   }
+   await load();
+  }catch(e){setErr(e?.message||String(e))}
   setBusy(false);
  }
  async function review(id,status){
@@ -652,6 +698,7 @@ function Attendance({db,user,role,users=[]}){
   <div className="attendance-hero"><div><span className="attendance-eyebrow">PAL VERIFY · WORKFORCE</span><h2>Attendance</h2><p>{role==='admin'?'Review team attendance and approval dates.':'Record your field duty check-in and check-out.'}</p></div><div className="attendance-hero-icon"><Clock size={30}/></div></div>
   {err&&<p className="error">{err}</p>}
   {role!=='admin'&&<div className="attendance-actions attendance-action-card"><div><b>Today's Attendance</b><small>{canCheckIn?'You have not checked in yet.':canCheckOut?'Checked in successfully. Check out when your duty ends.':"Today's check-in and check-out are complete."}</small></div><div className="attendance-action-buttons">{canCheckIn&&<button disabled={busy} className="primary attendance-checkin" onClick={()=>mark('Check In')}>Check In</button>}{canCheckOut&&<button disabled={busy} className="secondary attendance-checkout" onClick={()=>mark('Check Out')}>Check Out</button>}</div></div>}
+  {role==='admin'&&<section className="live-map-card"><div className="live-map-heading"><div><span className="attendance-eyebrow">LIVE FIELD TEAM</span><h3>Verifier Live Map</h3><p>{liveLocations.length} Verifier currently checked in</p></div><button className="secondary" onClick={loadLiveLocations}>Refresh Map</button></div>{liveLocations.length?(()=>{const selected=liveLocations.find(x=>x.user_id===selectedLocationId)||liveLocations[0];const lat=Number(selected.latitude),lng=Number(selected.longitude),delta=.015;const mapUrl='https://www.openstreetmap.org/export/embed.html?bbox='+(lng-delta)+'%2C'+(lat-delta)+'%2C'+(lng+delta)+'%2C'+(lat+delta)+'&layer=mapnik&marker='+lat+'%2C'+lng;return <><div className="live-map-layout"><div className="live-map-people">{liveLocations.map(x=><button key={x.user_id} className={'live-map-person '+(selected.user_id===x.user_id?'active':'')} onClick={()=>setSelectedLocationId(x.user_id)}><b>{x.person?.full_name||'Verifier'}</b><small>ID: {x.person?.employee_id||'Not assigned'}</small><small>Updated: {new Date(x.updated_at).toLocaleTimeString()}</small></button>)}</div><div className="live-map-view"><iframe title="Verifier live location map" src={mapUrl} loading="lazy"/><div className="live-map-meta"><b>{selected.person?.full_name||'Verifier'}</b><span>{selected.person?.employee_id||'Employee ID not assigned'} · GPS ±{Math.round(selected.accuracy||0)}m</span><a href={'https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lng+'#map=17/'+lat+'/'+lng} target="_blank" rel="noreferrer">Open full map</a></div></div></div></>:<div className="live-map-empty">No Verifier is currently checked in with GPS tracking enabled.</div>}</section>}
   <div className="attendance-stats">
    <article><span>Approved</span><strong>{approvedCount}</strong><small>Approved records</small></article>
    <article><span>Pending</span><strong>{pendingCount}</strong><small>Waiting for review</small></article>
