@@ -1251,3 +1251,69 @@ nav button,.tabs button,[role=tab]{border-radius:10px}
   .billing-dashboard .billing-kpis article span,
   .billing-dashboard .billing-kpis article small{font-size:10px!important}
 }
+
+
+/* FIELD REPORTS — true mobile card layout (not desktop table overflow) */
+@media(max-width:650px){
+  .field-reports-page{width:100%;min-width:0;gap:12px}
+  .field-reports-hero{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:10px;padding:14px}
+  .field-reports-hero-icon{width:42px;height:42px;flex-basis:42px}
+  .field-reports-hero>div:nth-child(2){min-width:0}
+  .field-reports-hero h2{font-size:19px!important;line-height:1.2}
+  .field-reports-hero p{font-size:11px!important;line-height:1.45}
+  .field-reports-hero>button{grid-column:1/-1;width:100%;margin:0;min-height:40px}
+  .field-report-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .field-report-kpis article{min-width:0;padding:11px 8px;border-radius:12px}
+  .field-report-kpis article span{font-size:9px!important;line-height:1.25}
+  .field-report-kpis article strong{font-size:21px!important}
+  .field-report-kpis article small{font-size:9px!important;line-height:1.25}
+  .field-report-section{min-width:0;padding:12px!important;overflow:hidden}
+  .field-report-section .panel-head{align-items:flex-start;flex-wrap:wrap;gap:9px}
+  .field-report-section .panel-head>div{min-width:0;flex:1 1 100%}
+  .field-report-section .panel-head h2{font-size:15px!important;line-height:1.3}
+  .field-report-section .panel-head p{font-size:11px!important;line-height:1.4}
+  .field-report-section .panel-head>button{width:100%;min-height:39px}
+  .field-reports-page .table-wrap{width:100%;max-width:100%;overflow:visible;border:0;background:transparent}
+  .field-reports-page .table-wrap table,
+  .field-reports-page .table-wrap table tbody{display:block;width:100%;min-width:0!important}
+  .field-reports-page .table-wrap table thead{display:none}
+  .field-reports-page .table-wrap table tbody tr{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+    width:100%;margin:0 0 10px;padding:12px;
+    border:1px solid #d7e6f5;border-radius:13px;
+    background:linear-gradient(145deg,#fff,#f2f8ff)!important;
+    box-shadow:0 3px 10px rgba(30,64,100,.06)
+  }
+  .field-reports-page .table-wrap table tbody td{
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+    min-width:0;padding:3px 2px!important;border:0!important;
+    background:transparent!important;white-space:normal;overflow-wrap:anywhere;
+    font-size:12px!important;line-height:1.4
+  }
+  .field-reports-page .table-wrap table tbody td:before{
+    display:block;margin-bottom:4px;color:#71869b;font-size:9px;
+    font-weight:850;letter-spacing:.55px;text-transform:uppercase
+  }
+  .field-report-section:nth-of-type(2) .table-wrap tbody td:nth-child(1):before{content:"Customer"}
+  .field-report-section:nth-of-type(2) .table-wrap tbody td:nth-child(2):before{content:"Total Reports"}
+  .field-report-section:nth-of-type(2) .table-wrap tbody td:nth-child(3):before{content:"PDF Download"}
+  .field-report-section:nth-of-type(2) .table-wrap tbody td:nth-child(3){grid-column:1/-1}
+  .field-report-section:nth-of-type(3) .table-wrap tbody td:nth-child(1):before{content:"Case Details"}
+  .field-report-section:nth-of-type(3) .table-wrap tbody td:nth-child(2):before{content:"Verifier"}
+  .field-report-section:nth-of-type(3) .table-wrap tbody td:nth-child(3):before{content:"Submitted"}
+  .field-report-section:nth-of-type(3) .table-wrap tbody td:nth-child(4):before{content:"Remarks"}
+  .field-report-section:nth-of-type(3) .table-wrap tbody td:nth-child(5):before{content:"Action"}
+  .field-report-section:nth-of-type(3) .table-wrap tbody td:nth-child(5){grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:7px}
+  .field-reports-page .table-wrap td b{font-size:12px!important}
+  .field-reports-page .table-wrap td small{font-size:10px!important;line-height:1.35}
+  .field-reports-page .table-wrap td button{width:100%;min-height:40px;margin:0!important;font-size:12px!important}
+  .field-reports-page .empty{padding:17px 13px!important;font-size:13px;line-height:1.45}
+}
+@media(max-width:380px){
+  .field-report-kpis{gap:5px}
+  .field-report-kpis article{padding:9px 6px}
+  .field-report-kpis article span{font-size:8px!important}
+  .field-report-kpis article strong{font-size:19px!important}
+  .field-report-kpis article small{font-size:8px!important}
+  .field-reports-page .table-wrap table tbody tr{padding:10px;gap:7px}
+}
