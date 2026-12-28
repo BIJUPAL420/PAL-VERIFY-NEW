@@ -1251,3 +1251,65 @@ nav button,.tabs button,[role=tab]{border-radius:10px}
   .billing-dashboard .billing-kpis article span,
   .billing-dashboard .billing-kpis article small{font-size:10px!important}
 }
+
+/* PAL VERIFY — signature obsidian emerald + champagne theme */
+:root{
+  --pv-ink:#172c28;--pv-muted:#687b73;--pv-line:#dce8df;
+  --pv-blue:#176b55;--pv-cyan:#b88a42;--pv-teal:#0e5b49;
+  --pv-surface:#fffefa;--pv-canvas:#f4f7f1;
+}
+body{
+  background:radial-gradient(ellipse at 8% 0%,rgba(190,218,190,.48),transparent 34%),
+             radial-gradient(ellipse at 100% 12%,rgba(239,221,183,.35),transparent 30%),
+             #f4f7f1!important;color:#172c28!important
+}
+header{
+  background:linear-gradient(115deg,#102e28 0%,#176b55 58%,#b88a42 145%)!important;
+  border:1px solid rgba(255,255,255,.16)!important;border-radius:18px!important;
+  box-shadow:0 12px 28px rgba(16,46,40,.19)!important
+}
+header h1,header h2,header .muted{color:#fff!important}
+.panel,.card,.modal,.auth-card,.billing-dashboard,.attendance-calendar-card{
+  background:#fffefa!important;border:1px solid #dce8df!important;
+  border-radius:17px!important;box-shadow:0 7px 22px rgba(25,62,48,.075)!important
+}
+.panel{border-top:3px solid #176b55!important}
+.panel:nth-of-type(3n+2){border-top-color:#c39a55!important}
+.panel:nth-of-type(3n){border-top-color:#7da58a!important}
+.stat{
+  background:linear-gradient(145deg,#fffefa 0%,#edf5ed 100%)!important;
+  border:1px solid #d8e7da!important;border-radius:16px!important;
+  box-shadow:0 6px 18px rgba(25,62,48,.07)!important
+}
+.stat:nth-child(3n+2){background:linear-gradient(145deg,#fffefa,#f8f0df)!important}
+.stat:nth-child(3n){background:linear-gradient(145deg,#fffefa,#e8f2ed)!important}
+.stat span{color:#687b73!important}
+.stat strong{color:#145943!important}
+button,.primary,.secondary,.link{border-radius:11px!important;font-weight:750!important}
+.primary,button.primary{
+  background:linear-gradient(110deg,#145943,#21836a)!important;color:#fff!important;
+  border:0!important;box-shadow:0 5px 13px rgba(20,89,67,.2)!important
+}
+.secondary,button.secondary{
+  background:#f7f0e2!important;color:#795a24!important;border:1px solid #e7d5ad!important
+}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{
+  background:#fffefa!important;border:1px solid #cfddd2!important;color:#203b31!important;border-radius:11px!important
+}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(23,107,85,.15)!important;border-color:#4b9a7d!important}
+.table-wrap{border:1px solid #dce8df!important;border-radius:13px!important;background:#fffefa!important}
+table thead th{background:linear-gradient(95deg,#123d32,#176b55)!important;color:#fff!important}
+table tbody tr:nth-child(even){background:#f2f7f1!important}
+table tbody tr:hover{background:#e8f2e9!important}
+nav button,[role=tab],.tabs button{border-radius:11px!important}
+.search{border-color:#cfddd2!important;background:#fffefa!important}
+.notification-menu,.dropdown-menu{border:1px solid #dce8df!important;border-radius:15px!important;box-shadow:0 14px 32px rgba(16,46,40,.15)!important}
+@media(max-width:650px){
+  body{font-size:15px!important}
+  .main{padding:15px 12px 30px!important}
+  .panel,.stat{border-radius:15px!important}
+  .stat{min-height:90px!important}
+  .stat strong{font-size:23px!important}
+  button,.primary,.secondary,.link{min-height:43px!important}
+  input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{min-height:44px!important;font-size:15px!important}
+}
