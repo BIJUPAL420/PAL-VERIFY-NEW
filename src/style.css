@@ -1829,3 +1829,101 @@ button svg{width:14px;height:14px}
  .billing-dashboard .billing-rate-card{padding:7px!important;gap:5px!important}
  .billing-dashboard .billing-rate-card input{min-height:27px!important;font-size:9px!important}
 }
+
+
+/* Team & Users — compact premium member cards */
+.team-users-panel{padding:11px!important;border-radius:15px!important}
+.team-users-panel>.panel-head{padding:2px 2px 9px!important}
+.team-users-grid.team-users-two-line{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+  align-items:stretch;
+}
+.team-users-two-line .team-user-row{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:9px!important;
+  border:1px solid #dce8ed!important;
+  border-left:3px solid #168b83!important;
+  border-radius:12px!important;
+  background:linear-gradient(145deg,#ffffff 0%,#f2f8fb 100%)!important;
+  box-shadow:0 2px 8px rgba(24,65,85,.06)!important;
+  white-space:normal!important;
+}
+.team-users-two-line .team-user-mini-avatar{
+  width:30px!important;height:30px!important;flex:0 0 30px!important;
+  border-radius:9px!important;
+  background:linear-gradient(145deg,#176b78,#36b7a5)!important;
+  color:#fff!important;font-size:12px!important;
+}
+.team-users-two-line .team-user-row-name{
+  flex:none!important;display:block!important;min-width:0!important;
+  font-size:11px!important;line-height:1.25!important;
+  color:#20384a!important;white-space:nowrap!important;
+}
+.team-users-two-line .team-user-row-email{
+  flex:none!important;display:block!important;min-width:0!important;
+  font-size:9px!important;line-height:1.25!important;
+  color:#718096!important;white-space:nowrap!important;
+}
+.team-users-two-line .team-user-row-actions{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:4px!important;margin-top:3px!important;min-width:0!important;
+}
+.team-users-two-line .team-user-row-actions button,
+.team-users-two-line .team-user-row-actions select{
+  flex:1 1 52px!important;min-width:0!important;max-width:100%!important;
+  min-height:27px!important;padding:4px 5px!important;
+  border-radius:7px!important;font-size:9px!important;
+}
+.team-users-two-line .team-user-row-actions select{
+  background:#f0f5fa!important;color:#334155!important;
+  border:1px solid #d5e0e9!important;
+}
+.team-users-two-line .team-user-row-actions .secondary{
+  background:linear-gradient(135deg,#64748b,#475569)!important;color:#fff!important;
+}
+.team-users-two-line .team-user-row-actions .danger{
+  background:linear-gradient(135deg,#d34b5b,#a92f45)!important;color:#fff!important;
+}
+.team-users-two-line .team-user-row:hover{
+  transform:translateY(-1px)!important;
+  border-color:#9bcfc9!important;
+  box-shadow:0 5px 12px rgba(24,90,100,.10)!important;
+}
+@media(max-width:380px){
+ .team-users-grid.team-users-two-line{gap:6px!important}
+ .team-users-two-line .team-user-row{padding:7px!important;gap:5px!important}
+ .team-users-two-line .team-user-row-actions button,
+ .team-users-two-line .team-user-row-actions select{font-size:8px!important;padding:4px 3px!important}
+}
+
+/* More distinctive compact action buttons */
+button.primary,.btn-primary{
+  background:linear-gradient(135deg,#087f8c,#245b91)!important;
+  border-color:#087f8c!important;
+  box-shadow:0 2px 6px rgba(8,127,140,.18)!important;
+}
+button.secondary,.btn-secondary{
+  background:linear-gradient(135deg,#64748b,#475569)!important;
+  border-color:#64748b!important;color:#fff!important;
+}
+button.danger,.btn-danger{
+  background:linear-gradient(135deg,#d34b5b,#a92f45)!important;
+  border-color:#c43d50!important;color:#fff!important;
+}
+button.primary,button.secondary,button.danger{
+  min-height:28px!important;padding:5px 8px!important;
+  border-radius:8px!important;font-size:10px!important;
+}
+@media(max-width:600px){
+ button.primary,button.secondary,button.danger{
+  min-height:26px!important;padding:4px 7px!important;font-size:9px!important;
+ }
+}
