@@ -554,8 +554,16 @@ function App(){
       y+=photoH+10;
      }
     }
-    section('05. Final Review');
-    drawGrid([['REPORT SUBMITTED',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—'],['FINAL REMARKS',r.remarks||'—']]);
+    section('05. Supervisor Review');
+    const reviewer=users.find(x=>x.id===r.reviewed_by)||{};
+    drawGrid([
+     ['SUPERVISOR REMARK',r.supervisor_remarks||'Not reviewed yet'],
+     ['FINAL STATUS',r.final_status||'Pending Supervisor Review'],
+     ['REVIEWED BY',reviewer.full_name||reviewer.email||'—'],
+     ['REVIEWED AT',r.reviewed_at?new Date(r.reviewed_at).toLocaleString():'—']
+    ]);
+    section('06. Final Report Summary');
+    drawGrid([['REPORT SUBMITTED',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—'],['VERIFIER REMARKS',r.remarks||'—'],['SUPERVISOR REVIEW STATUS',r.reviewed_at||r.final_status?'Reviewed':'Awaiting Review']]);
    }
    const pageCount=pdf.getNumberOfPages();
    for(let p=1;p<=pageCount;p++){
