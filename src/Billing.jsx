@@ -1,5 +1,8 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import {jsPDF} from 'jspdf';
+import {Capacitor} from '@capacitor/core';
+import {Directory,Filesystem} from '@capacitor/filesystem';
+import {Share} from '@capacitor/share';
 
 const money=value=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(Number(value||0));
 const monthLabel=value=>new Date(value+'T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
@@ -163,7 +166,16 @@ export default function Billing({db,profile}){
   pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(8);
   pdf.text('Billing basis: each selected verification type is charged separately.',15,289);
   pdf.setFont('helvetica','bold');pdf.setTextColor(...navy);pdf.text('Thank you for working with PAL VERIFY.',195,294,{align:'right'});
-  pdf.save('PAL-VERIFY-Invoice-'+company.replace(/[^a-z0-9]+/gi,'-')+'-'+invoice.billing_month+'.pdf');
+  const fileName='PAL-VERIFY-Invoice-'+company.replace(/[^a-z0-9]+/gi,'-')+'-'+invoice.billing_month+'.pdf';
+  if(Capacitor.isNativePlatform()){
+   const dataUri=pdf.output('datauristring');
+   const base64=dataUri.split(',')[1];
+   if(!base64)throw new Error('Could not prepare the invoice PDF.');
+   const saved=await Filesystem.writeFile({path:fileName,data:base64,directory:Directory.Cache,recursive:true});
+   await Share.share({title:fileName,text:'PAL VERIFY Company Invoice',files:[saved.uri],dialogTitle:'Save or share company bill'});
+  }else{
+   pdf.save(fileName);
+  }
  }
  const selectedCompany=companies.find(c=>c.id===selectedCompanyId)||null;
  const selectedCompanyCases=completedCases.filter(c=>Boolean(selectedCompanyId)&&ownerForCase(c)?.id===selectedCompanyId);
