@@ -1048,3 +1048,42 @@ select,textarea{font-size:12px}
 .attendance-record-side{display:grid;justify-items:end;gap:7px}.attendance-status{display:inline-flex;padding:5px 9px;border-radius:20px;font-size:9px;font-weight:850;text-transform:capitalize}.attendance-status.approved{background:#e0f6e9;color:#087344}.attendance-status.pending{background:#fff2d4;color:#98620a}.attendance-status.rejected{background:#fde7e7;color:#ad3434}
 .attendance-record-side .table-actions{display:flex;gap:5px}.attendance-record-side .table-actions button{min-height:29px;padding:5px 8px;border-radius:8px;font-size:10px}
 @media(max-width:560px){.attendance-dashboard{padding:10px;border-radius:14px}.attendance-hero{padding:15px;border-radius:13px}.attendance-hero-icon{width:45px;height:45px;flex-basis:45px;border-radius:13px}.attendance-action-card{align-items:flex-start;flex-direction:column;padding:12px}.attendance-action-buttons{width:100%}.attendance-action-buttons button{flex:1}.attendance-stats{gap:6px}.attendance-stats article{padding:10px 8px 9px 11px}.attendance-stats article strong{font-size:19px}.attendance-stats article span{font-size:8px}.attendance-stats article small{font-size:8px}.attendance-calendar-card{padding:11px}.attendance-calendar-grid{gap:4px}.attendance-day{min-height:35px;border-radius:8px;font-size:10px}.attendance-weekday{font-size:9px}.attendance-calendar-heading h3,.attendance-list-heading h3{font-size:15px}.attendance-dashboard .attendance-row{align-items:flex-start;padding:10px;gap:7px}.attendance-record-icon{width:31px;height:31px;flex-basis:31px}.attendance-record-side .table-actions{flex-direction:column}.attendance-record-side .table-actions button{width:100%}}
+
+
+/* Full-colour premium Field Reports workspace */
+.field-reports-page{display:grid;gap:14px}
+.field-reports-hero{display:flex;align-items:center;gap:14px;padding:19px 20px;border-radius:18px;background:linear-gradient(115deg,#172554 0%,#1d4ed8 38%,#0891b2 72%,#0f766e 100%);color:#fff;box-shadow:0 12px 28px rgba(29,78,216,.2)}
+.field-reports-hero-icon{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 8px rgba(255,255,255,.12)}
+.field-reports-eyebrow{display:block;margin-bottom:4px;color:#bae6fd;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.field-reports-hero h2{margin:0;color:#fff;font-size:22px;font-weight:850}
+.field-reports-hero p{margin:4px 0 0;color:#e0f2fe;font-size:12px}
+.field-reports-hero>button{margin-left:auto;flex-shrink:0;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;box-shadow:0 3px 10px rgba(15,23,42,.12)}
+.field-report-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.field-report-kpis article{position:relative;overflow:hidden;padding:14px 15px;border:1px solid transparent;border-radius:15px;box-shadow:0 7px 17px rgba(15,23,42,.07)}
+.field-report-kpis article:nth-child(1){background:linear-gradient(135deg,#dbeafe,#eff6ff);border-color:#bfdbfe}
+.field-report-kpis article:nth-child(2){background:linear-gradient(135deg,#fef3c7,#fffbeb);border-color:#fde68a}
+.field-report-kpis article:nth-child(3){background:linear-gradient(135deg,#ccfbf1,#f0fdfa);border-color:#99f6e4}
+.field-report-kpis article span,.field-report-kpis article small{display:block;color:#475569;font-size:10px;font-weight:750}
+.field-report-kpis article strong{display:block;margin:5px 0;color:#172554;font-size:26px;line-height:1.1;font-weight:900}
+.field-report-kpis article:nth-child(2) strong{color:#92400e}
+.field-report-kpis article:nth-child(3) strong{color:#0f766e}
+.field-report-kpis article small{font-size:9px;font-weight:600;opacity:.85}
+.field-report-section{border:1px solid #dbeafe!important;border-radius:16px!important;background:linear-gradient(160deg,#fff 0%,#f8fbff 100%)!important;box-shadow:0 6px 20px rgba(30,64,175,.06)!important}
+.field-report-section:nth-of-type(2){border-color:#c7d2fe!important}
+.field-report-section .panel-head{padding-bottom:11px;border-bottom:1px solid #dbeafe}
+.field-report-section .panel-head h2{font-size:16px;font-weight:850;color:#1e3a8a}
+.field-report-section .panel-head .muted{color:#64748b}
+.field-report-section .table-wrap{border:1px solid #dbeafe;border-radius:12px;overflow-x:auto;background:#fff}
+.field-report-section table thead th{background:linear-gradient(90deg,#1e40af,#0e7490);color:#fff;font-size:10px;font-weight:850;letter-spacing:.35px;border:0}
+.field-report-section table tbody tr:nth-child(odd){background:#fff}
+.field-report-section table tbody tr:nth-child(even){background:#eff6ff}
+.field-report-section table tbody tr:hover{background:#cffafe}
+.field-report-section table td{font-size:11px;vertical-align:middle;border-bottom:1px solid #e0e7ff}
+.field-report-section table td b{color:#1e3a8a}
+.field-report-section table td small{display:block;margin-top:3px;color:#64748b;font-size:9px}
+.field-report-section table td button{margin:2px 4px 2px 0;border-radius:9px;font-weight:750}
+.field-report-section table td button.primary{background:linear-gradient(100deg,#2563eb,#0891b2);border:0;box-shadow:0 3px 8px rgba(37,99,235,.18)}
+.field-report-section table td button.secondary{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe}
+.field-report-section .empty{background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px dashed #93c5fd;border-radius:13px;color:#1e40af;padding:22px}
+.field-reports-page .search{background:#eff6ff;border:1px solid #bfdbfe;border-radius:11px}
+@media(max-width:560px){.field-reports-page{gap:10px}.field-reports-hero{padding:13px;gap:10px;border-radius:14px;align-items:flex-start}.field-reports-hero-icon{width:40px;height:40px;flex-basis:40px;border-radius:12px}.field-reports-hero h2{font-size:17px}.field-reports-hero p{font-size:10px;line-height:1.4}.field-reports-hero>button{padding:7px 9px;font-size:10px}.field-report-kpis{gap:6px}.field-report-kpis article{padding:10px 9px;border-radius:11px}.field-report-kpis article span{font-size:9px}.field-report-kpis article strong{font-size:21px}.field-report-kpis article small{font-size:8px}.field-report-section{padding:11px!important}.field-report-section .panel-head h2{font-size:14px}}
