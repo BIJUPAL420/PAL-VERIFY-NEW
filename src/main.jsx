@@ -484,10 +484,17 @@ function App(){
     });
    };
    const imageToDataUrl=async(path)=>{
-    // Download directly through Supabase Storage instead of fetching a signed URL.
-    // This avoids browser/CORS failures that can leave uploaded photos out of PDFs.
-    const {data:blob,error}=await db.storage.from('field-report-photos').download(path);
-    if(error)throw new Error('Storage download failed: '+error.message);
+    // Prefer the authenticated Storage download; fall back to a short-lived signed URL.
+    let blob=null;
+    const downloaded=await db.storage.from('field-report-photos').download(path);
+    if(!downloaded.error)blob=downloaded.data;
+    if(!blob){
+     const signed=await db.storage.from('field-report-photos').createSignedUrl(path,300);
+     if(signed.error||!signed.data?.signedUrl)throw new Error('Photo could not be accessed: '+(downloaded.error?.message||signed.error?.message||'No photo URL returned.'));
+     const response=await fetch(signed.data.signedUrl);
+     if(!response.ok)throw new Error('Photo download failed ('+response.status+').');
+     blob=await response.blob();
+    }
     if(!blob)throw new Error('Photo file was not returned by Storage.');
     const objectUrl=URL.createObjectURL(blob);
     try{
@@ -502,7 +509,7 @@ function App(){
      const context=canvas.getContext('2d');
      if(!context)throw new Error('Could not prepare photo for PDF.');
      context.drawImage(img,0,0);
-     return canvas.toDataURL('image/jpeg',0.88);
+     return canvas.toDataURL('image/jpeg',0.9);
     }finally{URL.revokeObjectURL(objectUrl)}
    };
    pageHeader((onlyReportId?'CASE REPORT: ':'CUSTOMER: ')+customerName);
