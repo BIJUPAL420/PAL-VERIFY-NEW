@@ -1951,3 +1951,32 @@ button.primary,button.secondary,button.danger{
 .live-map-meta b{color:#183e52}.live-map-meta span{color:#667d8b}.live-map-meta a{color:#087f8c;font-weight:700;text-decoration:none}
 .live-map-empty{padding:18px;text-align:center;border:1px dashed #b7d2d9;border-radius:11px;color:#668092;font-size:12px;background:#fff}
 @media(max-width:600px){.live-map-card{padding:10px;margin:10px 0 13px}.live-map-heading h3{font-size:14px}.live-map-layout{grid-template-columns:1fr;gap:8px}.live-map-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:180px}.live-map-person{padding:7px!important}.live-map-view iframe{height:220px}.live-map-meta{padding:8px;font-size:9px}}
+
+/* Dashboard case status cards — high-contrast readable text */
+.dashboard-status-tab{
+  color:#173b52!important;
+  background:linear-gradient(145deg,#ffffff,#edf4f8)!important;
+  border-color:#c6d8e3!important;
+}
+.dashboard-status-tab span{
+  color:#244b63!important;
+  font-size:11px!important;
+  font-weight:800!important;
+}
+.dashboard-status-tab b{
+  color:#075e68!important;
+  font-size:18px!important;
+  font-weight:850!important;
+}
+.dashboard-status-tab.selected{
+  color:#123b50!important;
+  background:linear-gradient(145deg,#d9f1eb,#e0e9fb)!important;
+  border-color:#087f78!important;
+  box-shadow:0 0 0 2px rgba(8,127,120,.16)!important;
+}
+.dashboard-status-tab.selected span{color:#123b50!important}
+.dashboard-status-tab.selected b{color:#075e68!important}
+@media(max-width:600px){
+ .dashboard-status-tab span{font-size:10px!important;font-weight:800!important}
+ .dashboard-status-tab b{font-size:17px!important}
+}
