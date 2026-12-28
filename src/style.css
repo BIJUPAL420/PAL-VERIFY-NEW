@@ -1547,3 +1547,16 @@ table thead th{font-size:10px!important}
  .dashboard-stat-card strong{font-size:17px!important}
  .dashboard-stat-card>svg{width:15px;height:15px}
 }
+
+
+/* Company dashboard: compact responsive All Cases cards */
+.company-case-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px;margin-top:10px}
+.company-case-card{min-width:0;padding:12px;border:1px solid #dce8e2;border-radius:13px;background:linear-gradient(145deg,#ffffff,#f3f8f5);box-shadow:0 3px 10px rgba(20,55,43,.055);display:flex;flex-direction:column;gap:6px}
+.company-case-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.company-case-card-head>b{font-size:12px;color:#176b55}
+.company-case-customer{font-size:14px;color:#203b31;overflow-wrap:anywhere}
+.company-case-card-meta{font-size:11px;color:#687a72;overflow-wrap:anywhere;line-height:1.35}
+.company-case-card-meta b{color:#40584d}
+.company-case-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.company-case-card-actions button{min-height:30px!important;padding:5px 8px!important;font-size:10px!important;flex:1 1 auto}
+@media(max-width:600px){.company-case-cards{grid-template-columns:1fr;gap:8px}.company-case-card{padding:10px}.company-case-card-actions button{min-height:32px!important}}
