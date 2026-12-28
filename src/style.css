@@ -1779,3 +1779,23 @@ button[class*="warning"],button[class*="review"]{
   button:hover:not(:disabled){transform:none}
   button:active:not(:disabled){transform:scale(.97)}
 }
+
+
+/* Smaller, neat buttons across all screens */
+button{
+  min-height:30px!important;
+  padding:6px 10px!important;
+  font-size:11px!important;
+  border-radius:8px!important;
+  line-height:1.2!important;
+}
+button svg{width:14px;height:14px}
+@media(max-width:600px){
+  button{
+    min-height:28px!important;
+    padding:5px 8px!important;
+    font-size:10px!important;
+    border-radius:7px!important;
+  }
+  button svg{width:13px;height:13px}
+}
