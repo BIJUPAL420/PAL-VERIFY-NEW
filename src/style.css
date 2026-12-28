@@ -1383,3 +1383,61 @@ nav button,[role=tab],.tabs button{border-radius:11px!important}
   .table-wrap::-webkit-scrollbar-thumb,
   [class*="table-wrap"]::-webkit-scrollbar-thumb{background:#78a99a;border-radius:10px}
 }
+
+
+/* PAL VERIFY — compact layout across every page */
+.main{padding:18px 16px 28px!important;max-width:1440px;margin-inline:auto}
+.main>header{padding:13px 16px!important;margin-bottom:14px!important;border-radius:13px!important}
+.main>header h1{font-size:clamp(18px,2vw,23px)!important;line-height:1.2!important;margin:0!important}
+.main>header h2{font-size:18px!important}
+.panel,.card,.billing-dashboard,.attendance-calendar-card{
+  padding:12px!important;border-radius:13px!important;margin-bottom:12px!important
+}
+.panel-head{gap:8px!important;margin-bottom:9px!important}
+.panel-head h2,.panel h2{font-size:16px!important;line-height:1.25!important}
+.panel p{line-height:1.4}
+.stat{padding:11px 12px!important;min-height:70px!important;border-radius:12px!important}
+.stat span{font-size:11px!important;line-height:1.25!important}
+.stat strong{font-size:21px!important;line-height:1.15!important}
+button,.primary,.secondary,.link{padding:8px 12px!important;min-height:36px!important;font-size:12px!important;border-radius:9px!important}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{
+  min-height:38px!important;padding:7px 9px!important;font-size:13px!important;border-radius:9px!important
+}
+label{font-size:12px!important;margin-bottom:4px!important}
+.form-grid{gap:9px!important}
+.form-grid>div{padding:8px!important}
+table th,table td{padding:8px 9px!important;font-size:12px!important}
+table thead th{font-size:10px!important}
+.tabs,.nav-tabs{gap:6px!important}
+.tabs button,nav button,[role=tab]{padding:7px 10px!important;min-height:34px!important;font-size:11px!important}
+.modal{padding:16px!important;border-radius:14px!important}
+.modal h2{font-size:18px!important}
+.attendance-hero,.field-reports-hero{padding:13px!important;border-radius:13px!important}
+.attendance-hero h2,.field-reports-hero h2{font-size:18px!important}
+.attendance-stats article,.field-report-kpis article,.billing-kpis article{padding:9px!important}
+.attendance-stats article strong,.field-report-kpis article strong{font-size:19px!important}
+.profile-detail{padding:9px!important}
+@media(max-width:768px){
+  .main{padding:10px 9px 22px!important}
+  .main>header{padding:11px 12px!important;margin-bottom:10px!important}
+  .panel,.card,.billing-dashboard,.attendance-calendar-card{padding:10px!important;margin-bottom:9px!important}
+  .panel-head h2,.panel h2{font-size:15px!important}
+  .stat{padding:9px!important;min-height:62px!important}
+  .stat span{font-size:10px!important}
+  .stat strong{font-size:19px!important}
+  button,.primary,.secondary,.link{min-height:36px!important;padding:7px 10px!important;font-size:11px!important}
+  input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{
+    min-height:38px!important;font-size:13px!important;padding:7px 8px!important
+  }
+  label{font-size:11px!important}
+  .form-grid{gap:7px!important}
+  .form-grid>div{padding:7px!important}
+  .attendance-hero,.field-reports-hero{padding:11px!important}
+  .attendance-hero h2,.field-reports-hero h2{font-size:17px!important}
+  .billing-dashboard .billing-kpis article strong{font-size:16px!important}
+}
+@media(max-width:380px){
+  .main{padding-left:7px!important;padding-right:7px!important}
+  .panel,.card,.billing-dashboard{padding:8px!important}
+  .stat strong{font-size:17px!important}
+}
