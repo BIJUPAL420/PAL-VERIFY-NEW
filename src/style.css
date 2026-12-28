@@ -886,3 +886,47 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
  .billing-dashboard .table-wrap thead th,.billing-dashboard .table-wrap tbody td{padding:10px 9px}
  .billing-dashboard .billing-history-title{font-size:16px}
 }
+
+
+/* BILL DESK — distinctive premium finance styling */
+.billing-dashboard .billing-heading{isolation:isolate;overflow:hidden}
+.billing-dashboard .billing-heading:after{content:"";position:absolute;z-index:-1;right:-34px;top:-82px;width:245px;height:245px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025)}
+.billing-dashboard .billing-heading:before{content:"₹";position:absolute;right:34px;top:50%;transform:translateY(-50%) rotate(-12deg);font-size:112px;line-height:1;font-weight:900;color:rgba(255,255,255,.075);pointer-events:none}
+.billing-dashboard .billing-kpis article{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.billing-dashboard .billing-kpis article:hover{transform:translateY(-3px);border-color:rgba(22,135,124,.35);box-shadow:0 9px 22px rgba(20,40,70,.09)}
+.billing-dashboard .billing-rate-card{position:relative;overflow:hidden}
+.billing-dashboard .billing-rate-card:after{content:"₹";position:absolute;right:18px;top:-12px;font-size:82px;font-weight:900;line-height:1;color:rgba(22,135,124,.07);pointer-events:none}
+.billing-dashboard .billing-rate-card>div{position:relative;z-index:1}
+.billing-dashboard .billing-rate-card input{font-size:16px;font-weight:750}
+.billing-dashboard .billing-rate-card button{min-width:132px;box-shadow:0 4px 10px rgba(18,112,105,.16)}
+.billing-dashboard .billing-section-heading h3{display:flex;align-items:center;gap:8px}
+.billing-dashboard .billing-section-heading h3:before{content:"";display:inline-block;width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#16877c;box-shadow:0 0 0 4px rgba(22,135,124,.10)}
+.billing-dashboard .billing-select-toolbar{background:linear-gradient(110deg,rgba(22,135,124,.085),rgba(57,121,197,.055));border-color:rgba(22,135,124,.18)}
+.billing-dashboard .billing-select-toolbar p.muted:last-child{display:inline-flex;align-items:center;gap:5px;width:max-content;margin-top:8px!important;padding:5px 10px;border-radius:20px;background:rgba(22,135,124,.11);color:#08796f;font-weight:800}
+.billing-dashboard .billing-select-toolbar button.primary{box-shadow:0 4px 10px rgba(19,125,112,.16)}
+.billing-dashboard .billing-table-wrap tbody tr:has(input[type=checkbox]:checked){background:rgba(22,135,124,.075)}
+.billing-dashboard .billing-table-wrap input[type=checkbox]{accent-color:#16877c}
+.billing-dashboard .billing-company-table thead th:last-child,.billing-dashboard .billing-company-table tbody td:last-child{text-align:right}
+.billing-dashboard .billing-company-table tbody td:nth-child(5){font-weight:850;color:#08796f;white-space:nowrap}
+.billing-dashboard .billing-company-table tbody td:last-child button{min-width:118px}
+.billing-dashboard .billing-history-table thead th{background:#122e4b;color:#e8f2fb}
+.billing-dashboard .billing-history-table tbody td:nth-child(1){font-weight:800;color:#176f80;white-space:nowrap}
+.billing-dashboard .billing-history-table tbody td:nth-child(8){font-weight:850;color:#102f4d;white-space:nowrap}
+.billing-dashboard .billing-history-table .status{display:inline-flex;align-items:center;justify-content:center;min-width:68px;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:850;letter-spacing:.25px}
+.billing-dashboard .billing-history-table .status.paid{background:#e5f7ef;color:#08794e}
+.billing-dashboard .billing-history-table .status.unpaid{background:#fff3df;color:#a65b08}
+.billing-dashboard .billing-history-table .table-actions{display:flex;gap:6px;flex-wrap:wrap}
+.billing-dashboard .billing-history-table .table-actions button{min-height:31px;padding:6px 9px}
+.billing-dashboard .table-wrap{box-shadow:0 4px 14px rgba(20,40,70,.035)}
+.billing-dashboard .table-wrap tbody tr{transition:background .15s ease}
+.billing-dashboard .table-wrap button{transition:transform .15s ease,box-shadow .15s ease}
+.billing-dashboard .table-wrap button:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(20,40,70,.12)}
+@media(max-width:650px){
+ .billing-dashboard .billing-heading:before{right:12px;font-size:82px}
+ .billing-dashboard .billing-heading:after{right:-75px}
+ .billing-dashboard .billing-select-toolbar>div:last-child{display:grid!important;grid-template-columns:1fr 1fr;gap:7px!important}
+ .billing-dashboard .billing-select-toolbar>div:last-child button:last-child{grid-column:1/-1}
+ .billing-dashboard .billing-company-table tbody td:last-child{text-align:left}
+ .billing-dashboard .billing-history-table .table-actions{flex-direction:column;align-items:stretch}
+ .billing-dashboard .billing-history-table .table-actions button{width:100%}
+}
