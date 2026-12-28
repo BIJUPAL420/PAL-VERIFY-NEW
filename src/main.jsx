@@ -575,9 +575,10 @@ function App(){
    }
    const pageCount=pdf.getNumberOfPages();
    for(let p=1;p<=pageCount;p++){
-    pdf.setPage(p);pdf.setDrawColor(...line);pdf.line(left,pageH-11,pageW-right,pageH-11);
+    pdf.setPage(p);pdf.setDrawColor(...line);pdf.line(left,pageH-16,pageW-right,pageH-16);
     pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(7);
-    pdf.text('PAL VERIFY  |  FIELD VERIFICATION REPORT',left,pageH-6);
+    pdf.text('System generated report. Signature not required.',left,pageH-10);
+    pdf.setFont('helvetica','bold');pdf.text('PAL VERIFY  |  FIELD VERIFICATION REPORT',left,pageH-5);
     pdf.text('Page '+p+' of '+pageCount,pageW-right,pageH-6,{align:'right'});
    }
    const safeName=customerName.replace(/[^a-z0-9-_]/gi,'_').replace(/_+/g,'_');
