@@ -1927,3 +1927,8 @@ button.primary,button.secondary,button.danger{
   min-height:26px!important;padding:4px 7px!important;font-size:9px!important;
  }
 }
+
+
+/* Notification button: slightly larger, balanced touch target */
+.notification-button{min-width:50px!important;min-height:46px!important;padding:11px 16px!important;font-size:15px!important;border-radius:12px!important;gap:8px!important;box-shadow:0 3px 10px rgba(18,51,74,.12)!important}
+.notification-button b{min-width:18px;min-height:18px;display:inline-flex;align-items:center;justify-content:center}
