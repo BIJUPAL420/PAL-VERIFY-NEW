@@ -2240,3 +2240,11 @@ button.primary,button.secondary,button.danger{
 .verifier-fill-form .muted{color:#64816b!important;}
 .verifier-fill-form .modal-actions{border-top:1px solid #d5e8d8!important;}
 .verifier-fill-form .modal-actions .primary{background:#398653!important;border-color:#398653!important;}
+
+
+/* Make verifier location action clearly visible on every assigned case card */
+.verifier-case-card-actions .verifier-location-action,
+.verifier-case-card-actions .verifier-location-missing{display:inline-flex!important;align-items:center!important;gap:7px!important;min-height:34px!important;padding:4px 11px 4px 5px!important;border-radius:999px!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important;}
+.verifier-case-card-actions .verifier-location-action{color:#075f50!important;background:#e2f7ed!important;border:1px solid #91d5b2!important;}
+.verifier-case-card-actions .verifier-location-missing{color:#758579!important;background:#f0f4f1!important;border:1px solid #d5dfd7!important;}
+.verifier-case-card-actions .case-location-pin{width:25px!important;height:25px!important;flex:0 0 25px!important;}
