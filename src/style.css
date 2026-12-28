@@ -1087,3 +1087,91 @@ select,textarea{font-size:12px}
 .field-report-section .empty{background:linear-gradient(135deg,#eff6ff,#ecfeff);border:1px dashed #93c5fd;border-radius:13px;color:#1e40af;padding:22px}
 .field-reports-page .search{background:#eff6ff;border:1px solid #bfdbfe;border-radius:11px}
 @media(max-width:560px){.field-reports-page{gap:10px}.field-reports-hero{padding:13px;gap:10px;border-radius:14px;align-items:flex-start}.field-reports-hero-icon{width:40px;height:40px;flex-basis:40px;border-radius:12px}.field-reports-hero h2{font-size:17px}.field-reports-hero p{font-size:10px;line-height:1.4}.field-reports-hero>button{padding:7px 9px;font-size:10px}.field-report-kpis{gap:6px}.field-report-kpis article{padding:10px 9px;border-radius:11px}.field-report-kpis article span{font-size:9px}.field-report-kpis article strong{font-size:21px}.field-report-kpis article small{font-size:8px}.field-report-section{padding:11px!important}.field-report-section .panel-head h2{font-size:14px}}
+
+
+/* MOBILE READABILITY PASS — consistent comfortable sizing across every page */
+@media(max-width:650px){
+  html{font-size:15px}
+  body{font-size:14px;-webkit-text-size-adjust:100%}
+  .main{padding:14px 12px 28px!important;width:100%;min-width:0}
+  header{gap:9px;padding:13px 12px!important;margin-bottom:14px!important;min-height:58px}
+  header h1{font-size:21px!important;line-height:1.25}
+  header .muted,.muted{font-size:12px;line-height:1.45}
+  h2{font-size:17px}
+  h3{font-size:15px}
+  .panel,.stat{padding:13px;border-radius:12px}
+  .panel{margin-bottom:13px}
+  .panel-head{gap:9px;margin-bottom:13px}
+  .panel-head h2{font-size:16px}
+  .stats{gap:8px;margin-bottom:14px}
+  .stat{min-height:82px;padding:11px!important;gap:7px}
+  .stat span{font-size:11px!important;line-height:1.3}
+  .stat strong{font-size:21px!important;margin-top:5px}
+  .stat svg{width:34px;height:34px;padding:7px}
+  button,.primary,.secondary,.link{font-size:13px}
+  .primary,.secondary{min-height:39px;padding:9px 12px}
+  .actions{gap:7px}
+  .search{min-height:42px;padding:0 11px}
+  .search input{font-size:14px;min-height:40px}
+  label,.form-grid label,.modal label,.auth label{font-size:12px!important;line-height:1.35}
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,textarea,.modal input,.modal select,.modal textarea,
+  .form-grid input,.form-grid select,.form-grid textarea{
+    min-height:42px!important;padding:9px 10px!important;font-size:14px!important;line-height:1.35
+  }
+  textarea,.modal textarea,.form-grid textarea{min-height:76px!important}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px}
+  .form-grid>div,.modal .form-grid>div{padding:9px!important;min-width:0}
+  .form-grid .full,.modal .form-grid .full{grid-column:1/-1!important}
+  .modal{padding:15px!important;width:calc(100vw - 16px)!important;max-height:94vh!important}
+  .modal-actions{gap:8px;margin-top:14px}
+  .modal-actions button{min-height:40px;font-size:12px}
+  .table-wrap{max-width:100%;overscroll-behavior-x:contain}
+  table{min-width:680px}
+  td,th{font-size:12px!important;padding:10px 9px!important}
+  th{font-size:10px!important}
+  td small{font-size:10px!important}
+  .status{font-size:10px;padding:5px 8px}
+  .user-row,.attendance-row{font-size:13px}
+  .user-row small,.attendance-row small{font-size:11px}
+  .profile-details{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile-detail{padding:11px}
+  .profile-detail label{font-size:10px!important}
+  .profile-detail strong{font-size:13px}
+  .attendance-dashboard{padding:12px}
+  .attendance-hero{padding:15px}
+  .attendance-hero h2{font-size:21px}
+  .attendance-hero p{font-size:12px}
+  .attendance-stats article{padding:11px 9px 10px 12px}
+  .attendance-stats article span{font-size:10px}
+  .attendance-stats article strong{font-size:21px}
+  .attendance-stats article small{font-size:9px}
+  .attendance-day{min-height:39px;font-size:12px}
+  .attendance-weekday{font-size:10px}
+  .attendance-record-copy b{font-size:13px}
+  .attendance-record-copy small{font-size:11px}
+  .attendance-status{font-size:10px}
+  .field-reports-hero h2{font-size:19px}
+  .field-reports-hero p{font-size:11px}
+  .field-report-kpis article span{font-size:10px}
+  .field-report-kpis article strong{font-size:22px}
+  .field-report-kpis article small{font-size:9px}
+  .field-report-section .panel-head h2{font-size:15px}
+  .auth-card{padding:22px!important}
+  .auth-card h1{font-size:23px}
+  .auth input,.auth select{min-height:43px!important;font-size:14px!important}
+  .notification-menu{width:min(330px,calc(100vw - 28px))}
+  .notification-item span{font-size:13px}
+  .notification-item small{font-size:11px}
+  .billing-dashboard .billing-kpis article{padding:9px 10px 8px 11px!important}
+  .billing-dashboard .billing-kpis article span{font-size:9px!important}
+  .billing-dashboard .billing-kpis article strong{font-size:17px!important}
+  .billing-dashboard .billing-kpis article small{font-size:9px!important}
+}
+@media(max-width:380px){
+  .main{padding-left:9px!important;padding-right:9px!important}
+  .form-grid{gap:7px}
+  .form-grid>div,.modal .form-grid>div{padding:7px!important}
+  .profile-details{grid-template-columns:1fr}
+  .attendance-stats article small{font-size:8px}
+}
