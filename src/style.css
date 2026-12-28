@@ -1592,3 +1592,10 @@ table thead th{font-size:10px!important}
 @media(max-width:600px){.customer-pdf-cards,.submitted-report-cards{grid-template-columns:1fr;gap:8px}.customer-pdf-card,.submitted-report-card{padding:10px}.customer-pdf-card>button{font-size:9px!important;padding:6px 7px!important}}
 /* Slightly tighter Verification Cases cards on phones */
 @media(max-width:600px){.verification-case-cards{gap:7px;margin-top:9px}.verification-case-card{padding:9px;gap:5px;border-radius:11px}.verification-case-card-customer{font-size:13px}.verification-case-card-meta{font-size:10px}.verification-case-card-actions{gap:5px;margin-top:3px}.verification-case-card-actions button{min-height:31px!important;padding:5px 7px!important;font-size:9px!important}}
+
+
+/* Dashboard case status tabs */
+.dashboard-status-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin:0 0 12px}
+.dashboard-status-tab{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0;padding:10px 11px;border:1px solid #dce7e5;border-radius:11px;background:linear-gradient(145deg,#fff,#f3f8f7);color:#425c5b;text-align:left;cursor:pointer;transition:all .15s ease}
+.dashboard-status-tab span{font-size:11px;font-weight:650;line-height:1.25}.dashboard-status-tab b{font-size:17px;color:#176b70}.dashboard-status-tab.selected{border-color:#16858a;background:linear-gradient(145deg,#e5f5f2,#eaf1fb);box-shadow:0 0 0 2px rgba(22,133,138,.10)}
+@media(max-width:600px){.dashboard-status-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.dashboard-status-tab{padding:9px;border-radius:10px}.dashboard-status-tab span{font-size:10px}.dashboard-status-tab b{font-size:16px}}
