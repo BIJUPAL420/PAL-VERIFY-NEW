@@ -942,3 +942,39 @@ button.link:hover:not(:disabled),.link:hover:not(:disabled){background:#d9f1e9!i
 .billing-tab-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:850}
 .billing-company-tabs button small{font-size:9px;opacity:.7}
 @media(max-width:650px){.billing-company-tabs{gap:7px;margin-bottom:12px}.billing-company-tabs button{min-width:145px;max-width:180px;padding:8px 9px;grid-template-columns:30px minmax(85px,1fr);column-gap:7px}.billing-tab-mark{width:30px;height:30px;border-radius:9px;font-size:12px}.billing-tab-name{font-size:10px}}
+
+
+/* Compact, consistent form layout */
+:root{--pv-control-height:36px;--pv-form-gap:9px}
+.modal{width:min(100%,720px);padding:18px;border-radius:12px}
+.modal .panel-head{margin-bottom:12px}
+.form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.form-grid>div,.modal .form-grid>div{padding:9px;border-radius:8px;min-width:0}
+.form-grid label,.modal label{display:block;font-size:10px;font-weight:700;line-height:1.3;margin:0 0 5px;color:#526b7e}
+.modal input,.modal select,.modal textarea,.auth input,.auth select,
+.form-grid input,.form-grid select,.form-grid textarea,
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,textarea{font-size:12px}
+.modal input,.modal select,.modal textarea,
+.form-grid input,.form-grid select,.form-grid textarea{width:100%;min-height:var(--pv-control-height);padding:7px 9px;border-radius:7px}
+.modal textarea,.form-grid textarea{min-height:58px}
+.modal .form-grid .full,.form-grid .full{grid-column:1/-1}
+.modal-actions{margin-top:13px}
+.modal-actions .primary,.modal-actions .secondary,.modal .primary,.modal .secondary{min-height:34px;padding:7px 12px;font-size:11px}
+.modal .muted,.modal p{font-size:11px}
+.auth-card{padding:27px}
+.auth form{gap:7px}
+.auth label{font-size:11px}
+.auth input,.auth select{min-height:38px;padding:8px 10px;font-size:12px}
+.table-wrap input:not([type="checkbox"]),.table-wrap select{min-height:31px;padding:5px 7px;font-size:11px}
+@media(max-width:560px){
+ .modal{padding:13px;width:min(100%,calc(100vw - 18px));max-height:92vh}
+ .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .form-grid>div,.modal .form-grid>div{padding:7px}
+ .form-grid label,.modal label{font-size:9px}
+ .modal input,.modal select,.modal textarea,.form-grid input,.form-grid select,.form-grid textarea{min-height:34px;padding:6px 7px;font-size:11px}
+ .form-grid .full,.modal .form-grid .full{grid-column:1/-1}
+ .modal-actions{gap:6px}
+ .modal-actions button{flex:1}
+ .auth-card{padding:21px}
+}
