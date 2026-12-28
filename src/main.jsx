@@ -629,16 +629,7 @@ function Attendance({db,user,role,users=[]}){
   setSelectedLocationId(current=>mapped.some(x=>x.user_id===current)?current:(mapped[0]?.user_id||''));
  }
  useEffect(()=>{if(role!=='admin')return;loadLiveLocations();const timer=setInterval(loadLiveLocations,15000);return()=>clearInterval(timer)},[role]);
- useEffect(()=>{
-  if(role!=='verifier'||!canCheckOut)return;
-  let active=true;
-  const update=async()=>{
-   try{const position=await getVerifierPosition();if(!active)return;const{error}=await db.from('verifier_locations').upsert(position,{onConflict:'user_id'});if(error)console.warn('Verifier location update failed:',error.message)}
-   catch(e){console.warn('Verifier GPS update failed:',e.message)}
-  };
-  const timer=setInterval(update,15000);
-  return()=>{active=false;clearInterval(timer)};
- },[role,canCheckOut,user.id]);
+
  async function load(){
   const{data,error}=await db.from('attendance').select('*').order('created_at',{ascending:false}).limit(500);
   if(error)setErr(error.message);else {setRows(data||[]);if(role==='admin'){const ids=[...new Set((data||[]).map(r=>r.user_id).filter(Boolean))];if(ids.length){const p=await db.from('profiles').select('id,full_name,email').in('id',ids);if(p.error)setErr('Attendance loaded, but employee names could not be loaded: '+p.error.message);else setAttendanceUsers(p.data||[]);}}}
@@ -687,6 +678,16 @@ function Attendance({db,user,role,users=[]}){
  const lastTodayAction=todayAttendance[0]?.action;
  const canCheckIn=!lastTodayAction;
  const canCheckOut=lastTodayAction==='Check In';
+ useEffect(()=>{
+  if(role!=='verifier'||!canCheckOut)return;
+  let active=true;
+  const update=async()=>{
+   try{const position=await getVerifierPosition();if(!active)return;const{error}=await db.from('verifier_locations').upsert(position,{onConflict:'user_id'});if(error)console.warn('Verifier location update failed:',error.message)}
+   catch(e){console.warn('Verifier GPS update failed:',e.message)}
+  };
+  const timer=setInterval(update,15000);
+  return()=>{active=false;clearInterval(timer)};
+ },[role,canCheckOut,user.id]);
  const dayStates={};
  visibleRows.forEach(r=>{const key=dateKey(r.marked_at||r.created_at);const state=(r.approval_status||'Pending').toLowerCase();if(!dayStates[key]||state==='approved'||(state==='pending'&&dayStates[key]!=='approved'))dayStates[key]=state});
  const first=new Date(month.getFullYear(),month.getMonth(),1),offset=first.getDay(),days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
