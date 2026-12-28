@@ -2109,3 +2109,31 @@ table tr:hover td{background:#f6f9fb!important}
 .empty,.muted,.verifier-case-meta{color:#718096!important}
 .dashboard-returned-row{background:linear-gradient(115deg,#fffdf8,#fff8eb)!important}
 @media(max-width:700px){.sidebar{background:linear-gradient(180deg,#1b3154,#13243f)!important}.main{background:#f4f6f8!important}}
+
+
+/* PAL VERIFY — Full app premium black theme */
+:root{color-scheme:dark;background:#090b0f;color:#e8edf3;--pv-black:#090b0f;--pv-surface:#12161d;--pv-surface-2:#191f28;--pv-border:#2b3441;--pv-text:#e8edf3;--pv-muted:#9aa7b6;--pv-accent:#36c2a0}
+html,body,#root,.app,.main{background:#090b0f!important;color:#e8edf3!important}
+.sidebar{background:linear-gradient(180deg,#080a0e 0%,#111722 100%)!important;color:#f5f7fa!important;border-right:1px solid #27313d!important}
+.brand,.brand span{color:#f5f7fa!important}.brand svg{color:#48d1b0!important}.sidebar .role-chip{background:#183b36!important;color:#83e4ca!important}
+.sidebar nav button,.logout{color:#b8c3d0!important}.sidebar nav button.active,.sidebar nav button:hover{background:#26323f!important;color:#fff!important}
+.main,.main-content,main,section{color:#e8edf3}
+.panel,.card,.stat-card,.dashboard-card,.verifier-case-card,.dashboard-case-row,.modal,.table-wrap,.profile-hero,.dashboard-stat,.report-card,.attendance-card,.billing-card{background:#12161d!important;color:#e8edf3!important;border:1px solid #2b3441!important;box-shadow:0 8px 24px rgba(0,0,0,.28)!important}
+.panel h1,.panel h2,.panel h3,.dashboard-case-copy b,.dashboard-case-copy strong,.verifier-case-customer,.card h2,.card h3{color:#f1f5f9!important}
+p,small,.muted,.empty,.verifier-case-meta,.dashboard-case-copy small{color:#a4b0be}
+button.primary,.primary,button:not(.secondary):not(.danger):not(.link):not(.logout):not(.status){background:#168a72!important;color:#fff!important;border:1px solid #25a98e!important}
+button.primary:hover,.primary:hover,button:not(.secondary):not(.danger):not(.link):not(.logout):not(.status):hover{background:#11735f!important}
+button.secondary,.secondary{background:#202a35!important;color:#c8f2e7!important;border:1px solid #3b4a58!important}
+button.danger,.danger{background:#642b34!important;color:#ffe4e7!important;border:1px solid #8b3c48!important}
+input,select,textarea{background:#0d1117!important;color:#edf2f7!important;border:1px solid #394554!important}
+input::placeholder,textarea::placeholder{color:#788696!important}input:focus,select:focus,textarea:focus{outline:2px solid #258f7b!important;border-color:#36c2a0!important}
+label,th{color:#cbd5e1!important} .table-wrap th,thead th{background:#1b2430!important;color:#dce6f0!important}td{color:#dce4ed!important;border-color:#293340!important}tr:hover td,table tr:hover td{background:#1b2430!important}
+.status{border:1px solid #394554!important}.status.completed,.status.examin-complete{background:#153b32!important;color:#8be0c4!important;border-color:#276c59!important}.status.pending{background:#40351e!important;color:#f2d18a!important;border-color:#715a2b!important}.status.in-progress{background:#1b3049!important;color:#a9d0ff!important;border-color:#34577f!important}
+.role-chip,.assigned-chip{background:#173a35!important;color:#9be5d1!important;border-color:#2c6759!important}
+.avatar,.dashboard-case-icon{background:#1d3937!important;color:#83dfc8!important}
+.case-location-link{background:#173a35!important;color:#9be5d1!important;border-color:#2c6759!important}
+.dashboard-returned-row{background:#211b12!important;border-color:#67502b!important}.dashboard-return-reason{background:#40351e!important;color:#f2d18a!important;border-color:#715a2b!important}.dashboard-returned-by{background:#18332e!important;color:#a7e5d4!important;border-color:#2d6256!important}
+.overlay{background:rgba(0,0,0,.78)!important}.modal{background:#12161d!important}
+hr,.divider{border-color:#2b3441!important}
+a{color:#75d8c1}
+@media(max-width:700px){.sidebar{background:linear-gradient(180deg,#080a0e,#111722)!important}.main{background:#090b0f!important}}
