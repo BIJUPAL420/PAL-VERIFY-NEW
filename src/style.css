@@ -2982,3 +2982,93 @@ input,select,textarea{border-radius:9px}
   .verifier-fill-form .verifier-section-save-button{width:100%!important}
   .verifier-fill-form .modal-actions{bottom:-15px!important;margin-bottom:-15px!important}
 }
+
+
+/* Official presentation for case and field-report viewing screens. */
+.case-details-modal{
+  width:min(900px,96vw)!important;
+  padding:clamp(18px,3vw,28px)!important;
+  border:1px solid #dce6eb!important;
+  border-radius:15px!important;
+  background:#fff!important;
+  box-shadow:0 18px 48px rgba(20,48,66,.16)!important;
+}
+.case-details-modal .case-details-heading{
+  padding:0 0 16px!important;
+  margin:0 0 18px!important;
+  border-bottom:1px solid #e5edf1!important;
+}
+.case-details-modal .case-details-heading h2{
+  margin:5px 0!important;
+  color:#17384d!important;
+  font-size:25px!important;
+  font-weight:850!important;
+}
+.case-details-modal .case-details-eyebrow{
+  color:#137d70!important;
+  font-size:10px!important;
+  font-weight:850!important;
+  letter-spacing:1.3px!important;
+}
+.case-details-modal .case-details-plain-list{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px 22px!important;
+  padding:0 0 17px!important;
+  margin-bottom:17px!important;
+  border-bottom:1px solid #e8eef1!important;
+}
+.case-details-modal .case-type-detail-heading{
+  padding:0 0 10px!important;
+  margin:0 0 12px!important;
+  border-bottom:1px solid #e8eef1!important;
+}
+.case-details-modal .case-type-detail-heading h3{
+  color:#173f53!important;
+  font-size:18px!important;
+  font-weight:850!important;
+}
+.case-details-modal .case-requested-fields{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:13px 20px!important;
+}
+.case-details-modal .case-requested-fields label,
+.case-details-modal .case-detail-tile label{
+  color:#627888!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  letter-spacing:.3px!important;
+}
+.case-details-modal .case-requested-fields p,
+.case-details-modal .case-detail-tile p{
+  color:#233f51!important;
+  font-size:14px!important;
+  line-height:1.6!important;
+  font-weight:550!important;
+}
+.case-details-modal .case-type-photos img{
+  border-radius:6px!important;
+}
+.case-details-modal .modal-actions{
+  padding-top:15px!important;
+  margin-top:18px!important;
+  border-top:1px solid #e8eef1!important;
+}
+@media(max-width:600px){
+  .case-details-modal{width:96vw!important;padding:15px!important}
+  .case-details-modal .case-details-plain-list,
+  .case-details-modal .case-requested-fields{grid-template-columns:1fr!important}
+}
+
+/* Field report read-only modal: matching official report style. */
+.modal:has(>.panel-head):has(>.form-grid) .panel-head{
+  padding-bottom:14px!important;
+  margin-bottom:16px!important;
+  border-bottom:1px solid #e5edf1!important;
+}
+.modal:has(>.panel-head):has(>.form-grid) .panel-head h2{
+  color:#17384d!important;
+  font-size:22px!important;
+  font-weight:850!important;
+}
