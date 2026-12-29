@@ -2645,3 +2645,50 @@ input,select,textarea{border-radius:9px}
  .case-details-plain-section .photo-grid img{width:96px!important}
  .case-details-plain-section .photo-grid img{height:76px!important;max-height:76px!important}
 }
+
+
+/* Verifier form photos: show images plainly, without decorative boxes or frames */
+.verifier-fill-form .case-type-photos{
+  margin-top:10px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.verifier-fill-form .case-type-photos .photo-grid{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:flex-start!important;
+  gap:8px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+.verifier-fill-form .case-type-photos .photo-grid a{
+  display:block!important;
+  width:auto!important;
+  min-height:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+.verifier-fill-form .case-type-photos .photo-grid img{
+  display:block!important;
+  width:104px!important;
+  height:82px!important;
+  max-height:82px!important;
+  object-fit:cover!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+@media(max-width:600px){
+  .verifier-fill-form .case-type-photos .photo-grid img{
+    width:96px!important;
+    height:76px!important;
+    max-height:76px!important;
+  }
+}
