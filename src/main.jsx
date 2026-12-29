@@ -322,11 +322,17 @@ function App(){
   try{
    const photoPaths=[];
    const sectionRemarks=[];
+   const findingsWithSectionPhotos={...reportFields};
    for(const type of requiredTypes){
     const key=type.toLowerCase().replace(/[^a-z0-9]+/g,'_');
     const data=savedReportSectionData[key]||{};
-    photoPaths.push(...(data.photoPaths||[]));
-    if(data.remarks?.trim())sectionRemarks.push(type+': '+data.remarks.trim());
+    const sectionPhotoPaths=data.photoPaths||[];
+    photoPaths.push(...sectionPhotoPaths);
+    findingsWithSectionPhotos[key+'_visit_photo_paths']=sectionPhotoPaths;
+    if(data.remarks?.trim()){
+     sectionRemarks.push(type+': '+data.remarks.trim());
+     findingsWithSectionPhotos[key+'_section_remarks']=data.remarks.trim();
+    }
    }
    for(let i=0;i<reportPhotos.length;i++){
     const file=reportPhotos[i];
@@ -341,7 +347,7 @@ function App(){
    const saved=await waitOrTimeout(db.from('field_reports').insert({
     case_id:selectedReportCase.id,
     verifier_id:session.user.id,
-    findings:reportFields,
+    findings:findingsWithSectionPhotos,
     remarks:[...sectionRemarks,reportRemarks.trim()].filter(Boolean).join('\n\n'),
     photo_paths:photoPaths
    }).select('*').single(),'Saving report');
@@ -622,88 +628,70 @@ function App(){
    pdf.setTextColor(225,235,240);pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.text(new Date().toLocaleDateString(),pageW-right-22,y+23,{align:'right'});
    y+=39;
    drawGrid([['CUSTOMER NAME',customerName],['TOTAL FIELD REPORTS',reports.length],['REPORT TYPE',onlyReportId?'INDIVIDUAL CASE':'CUSTOMER SUMMARY'],['GENERATED ON',new Date().toLocaleString()]]);
-   const photosAtEnd=[];
    for(let index=0;index<reports.length;index++){
-    const r=reports[index],c=cases.find(x=>x.id===r.case_id)||{},v=reportStaff.find(x=>x.id===r.verifier_id)||{};
+    const r=reports[index],c=cases.find(x=>x.id===r.case_id)||{};
     if(index>0){pdf.addPage();pageHeader('FIELD REPORT '+(index+1))}
-    section('01. Case Details');
-    drawGrid([
-     ['CASE NUMBER',c.case_number||r.case_id],['CUSTOMER NAME',c.customer_name||customerName],
-     ['PHONE NUMBER',c.phone],['VERIFICATION TYPE',c.type],
-     ['ADDRESS / LOCATION',c.address],['CASE STATUS',c.status],
-     ['VERIFIER NAME',v.full_name||v.email||r.verifier_id],['SUBMITTED AT',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—'],['PRODUCT / COMPANY',c.product_name||c.company_name||'PAL VERIFY'],['COMPANY NAME',c.organization_name||c.company_name||'—'],['PRODUCT CODE',c.product_code||'—']
-    ]);
-    section('02. Verification Findings');
-    const findings=r.findings&&typeof r.findings==='object'?Object.entries(r.findings):[];
-    if(findings.length)drawGrid(findings.map(([key,value])=>[key.replace(/_/g,' '),value]));
-    else drawGrid([['DETAILS','No additional findings recorded.']]);
-    section('03. Verifier Remarks');
-    drawGrid([['FIELD REMARKS',r.remarks||'—']]);
-    const paths=Array.isArray(r.photo_paths)?r.photo_paths:[];
-    if(paths.length)photosAtEnd.push({caseNumber:c.case_number||r.case_id,customerName:c.customer_name||customerName,paths});
-    section('05. Supervisor Review');
-    const reviewer=reportStaff.find(x=>x.id===r.reviewed_by)||{};
-    drawGrid([
-     ['SUPERVISOR REMARK',r.supervisor_remarks||'Not reviewed yet'],
-     ['FINAL STATUS',r.final_status||'Pending Supervisor Review'],
-     ['REVIEWED BY',reviewer.full_name||reviewer.email||'—'],
-     ['REVIEWED AT',r.reviewed_at?new Date(r.reviewed_at).toLocaleString():'—']
-    ]);
-    section('06. Final Report Summary');
-    drawGrid([['REPORT SUBMITTED',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—'],['VERIFIER REMARKS',r.remarks||'—'],['SUPERVISOR REVIEW STATUS',r.reviewed_at||r.final_status?'Reviewed':'Awaiting Review']]);
-   }
-   // Put all visit photos after report text: 6 photos per page (2 columns x 3 rows).
-   const allVisitPhotos=[];
-   for(const group of photosAtEnd){
-    for(const path of group.paths){
-     allVisitPhotos.push({caseNumber:group.caseNumber,customerName:group.customerName,path});
-    }
-   }
-   const photoCellGap=5;
-   const photoColW=(contentW-photoCellGap)/2;
-   const photoRowH=74;
-   const photoRowGap=4;
-   const photosPerPage=6;
-   for(let offset=0;offset<allVisitPhotos.length;offset+=photosPerPage){
-    pdf.addPage();
-    pageHeader('VISIT PHOTOS');
-    const pagePhotos=allVisitPhotos.slice(offset,offset+photosPerPage);
-    for(let i=0;i<pagePhotos.length;i++){
-     const item=pagePhotos[i];
-     const col=i%2,row=Math.floor(i/2);
-     const x=left+col*(photoColW+photoCellGap);
-     const boxY=46+row*(photoRowH+photoRowGap);
-     pdf.setFillColor(...pale);pdf.setDrawColor(...line);
-     pdf.roundedRect(x,boxY,photoColW,photoRowH,2,2,'FD');
-     pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(6.5);
-     pdf.text('CASE: '+String(item.caseNumber||'—').slice(0,34),x+3,boxY+5);
-     pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(6);
-     pdf.text(String(item.customerName||'').slice(0,38),x+3,boxY+9.5);
-     try{
-      const dataUrl=await imageToDataUrl(item.path);
-      const props=pdf.getImageProperties(dataUrl);
-      const imageX=x+3,imageY=boxY+12,imageW=photoColW-6,imageH=photoRowH-15;
-      const scale=Math.min(imageW/props.width,imageH/props.height);
-      const drawW=props.width*scale,drawH=props.height*scale;
-      pdf.addImage(dataUrl,'JPEG',imageX+(imageW-drawW)/2,imageY+(imageH-drawH)/2,drawW,drawH,undefined,'FAST');
-     }catch(photoError){
-      console.error('PDF visit photo error:',photoError);
-      pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(8);
-      pdf.text('Photo could not be loaded',x+photoColW/2,boxY+43,{align:'center'});
+    section('Customer Details');
+    const customerRows=[
+     ['Customer Name',c.customer_name||customerName],
+     ['Phone Number',c.phone||'—'],
+     ['Case Number',c.case_number||r.case_id],
+     ['Address',c.address||'—'],
+     ['Company / Product',[c.product_name||c.company_name,c.product_code].filter(Boolean).join(' · ')||'—']
+    ];
+    customerRows.forEach(([label,value])=>{
+     ensureSpace(10);
+     pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...muted);
+     pdf.text(label+':',left,y+4);
+     pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(...ink);
+     const lines=pdf.splitTextToSize(textValue(value),contentW-43);
+     pdf.text(lines,left+43,y+4);
+     y+=Math.max(8,lines.length*4.2+3);
+    });
+    const types=(Array.isArray(c.verification_types)&&c.verification_types.length?c.verification_types:[c.type||'Verification']).filter(Boolean);
+    const allPaths=Array.isArray(r.photo_paths)?r.photo_paths:[];
+    const findings=r.findings&&typeof r.findings==='object'?r.findings:{};
+    for(let typeIndex=0;typeIndex<types.length;typeIndex++){
+     const type=types[typeIndex];
+     const key=String(type).toLowerCase().replace(/[^a-z0-9]+/g,'_');
+     const mappedPaths=Array.isArray(findings[key+'_visit_photo_paths'])?findings[key+'_visit_photo_paths']:[];
+     const paths=mappedPaths.length?mappedPaths:allPaths.filter(path=>String(path).includes('/'+key+'/'));
+     const sectionPhotos=paths.length?paths:(typeIndex===0&&!allPaths.some(path=>types.some(t=>String(path).includes('/'+String(t).toLowerCase().replace(/[^a-z0-9]+/g,'_')+'/')))?allPaths:[]);
+     section(''+type);
+     const supervisorText=String(r.supervisor_remarks||'').trim();
+     const decision=String(r.final_status||'').trim();
+     const note=supervisorText||'No supervisor remark added.';
+     const leftW=contentW*0.52,photoX=left+leftW+5,photoW=contentW-leftW-5;
+     const photoH=45;
+     const noteLines=pdf.splitTextToSize(note,leftW-5);
+     const blockH=Math.max(22,Math.min(60,Math.max(noteLines.length*4.5+18,sectionPhotos.length?photoH:0)));
+     ensureSpace(blockH+7);
+     pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...muted);
+     pdf.text('SUPERVISOR REMARK',left,y+4);
+     pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(...ink);
+     pdf.text(noteLines,left,y+10);
+     if(decision){
+      pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.setTextColor(...teal);
+      pdf.text('Supervisor Decision: '+decision,left,y+Math.min(blockH-2,14+noteLines.length*4.5));
      }
+     if(sectionPhotos.length){
+      const photoPath=sectionPhotos[0];
+      try{
+       const dataUrl=await imageToDataUrl(photoPath);
+       const props=pdf.getImageProperties(dataUrl);
+       const scale=Math.min((photoW-2)/props.width,(photoH-2)/props.height);
+       const w=props.width*scale,h=props.height*scale;
+       pdf.addImage(dataUrl,'JPEG',photoX+(photoW-w)/2,y+(photoH-h)/2,w,h);
+       pdf.setFont('helvetica','normal');pdf.setFontSize(6.5);pdf.setTextColor(...muted);
+       pdf.text(sectionPhotos.length>1?'Visit Photo (1 of '+sectionPhotos.length+')':'Visit Photo',photoX,y+photoH+4);
+      }catch(photoError){
+       pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(...muted);
+       pdf.text('Photo unavailable',photoX,y+8);
+      }
+     }
+     y+=blockH+7;
     }
    }
-   const pageCount=pdf.getNumberOfPages();
-   for(let p=1;p<=pageCount;p++){
-    pdf.setPage(p);pdf.setDrawColor(...line);pdf.line(left,pageH-16,pageW-right,pageH-16);
-    pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(7);
-    pdf.text('System generated report. Signature not required.',left,pageH-10);
-    pdf.setFont('helvetica','bold');pdf.text('PAL VERIFY  |  FIELD VERIFICATION REPORT',left,pageH-5);
-    pdf.text('Page '+p+' of '+pageCount,pageW-right,pageH-6,{align:'right'});
-   }
-   const safeName=customerName.replace(/[^a-z0-9-_]/gi,'_').replace(/_+/g,'_');
-   const fileName='PAL-VERIFY-'+(safeName||'Customer')+(onlyReportId?'-Field-Report.pdf':'-Field-Reports.pdf');
-   // Use the native Android share/save sheet in the installed APK; keep browser download on web.
    await saveGeneratedPdf(pdf,fileName);
   }catch(err){setError('Could not generate PDF: '+(err?.message||String(err)))}
   finally{setLoading(false)}
