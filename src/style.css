@@ -3163,3 +3163,73 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .modal-actions{flex-wrap:wrap}
   .modal-actions button{flex:1}
 }
+
+/* Shared plain case-view layout for Admin, Company, Supervisor and Verifier. */
+.case-details-modal .case-type-detail-card,
+.verifier-fill-form .case-type-detail-card,
+.case-details-modal .case-requested-fields > div,
+.verifier-fill-form .case-requested-fields > div{
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+.case-details-modal .case-type-detail-card,
+.verifier-fill-form .case-type-detail-card{
+  padding:0!important;
+  margin:0 0 22px!important;
+}
+.case-details-modal .case-requested-fields,
+.verifier-fill-form .case-requested-fields{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:14px 24px!important;
+}
+.case-details-modal .case-requested-fields > div,
+.verifier-fill-form .case-requested-fields > div{
+  min-width:0!important;
+  padding:0!important;
+  margin:0!important;
+}
+.case-details-modal .case-requested-fields > div:nth-child(1),
+.case-details-modal .case-requested-fields > div:nth-child(2),
+.verifier-fill-form .case-requested-fields > div:nth-child(1),
+.verifier-fill-form .case-requested-fields > div:nth-child(2){
+  grid-column:span 1!important;
+}
+.case-details-modal .case-requested-fields .full,
+.verifier-fill-form .case-requested-fields .full{
+  grid-column:1 / -1!important;
+}
+.case-details-modal .case-requested-fields label,
+.verifier-fill-form .case-requested-fields label{
+  display:block!important;
+  margin:0 0 4px!important;
+  color:#647b89!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  letter-spacing:.35px!important;
+}
+.case-details-modal .case-requested-fields p,
+.verifier-fill-form .case-requested-fields p{
+  margin:0!important;
+  padding:0!important;
+  color:#1c3d50!important;
+  font-size:15px!important;
+  line-height:1.55!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:560px){
+  .case-details-modal .case-requested-fields,
+  .verifier-fill-form .case-requested-fields{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:12px 14px!important;
+  }
+  .case-details-modal .case-requested-fields > div:nth-child(1),
+  .case-details-modal .case-requested-fields > div:nth-child(2),
+  .verifier-fill-form .case-requested-fields > div:nth-child(1),
+  .verifier-fill-form .case-requested-fields > div:nth-child(2){
+    grid-column:span 1!important;
+  }
+}
