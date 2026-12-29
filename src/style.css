@@ -2692,3 +2692,34 @@ input,select,textarea{border-radius:9px}
     max-height:76px!important;
   }
 }
+
+/* Medium, balanced typography for Case Details in Verifier form and case overview. */
+.case-details-plain-list>p,
+.case-details-plain-list>p strong{
+  font-size:15px!important;
+  line-height:1.6!important;
+}
+.case-details-modal .case-type-detail-card .case-requested-fields label,
+.verifier-report-section .case-requested-fields label,
+.case-details-modal .case-detail-tile label{
+  font-size:11px!important;
+  line-height:1.4!important;
+  letter-spacing:.035em!important;
+}
+.case-details-modal .case-type-detail-card .case-requested-fields p,
+.verifier-report-section .case-requested-fields p,
+.case-details-modal .case-detail-tile p{
+  font-size:15px!important;
+  line-height:1.6!important;
+  font-weight:500!important;
+  color:#263b49!important;
+}
+.case-details-modal .case-type-detail-heading h3,
+.verifier-report-section .case-type-detail-heading h3{
+  font-size:17px!important;
+  line-height:1.4!important;
+}
+.case-details-modal .case-type-detail-heading small,
+.verifier-report-section .case-type-detail-heading small{
+  font-size:10px!important;
+}
