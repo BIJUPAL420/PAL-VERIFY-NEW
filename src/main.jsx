@@ -609,7 +609,6 @@ function App(){
     pdf.addPage();
     pageHeader('VISIT PHOTOS');
     const pagePhotos=allVisitPhotos.slice(offset,offset+photosPerPage);
-    pagePhotos.forEach(async()=>{});
     for(let i=0;i<pagePhotos.length;i++){
      const item=pagePhotos[i];
      const col=i%2,row=Math.floor(i/2);
