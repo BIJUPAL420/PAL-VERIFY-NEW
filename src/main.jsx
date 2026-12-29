@@ -293,6 +293,9 @@ function App(){
  async function submitFieldReport(e){
   e.preventDefault();
   if(!selectedReportCase){window.alert('Please open an assigned case first.');return}
+  const requiredTypes=(selectedReportCase.verification_types?.length?selectedReportCase.verification_types:[selectedReportCase.type]).filter(Boolean);
+  const unsavedTypes=requiredTypes.filter(type=>!savedReportSections[type.toLowerCase().replace(/[^a-z0-9]+/g,'_')]);
+  if(unsavedTypes.length){const message='Please Save each verification section before Final Submit: '+unsavedTypes.join(', ');setFieldReportMessage(message);window.alert(message);return}
   if(loading)return;
   setLoading(true);setFieldReportMessage('Submitting field report...');
   const waitOrTimeout=(promise,stage)=>Promise.race([
