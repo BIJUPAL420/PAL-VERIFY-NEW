@@ -3233,3 +3233,43 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     grid-column:span 1!important;
   }
 }
+
+
+/* Keep Verifier case overview visually identical to Admin/Company case details. */
+.verifier-fill-form .verifier-fill-form-heading{
+  background:transparent!important;
+  background-image:none!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0 0 16px!important;
+  margin:0 0 18px!important;
+  border-bottom:1px solid #e5edf1!important;
+}
+.verifier-fill-form .case-details-eyebrow{color:#137d70!important}
+.verifier-fill-form .case-details-plain-list{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  background:transparent!important;
+  border-radius:0!important;
+}
+.verifier-fill-form .verifier-report-section .form-grid>div:not(.full),
+.verifier-fill-form .verifier-report-section .form-grid>.full{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+.verifier-fill-form .verifier-report-section .form-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:14px 24px!important;
+}
+.verifier-fill-form .verifier-report-section .form-grid>.full{
+  grid-column:1/-1!important;
+}
+@media(max-width:560px){
+  .verifier-fill-form .case-details-plain-list,
+  .verifier-fill-form .verifier-report-section .form-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
