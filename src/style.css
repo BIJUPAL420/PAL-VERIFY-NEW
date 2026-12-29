@@ -2723,3 +2723,49 @@ input,select,textarea{border-radius:9px}
 .verifier-report-section .case-type-detail-heading small{
   font-size:10px!important;
 }
+
+
+/* Verifier case view: completely plain, borderless layout (no cards or boxes). */
+.verifier-report-section,
+.verifier-report-section.case-type-detail-card{
+  margin:8px 0 16px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.verifier-report-section .case-type-detail-heading{
+  padding:0 0 8px!important;
+  margin:0 0 10px!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.verifier-report-section .case-type-detail-heading .case-type-detail-icon{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.verifier-report-section .case-requested-fields,
+.verifier-report-section .case-requested-fields>div,
+.verifier-report-section .case-requested-fields>div.full{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.verifier-report-section .case-requested-fields{
+  row-gap:10px!important;
+  column-gap:22px!important;
+}
+.verifier-report-section .case-type-photos,
+.verifier-report-section .case-type-photos>strong,
+.verifier-report-section .case-type-photos>label{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
