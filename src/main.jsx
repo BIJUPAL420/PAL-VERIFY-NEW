@@ -615,19 +615,6 @@ function App(){
     }finally{URL.revokeObjectURL(objectUrl)}
    };
    pageHeader((onlyReportId?'CASE REPORT: ':'CUSTOMER: ')+customerName);
-   // Premium report cover summary.
-   pdf.setFillColor(...navy);pdf.roundedRect(left,y,contentW,36,3,3,'F');
-   pdf.setFillColor(...teal);pdf.roundedRect(left,y,3,36,1,1,'F');
-   pdf.setFillColor(...gold);pdf.circle(pageW-right-9,y+18,8,'F');
-   pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text('PV',pageW-right-9,y+20.5,{align:'center'});
-   pdf.setFillColor(...teal);pdf.roundedRect(left,y,3,36,1,1,'F');
-   pdf.setTextColor(190,210,220);pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text('PAL VERIFY  /  OFFICIAL DOCUMENT  /  CONFIDENTIAL',left+8,y+8);
-   pdf.setTextColor(255,255,255);pdf.setFontSize(16);pdf.text('FINAL VERIFICATION REPORT',left+8,y+18);
-   pdf.setTextColor(205,220,230);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.text('Supervisor-reviewed • Verified field record',left+8,y+26);
-   pdf.setTextColor(...gold);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text('FINAL',pageW-right-22,y+13,{align:'right'});
-   pdf.setTextColor(225,235,240);pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.text(new Date().toLocaleDateString(),pageW-right-22,y+23,{align:'right'});
-   y+=39;
-   drawGrid([['CUSTOMER NAME',customerName],['TOTAL FIELD REPORTS',reports.length],['REPORT TYPE',onlyReportId?'INDIVIDUAL CASE':'CUSTOMER SUMMARY'],['GENERATED ON',new Date().toLocaleString()]]);
    for(let index=0;index<reports.length;index++){
     const r=reports[index],c=cases.find(x=>x.id===r.case_id)||{};
     if(index>0){pdf.addPage();pageHeader('FIELD REPORT '+(index+1))}
