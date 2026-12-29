@@ -3273,3 +3273,23 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
   }
 }
+
+
+/* Center the verifier's form sections within the white case modal. */
+.verifier-fill-form>.form-grid{
+  width:100%!important;
+  max-width:760px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.verifier-fill-form .verifier-report-section{
+  width:100%!important;
+  max-width:760px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.verifier-fill-form .verifier-report-section .form-grid{
+  width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
