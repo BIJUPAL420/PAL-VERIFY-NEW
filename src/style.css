@@ -3293,3 +3293,29 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   margin-left:auto!important;
   margin-right:auto!important;
 }
+
+
+/* Mobile: keep verifier forms centered on the screen, with balanced side spacing. */
+@media(max-width:560px){
+  .verifier-fill-form{
+    width:100%!important;
+    max-width:100%!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    padding-left:16px!important;
+    padding-right:16px!important;
+    box-sizing:border-box!important;
+  }
+  .verifier-fill-form>.form-grid,
+  .verifier-fill-form .verifier-report-section,
+  .verifier-fill-form .verifier-report-section .form-grid{
+    width:100%!important;
+    max-width:420px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    box-sizing:border-box!important;
+  }
+  .verifier-fill-form .verifier-fill-form-heading{
+    text-align:center!important;
+  }
+}
