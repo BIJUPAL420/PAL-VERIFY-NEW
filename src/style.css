@@ -2403,3 +2403,92 @@ button.primary,button.secondary,button.danger{
 .verifier-section-save-button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 22px rgba(8,74,105,.3)}
 .verifier-section-save-button:disabled{opacity:.6;cursor:wait}
 @media(max-width:600px){.verifier-section-save-row{justify-content:stretch}.verifier-section-save-button{width:100%;min-height:50px}}
+
+
+/* PAL VERIFY — clearer headings and a simple, elegant interface */
+.main>header{
+  min-height:76px!important;
+  padding:18px 22px!important;
+  margin-bottom:22px!important;
+  border:1px solid #e5ebef!important;
+  border-radius:14px!important;
+  background:#fff!important;
+  box-shadow:0 3px 12px rgba(22,52,75,.045)!important;
+}
+.main>header h1{
+  font-size:clamp(27px,3vw,32px)!important;
+  line-height:1.2!important;
+  font-weight:850!important;
+  letter-spacing:-.65px!important;
+  color:#17384d!important;
+}
+.main>header .muted{font-size:13px!important;line-height:1.5!important;color:#718394!important}
+h1,h2,h3{color:#1c3c52}
+.panel-head h2,.modal .panel-head h2{
+  font-size:22px!important;
+  line-height:1.3!important;
+  font-weight:850!important;
+  letter-spacing:-.35px!important;
+}
+.panel-head{padding-bottom:12px;margin-bottom:17px!important;border-bottom:1px solid #edf1f4}
+.panel-head h3,.panel h3{font-size:19px;line-height:1.35;font-weight:800}
+.panel,.stat{
+  border:1px solid #e7edf1!important;
+  border-radius:14px!important;
+  box-shadow:0 3px 12px rgba(24,54,76,.045)!important;
+}
+.panel{background:#fff}
+.profile-section-title,.billing-history-title{
+  font-size:18px!important;
+  line-height:1.35!important;
+  font-weight:850!important;
+  color:#1b4055!important;
+}
+.case-type-detail-heading h3{
+  font-size:19px!important;
+  line-height:1.35!important;
+  font-weight:850!important;
+}
+.verifier-fill-form-heading{
+  padding:14px 0!important;
+  border-bottom:1px solid #e8eef2!important;
+}
+.verifier-fill-form-heading .muted{
+  font-size:14px!important;
+  font-weight:800!important;
+  letter-spacing:.35px!important;
+  color:#31556b!important;
+}
+.case-details-heading h2{font-size:25px!important}
+.attendance-hero h2,.live-map-heading h3,.attendance-calendar-heading h3,.attendance-list-heading h3{
+  font-size:21px!important;
+  line-height:1.3!important;
+  font-weight:850!important;
+}
+.case-type-detail-card{
+  border:1px solid #e3eaef!important;
+  border-radius:14px!important;
+  background:#fff!important;
+  box-shadow:0 2px 9px rgba(25,55,75,.035)!important;
+}
+.case-type-detail-heading{
+  border-bottom:1px solid #edf1f4!important;
+}
+.case-type-detail-icon{border-radius:10px!important}
+button,.primary,.secondary{transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
+.primary{border-radius:9px!important;box-shadow:none!important}
+.secondary{border:1px solid #e2e9ee!important;border-radius:9px!important;background:#f7f9fa!important}
+input,select,textarea{border-radius:9px}
+@media(max-width:900px){
+ .main>header{min-height:70px!important;padding:16px 18px!important}
+ .main>header h1{font-size:27px!important}
+}
+@media(max-width:560px){
+ .main>header{padding:14px 13px!important;margin-bottom:15px!important;min-height:64px!important}
+ .main>header h1{font-size:24px!important;letter-spacing:-.4px!important}
+ .main>header .muted{font-size:12px!important}
+ .panel-head h2,.modal .panel-head h2{font-size:20px!important}
+ .panel-head h3,.panel h3,.case-type-detail-heading h3{font-size:17px!important}
+ .profile-section-title,.billing-history-title{font-size:17px!important}
+ .attendance-hero h2,.live-map-heading h3,.attendance-calendar-heading h3,.attendance-list-heading h3{font-size:19px!important}
+}
