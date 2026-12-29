@@ -4089,3 +4089,47 @@ button:active{transform:translateY(1px)}
   .modal{padding:12px!important}
   header h1{font-size:18px!important}
 }
+
+
+/* Plain text layout for verifier review: no cards, no helper sentence. */
+.supervisor-review-modal .supervisor-verifier-review-area .supervisor-type-review{
+  display:block!important;
+  margin:18px 0 24px!important;
+  padding:0 0 16px!important;
+  background:transparent!important;
+  border:0!important;
+  border-bottom:1px solid #e7edf0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.supervisor-review-modal .supervisor-review-field-list{
+  display:block!important;
+  margin:8px 0 14px!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.supervisor-review-modal .supervisor-review-field-list p{
+  margin:5px 0!important;
+  padding:0!important;
+  color:#17364b!important;
+  font-size:15px!important;
+  line-height:1.55!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.supervisor-review-modal .supervisor-review-field-list strong{
+  color:#17364b!important;
+  font-weight:750!important;
+}
+.supervisor-review-modal .supervisor-type-review .supervisor-review-controls{
+  margin-top:14px!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
