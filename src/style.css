@@ -3072,3 +3072,94 @@ input,select,textarea{border-radius:9px}
   font-size:22px!important;
   font-weight:850!important;
 }
+
+
+/* PAL VERIFY — final clean premium finish across dashboards, forms and views */
+:root{
+  --pv-ink:#18364a;
+  --pv-muted:#718596;
+  --pv-line:#e5edf1;
+  --pv-teal:#117d72;
+  --pv-teal-dark:#0d665f;
+  --pv-wash:#f4f9f8;
+}
+body{color:var(--pv-ink);-webkit-font-smoothing:antialiased}
+.main{width:100%;min-width:0}
+.main>header{
+  border:1px solid #e2ebef!important;
+  border-left:4px solid #168477!important;
+  border-radius:12px!important;
+  background:linear-gradient(105deg,#fff 0%,#fbfdfd 70%,#f0f8f6 100%)!important;
+  box-shadow:0 3px 14px rgba(22,55,72,.045)!important;
+}
+.main>header h1{color:#17384d!important;font-weight:820!important}
+.panel,.stat{
+  border:1px solid #e5ecef!important;
+  border-radius:13px!important;
+  box-shadow:0 3px 14px rgba(22,55,72,.045)!important;
+}
+.panel{padding:20px!important}
+.panel-head{align-items:center}
+.panel-head h2,.panel-head h3{color:#1d4054!important;font-weight:800!important}
+.stat{position:relative;overflow:hidden}
+.stat strong{font-weight:850!important;color:#173d50!important}
+.stat span{font-weight:700!important;color:#718596!important}
+.primary{
+  background:linear-gradient(110deg,#117d72,#159889)!important;
+  border:1px solid #0f776d!important;
+  border-radius:8px!important;
+  color:#fff!important;
+  font-weight:800!important;
+  box-shadow:0 3px 8px rgba(17,125,114,.14)!important;
+}
+.primary:hover{background:linear-gradient(110deg,#0d6c64,#117f75)!important}
+.secondary{
+  background:#f1f6f7!important;
+  border:1px solid #dfe9ec!important;
+  border-radius:8px!important;
+  color:#315467!important;
+  font-weight:750!important;
+}
+.search{border-radius:9px!important}
+.search input{font-size:13px!important}
+.table-wrap{border-radius:9px}
+table{min-width:640px}
+th{padding:14px 12px!important;font-size:10px!important;letter-spacing:.7px!important;color:#617b89!important;background:#f3f8f8!important}
+td{padding:14px 12px!important;font-size:12px!important;line-height:1.5!important;color:#344e5d!important}
+tbody tr:hover{background:#f3f9f8!important}
+.status{font-size:10px!important;font-weight:800!important;letter-spacing:.15px}
+.auth-card{border-radius:17px!important}
+.auth-card h1{color:#183c50!important;font-weight:850!important}
+.auth label,.modal label{font-weight:750!important}
+.auth input,.auth select,.modal input,.modal select,.modal textarea{
+  min-height:42px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.modal{border-radius:15px!important}
+.modal .panel-head h2{font-weight:850!important}
+.modal-actions{gap:10px!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid rgba(17,125,114,.18)!important;
+  outline-offset:1px;
+}
+.profile-hero{border-radius:13px!important}
+.profile-heading h2{font-weight:850!important}
+.notification-menu{border-radius:12px!important}
+.empty{padding:32px 18px!important;color:#718596!important}
+@media(max-width:900px){
+  .main{min-width:0}
+  .panel{padding:17px!important}
+}
+@media(max-width:560px){
+  .main{padding:13px!important}
+  .main>header{padding:13px!important;border-radius:10px!important}
+  .main>header h1{font-size:21px!important}
+  .panel{padding:14px!important;border-radius:11px!important}
+  .panel-head{gap:10px}
+  .panel-head h2{font-size:18px!important}
+  .stat{padding:13px!important}
+  .stat strong{font-size:23px!important}
+  .modal{padding:16px!important}
+  .modal-actions{flex-wrap:wrap}
+  .modal-actions button{flex:1}
+}
