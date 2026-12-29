@@ -1,0 +1,5 @@
+{
+ "project_info":{"project_number":"699196867620","project_id":"pal-verify","storage_bucket":"pal-verify.firebasestorage.app"},
+ "client":[{"client_info":{"mobilesdk_app_id":"1:699196867620:android:9dabd091ab482fc90fc4b1","android_client_info":{"package_name":"com.bijupal.palverify"}},"oauth_client":[],"api_key":[{"current_key":"AIzaSyDs3-jjyxOh1aFUkBXFYS4VY4m_ikJZtIM"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],
+ "configuration_version":"1"
+}
