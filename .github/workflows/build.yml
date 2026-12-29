@@ -45,8 +45,8 @@ jobs:
       - name: Configure Firebase for Android Push Notifications
         run: |
           cp google-services.json android/app/google-services.json
-          sed -i "/dependencies {/a\\        classpath 'com.google.gms:google-services:4.4.2'" android/build.gradle
-          echo "apply plugin: 'com.google.gms.google-services'" >> android/app/build.gradle
+          sed -i "/plugins {/a\\    id 'com.google.gms.google-services' version '4.4.2' apply false" android/build.gradle
+          sed -i "/plugins {/a\\    id 'com.google.gms.google-services'" android/app/build.gradle
       - name: Generate native Android app icons
         run: |
           mkdir -p assets
