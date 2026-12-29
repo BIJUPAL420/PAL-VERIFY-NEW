@@ -3319,3 +3319,32 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     text-align:center!important;
   }
 }
+
+
+/* Center every role's form on mobile: Admin, Company, Supervisor and Verifier. */
+@media(max-width:600px){
+  .modal,
+  .modal.add-case-modal,
+  .modal.case-details-modal,
+  .modal.verifier-fill-form{
+    width:calc(100% - 24px)!important;
+    max-width:520px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    box-sizing:border-box!important;
+  }
+  .modal .form-grid,
+  .add-case-modal .form-grid,
+  .case-details-modal .form-grid,
+  .verifier-fill-form .form-grid{
+    width:100%!important;
+    max-width:100%!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    box-sizing:border-box!important;
+  }
+  .modal .panel-head,
+  .modal .case-details-heading{
+    text-align:center!important;
+  }
+}
