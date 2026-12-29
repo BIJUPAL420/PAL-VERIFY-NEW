@@ -3689,3 +3689,42 @@ td small,.user-row small,.attendance-row,.tiny{font-size:12px!important;line-hei
     min-height:46px!important;
   }
 }
+
+
+/* Supervisor review: clean borderless form, no field or section boxes. */
+.supervisor-review-fullscreen,
+.supervisor-review-fullscreen>.panel-head,
+.supervisor-review-fullscreen>.form-grid,
+.supervisor-review-fullscreen>.form-grid>div,
+.supervisor-review-fullscreen>.modal-actions{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+.supervisor-review-fullscreen>.form-grid>div{
+  padding:0!important;
+  margin:0!important;
+}
+.supervisor-review-fullscreen>.form-grid label{
+  background:transparent!important;
+  border:0!important;
+  padding:0!important;
+}
+.supervisor-review-fullscreen>.form-grid p{
+  background:transparent!important;
+  border:0!important;
+  padding:0!important;
+  margin:4px 0 12px!important;
+}
+.supervisor-review-fullscreen>.form-grid textarea,
+.supervisor-review-fullscreen>.form-grid select{
+  border:1px solid #dce6eb!important;
+  border-radius:7px!important;
+  box-shadow:none!important;
+  background:#fff!important;
+}
+.supervisor-review-fullscreen>.modal-actions{
+  border-top:0!important;
+}
