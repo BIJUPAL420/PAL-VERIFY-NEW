@@ -3874,3 +3874,56 @@ td small,.user-row small,.attendance-row,.tiny{font-size:12px!important;line-hei
   padding:0!important;
   background:#ffffff!important;
 }
+
+
+/* Supervisor: show the complete case first, then each verifier type in its own section. */
+.supervisor-review-modal .supervisor-case-type-sections,
+.supervisor-review-modal .supervisor-verifier-review-area{
+  width:100%!important;
+  max-width:1100px!important;
+  margin:18px auto 0!important;
+}
+.supervisor-review-modal .supervisor-case-type-sections .case-type-detail-card{
+  margin:18px 0 26px!important;
+  padding:0 0 20px!important;
+  border:0!important;
+  border-bottom:1px solid #e3ebef!important;
+  border-radius:0!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+.supervisor-review-modal .supervisor-case-type-sections .case-type-detail-heading,
+.supervisor-review-modal .supervisor-verifier-review-area>.case-details-plain-list{
+  margin:0 0 14px!important;
+}
+.supervisor-review-modal .supervisor-verifier-review-area>.case-details-plain-list h3{
+  margin:0 0 7px!important;
+  color:#17364b!important;
+  font-size:22px!important;
+  font-weight:850!important;
+}
+.supervisor-review-modal .supervisor-verifier-review-area .supervisor-type-review{
+  margin:22px 0 30px!important;
+  padding:0 0 22px!important;
+  border-bottom:1px solid #e3ebef!important;
+}
+.supervisor-review-modal .supervisor-verifier-review-area .supervisor-type-review .case-type-detail-heading{
+  margin-bottom:12px!important;
+}
+.supervisor-review-modal .supervisor-visit-photos{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+  margin:8px 0 14px!important;
+}
+.supervisor-review-modal .supervisor-visit-photos img{
+  display:block!important;
+  width:116px!important;
+  height:116px!important;
+  object-fit:cover!important;
+  border-radius:5px!important;
+  border:0!important;
+}
+.supervisor-review-modal .supervisor-verifier-section{
+  width:100%!important;
+}
