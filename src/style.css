@@ -2254,3 +2254,17 @@ button.primary,button.secondary,button.danger{
 .verifier-case-card-actions .verifier-location-action,.verifier-case-card-actions .verifier-location-missing{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:flex-start!important;flex:0 0 auto!important;min-height:38px!important;padding:6px 13px 6px 7px!important;font-size:12px!important;line-height:1.2!important;z-index:2!important;position:relative!important;}
 .verifier-case-card-actions .verifier-location-action .case-location-pin,.verifier-case-card-actions .verifier-location-missing .case-location-pin{display:grid!important;visibility:visible!important;opacity:1!important;width:28px!important;height:28px!important;flex:0 0 28px!important;}
 @media(max-width:560px){.verifier-case-card-actions .verifier-location-action,.verifier-case-card-actions .verifier-location-missing{flex-basis:100%!important;width:max-content!important;max-width:100%!important;min-height:40px!important;font-size:12px!important;}}
+
+
+/* Verification Cases — refreshed premium teal header */
+.main.page-verification-cases>header{
+  background:linear-gradient(115deg,#176b68 0%,#287f83 55%,#526b9b 100%)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  border-radius:14px!important;
+  box-shadow:0 7px 20px rgba(23,91,104,.18)!important;
+}
+.main.page-verification-cases>header h1,
+.main.page-verification-cases>header h2,
+.main.page-verification-cases>header .muted{
+  color:#ffffff!important;
+}
