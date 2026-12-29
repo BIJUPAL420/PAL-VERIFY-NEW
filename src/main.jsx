@@ -53,6 +53,9 @@ function App(){
  const [session,setSession]=useState(null),[profile,setProfile]=useState(null),[page,setPage]=useState(()=>{try{return localStorage.getItem('pal-verify-current-page')||sessionStorage.getItem('pal-verify-current-page')||'Dashboard'}catch{try{return sessionStorage.getItem('pal-verify-current-page')||'Dashboard'}catch{return 'Dashboard'}}}),[notifications,setNotifications]=useState([]),[showNotifications,setShowNotifications]=useState(false),[selectedCompanyId,setSelectedCompanyId]=useState(null),[cases,setCases]=useState([]),[users,setUsers]=useState([]),[loading,setLoading]=useState(false),[error,setError]=useState(''),[fieldReportMessage,setFieldReportMessage]=useState(''),[authMode,setAuthMode]=useState('login'),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[newPassword,setNewPassword]=useState(''),[recovery,setRecovery]=useState(false),[pendingConfirmation,setPendingConfirmation]=useState(false),[role,setRole]=useState('company'),[passcode,setPasscode]=useState(''),[query,setQuery]=useState(''),[dashboardStatusFilter,setDashboardStatusFilter]=useState('All'),[reportSearch,setReportSearch]=useState(''),[showForm,setShowForm]=useState(false),[assignTarget,setAssignTarget]=useState(null),[assignSupervisorTarget,setAssignSupervisorTarget]=useState(null),[selectedSupervisorId,setSelectedSupervisorId]=useState(''),[selectedVerifierId,setSelectedVerifierId]=useState(''),[showUserForm,setShowUserForm]=useState(false),[selectedReportCase,setSelectedReportCase]=useState(null),[selectedCaseDetails,setSelectedCaseDetails]=useState(null),[selectedCasePhotoUrls,setSelectedCasePhotoUrls]=useState([]),[reportFields,setReportFields]=useState({}),[reportRemarks,setReportRemarks]=useState(''),[reportPhotos,setReportPhotos]=useState([]),[fieldReports,setFieldReports]=useState([]),[caseReturnReasons,setCaseReturnReasons]=useState({}),[selectedViewReport,setSelectedViewReport]=useState(null),[finalStatus,setFinalStatus]=useState(''),[supervisorRemarks,setSupervisorRemarks]=useState(''),[userForm,setUserForm]=useState({full_name:'',email:'',password:'',role:'verifier',company_code:''}),[mobile,setMobile]=useState(false),[returningCase,setReturningCase]=useState(null),[returnReasonDraft,setReturnReasonDraft]=useState(''),[showProfileForm,setShowProfileForm]=useState(false),[profileForm,setProfileForm]=useState({full_name:'',company_name:'',company_email:'',company_phone:''}),[employeeIdDraft,setEmployeeIdDraft]=useState({}),[editingEmployeeId,setEditingEmployeeId]=useState(null),[editingProfileUser,setEditingProfileUser]=useState(null),[adminProfileForm,setAdminProfileForm]=useState({full_name:'',company_name:'',designation:'',employee_id:'',user_id:'',address:'',phone:''}),[adminEmployeePhoto,setAdminEmployeePhoto]=useState(null),[adminEmployeePhotoPreview,setAdminEmployeePhotoPreview]=useState('');
  const [profilePhotoUrl,setProfilePhotoUrl]=useState('');
  const [savedReportSections,setSavedReportSections]=useState({});
+ const [reportSectionPhotos,setReportSectionPhotos]=useState({});
+ const [reportSectionRemarks,setReportSectionRemarks]=useState({});
+ const [savedReportSectionData,setSavedReportSectionData]=useState({});
  const previousCasesRef=useRef(null);
  const previousReturnsRef=useRef(null);
  const previousReportsRef=useRef(null);
@@ -241,11 +244,11 @@ function App(){
   if(startError){setError('Could not start examination: '+startError.message);return}
   setCases(prev=>prev.map(row=>row.id===c.id?{...row,status:startStatus||'In Progress'}:row));
   const activeCase={...c,status:startStatus||'In Progress'};
-  setFieldReportMessage('');setSelectedReportCase(activeCase);setSelectedCasePhotoUrls([]);setEmployeePhotoUrl('');setReportFields({});setReportRemarks('');setReportPhotos([]);setSavedReportSections({});
+  setFieldReportMessage('');setSelectedReportCase(activeCase);setSelectedCasePhotoUrls([]);setEmployeePhotoUrl('');setReportFields({});setReportRemarks('');setReportPhotos([]);setSavedReportSections({});setReportSectionPhotos({});setReportSectionRemarks({});setSavedReportSectionData({});
   const draftResult=await db.from('field_report_drafts').select('section_key,findings').eq('case_id',c.id).eq('verifier_id',session.user.id);
   if(draftResult.error){setError('Could not load saved verification sections: '+draftResult.error.message);return;}
-  const restoredFields={};const restoredSections={};(draftResult.data||[]).forEach(d=>{Object.assign(restoredFields,d.findings||{});restoredSections[d.section_key]=true;});
-  setReportFields(restoredFields);setSavedReportSections(restoredSections);
+  const restoredFields={};const restoredSections={};const restoredSectionData={};(draftResult.data||[]).forEach(d=>{const findings=d.findings||{};Object.assign(restoredFields,Object.fromEntries(Object.entries(findings).filter(([key])=>!key.startsWith('_'))));restoredSections[d.section_key]=true;restoredSectionData[d.section_key]={photoPaths:Array.isArray(findings._visit_photo_paths)?findings._visit_photo_paths:[],remarks:findings._remarks||''};});
+  setReportFields(restoredFields);setSavedReportSections(restoredSections);setSavedReportSectionData(restoredSectionData);setReportSectionRemarks(Object.fromEntries(Object.entries(restoredSectionData).map(([key,value])=>[key,value.remarks])));
   if(c.employee_photo_path){const{data,error}=await db.storage.from('case-photos').createSignedUrl(c.employee_photo_path,3600);if(!error)setEmployeePhotoUrl(data?.signedUrl||'')}
   const paths=c.case_photo_paths||[];
   if(paths.length){const{data,error}=await db.storage.from('case-photos').createSignedUrls(paths,3600);if(!error)setSelectedCasePhotoUrls((data||[]).map(x=>x.signedUrl).filter(Boolean));else console.error('Case photo load error:',error)}
@@ -284,10 +287,23 @@ function App(){
   if(missing.length){setFieldReportMessage('Please complete all required fields in '+type+' before saving.');return;}
   setLoading(true);setFieldReportMessage('Saving '+type+'...');
   try{
-   const{error}=await db.from('field_report_drafts').upsert({case_id:selectedReportCase.id,verifier_id:session.user.id,section_key:sectionKey,findings:sectionFields,updated_at:new Date().toISOString()},{onConflict:'case_id,verifier_id,section_key'});
+   const photoPaths=[];
+   const files=reportSectionPhotos[sectionKey]||[];
+   for(let i=0;i<files.length;i++){
+    const file=files[i];if(!file.type.startsWith('image/'))throw new Error('Please select image files only.');
+    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+    const path=session.user.id+'/'+selectedReportCase.id+'/'+sectionKey+'/'+Date.now()+'-'+i+'-'+safeName;
+    const uploaded=await db.storage.from('field-report-photos').upload(path,file,{cacheControl:'3600',upsert:false});
+    if(uploaded.error)throw uploaded.error;photoPaths.push(path);
+   }
+   const previous=savedReportSectionData[sectionKey]||{};
+   const findings={...sectionFields,_visit_photo_paths:[...(previous.photoPaths||[]),...photoPaths],_remarks:reportSectionRemarks[sectionKey]||''};
+   const{error}=await db.from('field_report_drafts').upsert({case_id:selectedReportCase.id,verifier_id:session.user.id,section_key:sectionKey,findings,updated_at:new Date().toISOString()},{onConflict:'case_id,verifier_id,section_key'});
    if(error)throw error;
+   setSavedReportSectionData(prev=>({...prev,[sectionKey]:{photoPaths:findings._visit_photo_paths,remarks:findings._remarks}}));
+   setReportSectionPhotos(prev=>({...prev,[sectionKey]:[]}));
    setSavedReportSections(prev=>({...prev,[sectionKey]:true}));
-   setFieldReportMessage(type+' saved successfully. You can save another section, then Final Submit.');
+   setFieldReportMessage(type+' saved successfully.');
   }catch(err){setFieldReportMessage('Could not save '+type+': '+(err?.message||String(err)));}
   finally{setLoading(false)}
  }
@@ -305,6 +321,13 @@ function App(){
   ]);
   try{
    const photoPaths=[];
+   const sectionRemarks=[];
+   for(const type of requiredTypes){
+    const key=type.toLowerCase().replace(/[^a-z0-9]+/g,'_');
+    const data=savedReportSectionData[key]||{};
+    photoPaths.push(...(data.photoPaths||[]));
+    if(data.remarks?.trim())sectionRemarks.push(type+': '+data.remarks.trim());
+   }
    for(let i=0;i<reportPhotos.length;i++){
     const file=reportPhotos[i];
     if(!file.type.startsWith('image/'))throw new Error('Please select image files only.');
@@ -319,7 +342,7 @@ function App(){
     case_id:selectedReportCase.id,
     verifier_id:session.user.id,
     findings:reportFields,
-    remarks:reportRemarks,
+    remarks:[...sectionRemarks,reportRemarks.trim()].filter(Boolean).join('\n\n'),
     photo_paths:photoPaths
    }).select('*').single(),'Saving report');
    if(saved.error)throw saved.error;
@@ -334,7 +357,7 @@ function App(){
    const{error:draftDeleteError}=await db.from('field_report_drafts').delete().eq('case_id',selectedReportCase.id).eq('verifier_id',session.user.id);
    if(draftDeleteError)console.warn('Submitted report but draft cleanup failed:',draftDeleteError.message);
    await sendAndroidPush('report_submitted',selectedReportCase.id);
-    setSelectedReportCase(null);setReportFields({});setReportRemarks('');setReportPhotos([]);setSavedReportSections({});
+    setSelectedReportCase(null);setReportFields({});setReportRemarks('');setReportPhotos([]);setSavedReportSections({});setReportSectionPhotos({});setReportSectionRemarks({});setSavedReportSectionData({});
    setFieldReportMessage('');
    setError('Field verification report saved successfully. Status: Examin Complete. Waiting for Supervisor review.');
    await loadData();
@@ -754,6 +777,8 @@ function App(){
   </div>
   <div className="full" style={{marginTop:14}}><h4>FILL FORM</h4></div>
   {getVerificationFields(type).map(([fieldKey,label])=>{const key=prefix+fieldKey;return <div className="full" key={key}><label>{label} ({type})</label>{key.endsWith('_document_verification_mark')?<select required value={reportFields[key]||''} onChange={e=>{setReportFields(prev=>({...prev,[key]:e.target.value}));setSavedReportSections(prev=>({...prev,[sectionKey]:false}));}}><option value="">Select report mark</option><option>Verified</option><option>Not Verified</option><option>Unable to Verify</option></select>:<input required={fieldKey!=='phone_number'} type={fieldKey==='phone_number'?'tel':'text'} inputMode={fieldKey==='phone_number'?'numeric':undefined} maxLength={fieldKey==='phone_number'?10:undefined} pattern={fieldKey==='phone_number'?'[6-9][0-9]{9}':undefined} value={reportFields[key]||''} onChange={e=>{setReportFields(prev=>({...prev,[key]:fieldKey==='phone_number'?e.target.value.replace(/\\D/g,'').slice(0,10):e.target.value}));setSavedReportSections(prev=>({...prev,[sectionKey]:false}));}} placeholder={label}/>}</div>})}
+  <div className="full"><label>Visit Photo Upload · {type}</label><input type="file" accept="image/*" multiple onChange={e=>{setReportSectionPhotos(prev=>({...prev,[sectionKey]:Array.from(e.target.files||[])}));setSavedReportSections(prev=>({...prev,[sectionKey]:false}));}}/><small className="muted">Take photos with camera or select from Gallery.</small>{(reportSectionPhotos[sectionKey]||[]).length>0&&<p className="muted">{reportSectionPhotos[sectionKey].length} photo(s) selected.</p>}{(savedReportSectionData[sectionKey]?.photoPaths||[]).length>0&&<p className="muted">{savedReportSectionData[sectionKey].photoPaths.length} photo(s) saved.</p>}</div>
+  <div className="full"><label>Remarks / Field Findings · {type}</label><textarea value={reportSectionRemarks[sectionKey]||''} onChange={e=>{setReportSectionRemarks(prev=>({...prev,[sectionKey]:e.target.value}));setSavedReportSections(prev=>({...prev,[sectionKey]:false}));}} placeholder={'Write '+type+' visit remarks'}/></div>
   <div className="verifier-section-save-row"><button type="button" className="verifier-section-save-button" disabled={loading} onClick={()=>saveReportSection(type)}>{loading?'Saving...':'✓ Save'}</button></div>
  </section>;
 })}
