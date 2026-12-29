@@ -465,6 +465,13 @@ function App(){
   if(reports.some(r=>!r.reviewed_at||!String(r.final_status||'').trim())){setError('PDF is available only after Supervisor Review is completed for every report.');return}
   setLoading(true);setError('');
   try{
+   // Company accounts cannot read verifier profiles directly; use a company-scoped RPC.
+   let reportStaff=[...users];
+   if(profile?.role==='company'){
+    const{data:staffRows,error:staffError}=await db.rpc('get_company_report_verifiers');
+    if(staffError)throw new Error('Verifier names could not be loaded: '+staffError.message);
+    reportStaff=[...reportStaff,...(staffRows||[])];
+   }
    const pdf=new jsPDF({unit:'mm',format:'a4'});
    const pageW=210,pageH=297,left=12,right=12,contentW=pageW-left-right,gap=5,colW=(contentW-gap)/2;
    let y=12;
@@ -556,8 +563,9 @@ function App(){
    pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.text(new Date().toLocaleDateString(),pageW-right-4,y+23,{align:'right'});
    y+=39;
    drawGrid([['CUSTOMER NAME',customerName],['TOTAL FIELD REPORTS',reports.length],['REPORT TYPE',onlyReportId?'INDIVIDUAL CASE':'CUSTOMER SUMMARY'],['GENERATED ON',new Date().toLocaleString()]]);
+   const photosAtEnd=[];
    for(let index=0;index<reports.length;index++){
-    const r=reports[index],c=cases.find(x=>x.id===r.case_id)||{},v=users.find(x=>x.id===r.verifier_id)||{};
+    const r=reports[index],c=cases.find(x=>x.id===r.case_id)||{},v=reportStaff.find(x=>x.id===r.verifier_id)||{};
     if(index>0){pdf.addPage();pageHeader('FIELD REPORT '+(index+1))}
     section('01. Case Details');
     drawGrid([
@@ -573,39 +581,9 @@ function App(){
     section('03. Verifier Remarks');
     drawGrid([['FIELD REMARKS',r.remarks||'—']]);
     const paths=Array.isArray(r.photo_paths)?r.photo_paths:[];
-    if(paths.length){
-     section('04. Visit Photos');
-     // Keep the original two-column layout and make each photo substantially larger.
-     const photoGap=4,photoW=(pageW-left-right-photoGap)/2,photoH=85;
-     for(let photoIndex=0;photoIndex<paths.length;photoIndex+=2){
-      ensureSpace(photoH+8);
-      const rowPaths=paths.slice(photoIndex,photoIndex+2);
-      for(let column=0;column<rowPaths.length;column++){
-       const currentIndex=photoIndex+column;
-       const x=left+column*(photoW+photoGap);
-       const cardY=y,cardH=photoH+8;
-       pdf.setFillColor(...pale);pdf.setDrawColor(...line);pdf.roundedRect(x,cardY,photoW,cardH,1.5,1.5,'FD');
-       pdf.setTextColor(...ink);pdf.setFont('helvetica','bold');pdf.setFontSize(8);
-       pdf.text('VISIT PHOTO '+(currentIndex+1),x+3,cardY+5);
-       try{
-        const dataUrl=await imageToDataUrl(rowPaths[column]);
-        const props=pdf.getImageProperties(dataUrl);
-        const maxW=photoW-8,maxH=photoH-8;
-        const scale=Math.min(maxW/props.width,maxH/props.height);
-        const imageW=props.width*scale,imageH=props.height*scale;
-        const imageX=x+(photoW-imageW)/2,imageY=cardY+9+(maxH-imageH)/2;
-        pdf.addImage(dataUrl,'JPEG',imageX,imageY,imageW,imageH,undefined,'FAST');
-       }catch(photoError){
-        console.error('PDF visit photo error:',photoError);
-        pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(7);
-        pdf.text('Photo could not be loaded',x+3,cardY+20,{maxWidth:photoW-6});
-       }
-      }
-      y+=photoH+10;
-     }
-    }
+    if(paths.length)photosAtEnd.push({caseNumber:c.case_number||r.case_id,customerName:c.customer_name||customerName,paths});
     section('05. Supervisor Review');
-    const reviewer=users.find(x=>x.id===r.reviewed_by)||{};
+    const reviewer=reportStaff.find(x=>x.id===r.reviewed_by)||{};
     drawGrid([
      ['SUPERVISOR REMARK',r.supervisor_remarks||'Not reviewed yet'],
      ['FINAL STATUS',r.final_status||'Pending Supervisor Review'],
@@ -614,6 +592,32 @@ function App(){
     ]);
     section('06. Final Report Summary');
     drawGrid([['REPORT SUBMITTED',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—'],['VERIFIER REMARKS',r.remarks||'—'],['SUPERVISOR REVIEW STATUS',r.reviewed_at||r.final_status?'Reviewed':'Awaiting Review']]);
+   }
+   // Put every visit photo after all report text, one large photo on each page.
+   let photoNumber=0;
+   for(const group of photosAtEnd){
+    for(const path of group.paths){
+     photoNumber++;
+     pdf.addPage();pageHeader('VISIT PHOTO '+photoNumber);
+     pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(8);
+     pdf.text('CASE: '+String(group.caseNumber),left,y);
+     pdf.text('CUSTOMER: '+String(group.customerName),left,y+6);
+     const boxY=y+12,boxH=pageH-16-boxY;
+     pdf.setFillColor(...pale);pdf.setDrawColor(...line);pdf.roundedRect(left,boxY,contentW,boxH,2,2,'FD');
+     try{
+      const dataUrl=await imageToDataUrl(path);
+      const props=pdf.getImageProperties(dataUrl);
+      const maxW=contentW-12,maxH=boxH-18;
+      const scale=Math.min(maxW/props.width,maxH/props.height);
+      const imageW=props.width*scale,imageH=props.height*scale;
+      const imageX=left+(contentW-imageW)/2,imageY=boxY+9+(boxH-18-imageH)/2;
+      pdf.addImage(dataUrl,'JPEG',imageX,imageY,imageW,imageH,undefined,'FAST');
+     }catch(photoError){
+      console.error('PDF visit photo error:',photoError);
+      pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(9);
+      pdf.text('Photo could not be loaded',left+8,boxY+18);
+     }
+    }
    }
    const pageCount=pdf.getNumberOfPages();
    for(let p=1;p<=pageCount;p++){
