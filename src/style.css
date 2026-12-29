@@ -2286,3 +2286,10 @@ button.primary,button.secondary,button.danger{
 .dashboard-case-side .verifier-dashboard-map .case-location-pin{width:20px;height:20px;border-radius:6px;background:linear-gradient(145deg,#28a77e,#3986ae);box-shadow:none}
 .dashboard-case-side .verifier-dashboard-map .case-location-pin svg{width:13px;height:13px}
 @media(max-width:600px){.dashboard-case-side .verifier-dashboard-map{min-height:27px;padding:3px 7px;font-size:9px;gap:4px}.dashboard-case-side .verifier-dashboard-map .case-location-pin{width:18px;height:18px}}
+
+
+/* Android/mobile safe area: keep dashboard controls below the phone status bar */
+@media(max-width:900px){
+  .app,.auth{padding-top:max(env(safe-area-inset-top, 0px),28px)!important;}
+  .main{scroll-padding-top:32px;}
+}
