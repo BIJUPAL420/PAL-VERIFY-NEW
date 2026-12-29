@@ -178,10 +178,11 @@ function App(){
   if(c?.case_photo_paths?.length){const{data,error}=await db.storage.from('case-photos').createSignedUrls(c.case_photo_paths,3600);if(!error)setCasePhotoUrls((data||[]).map(x=>x.signedUrl).filter(Boolean))}
   setShowForm(true);
  }
+ async function sendAndroidPush(event,caseId){try{const{data,error}=await db.functions.invoke('send-push-notification',{body:{event,case_id:caseId}});if(error)console.warn('PAL VERIFY push notification could not be sent:',error.message);else if(data?.error)console.warn('PAL VERIFY push notification:',data.error)}catch(err){console.warn('PAL VERIFY push notification failed:',err)}}
  function openSupervisorAssignment(c){setError('');setAssignSupervisorTarget(c);setSelectedSupervisorId(c.supervisor_id||'')}
- async function saveSupervisorAssignment(){if(!assignSupervisorTarget)return;if(!selectedSupervisorId){setError('Please select a Supervisor.');return}setLoading(true);setError('');try{const supervisor=users.find(u=>u.id===selectedSupervisorId&&u.role==='supervisor');if(!supervisor)throw new Error('Please select a valid Supervisor. Refresh and try again.');const{data,error}=await db.from('cases').update({supervisor_id:selectedSupervisorId,verifier_id:null}).eq('id',assignSupervisorTarget.id).select('id,supervisor_id').single();if(error)throw error;if(!data)throw new Error('Supervisor assignment was not confirmed.');setAssignSupervisorTarget(null);setSelectedSupervisorId('');await loadData()}catch(err){setError('Could not assign Supervisor: '+(err?.message||String(err)))}finally{setLoading(false)}}
+ async function saveSupervisorAssignment(){if(!assignSupervisorTarget)return;if(!selectedSupervisorId){setError('Please select a Supervisor.');return}setLoading(true);setError('');try{const supervisor=users.find(u=>u.id===selectedSupervisorId&&u.role==='supervisor');if(!supervisor)throw new Error('Please select a valid Supervisor. Refresh and try again.');const{data,error}=await db.from('cases').update({supervisor_id:selectedSupervisorId,verifier_id:null}).eq('id',assignSupervisorTarget.id).select('id,supervisor_id').single();if(error)throw error;if(!data)throw new Error('Supervisor assignment was not confirmed.');await sendAndroidPush('case_assigned_supervisor',assignSupervisorTarget.id);setAssignSupervisorTarget(null);setSelectedSupervisorId('');await loadData()}catch(err){setError('Could not assign Supervisor: '+(err?.message||String(err)))}finally{setLoading(false)}}
  function openVerifierAssignment(c){setError('');setAssignTarget(c);setSelectedVerifierId(c.verifier_id||'')}
- async function saveVerifierAssignment(){if(!assignTarget)return;if(!selectedVerifierId){setError('Please select a Verifier.');return}setLoading(true);setError('');try{const verifier=users.find(u=>u.id===selectedVerifierId&&u.role==='verifier');if(!verifier)throw new Error('This Verifier is not in your company list. Refresh and try again.');const{data,error}=await db.from('cases').update({verifier_id:selectedVerifierId}).eq('id',assignTarget.id).eq('supervisor_id',session.user.id).select('id,verifier_id').single();if(error)throw error;if(!data)throw new Error('Case assignment was not confirmed.');setAssignTarget(null);setSelectedVerifierId('');await loadData()}catch(err){setError('Could not assign Verifier: '+(err?.message||String(err)))}finally{setLoading(false)}}
+ async function saveVerifierAssignment(){if(!assignTarget)return;if(!selectedVerifierId){setError('Please select a Verifier.');return}setLoading(true);setError('');try{const verifier=users.find(u=>u.id===selectedVerifierId&&u.role==='verifier');if(!verifier)throw new Error('This Verifier is not in your company list. Refresh and try again.');const{data,error}=await db.from('cases').update({verifier_id:selectedVerifierId}).eq('id',assignTarget.id).eq('supervisor_id',session.user.id).select('id,verifier_id').single();if(error)throw error;if(!data)throw new Error('Case assignment was not confirmed.');await sendAndroidPush('case_assigned_verifier',assignTarget.id);setAssignTarget(null);setSelectedVerifierId('');await loadData()}catch(err){setError('Could not assign Verifier: '+(err?.message||String(err)))}finally{setLoading(false)}}
  async function removeCase(id){
   if(String(profile?.role||'').toLowerCase()!=='admin'){setError('Only Admin can delete a case.');return}
   if(!confirm('Delete this case, its Field Reports, review details and all related photos? This cannot be undone.'))return;
@@ -213,6 +214,7 @@ function App(){
    const{data,error}=await db.rpc('return_case_to_supervisor',{p_case_id:returningCase.id,p_reason:returnReasonDraft.trim()});
    if(error)throw error;
    if(data?.success===false)throw new Error(data.message||'Return was not confirmed.');
+   await sendAndroidPush('case_returned',returningCase.id);
    setReturningCase(null);setReturnReasonDraft('');
    await loadData();
    setError('Case returned to Supervisor successfully.');
@@ -299,7 +301,8 @@ function App(){
    const confirmed=await waitOrTimeout(db.from('cases').select('id,status').eq('id',selectedReportCase.id).maybeSingle(),'Verifying case status');
    if(confirmed.error)throw new Error('Report is saved (Report ID: '+(saved.data.id||saved.data.report_id)+'), but case status could not be verified: '+confirmed.error.message);
    if(!confirmed.data?.id||confirmed.data.status!=='Examin Complete')throw new Error('Report is saved (Report ID: '+(saved.data.id||saved.data.report_id)+'), but the case status is still '+(confirmed.data?.status||'not accessible')+'. Please ask Admin to check the case assignment and update permission.');
-   setSelectedReportCase(null);setReportFields({});setReportRemarks('');setReportPhotos([]);
+   await sendAndroidPush('report_submitted',selectedReportCase.id);
+    setSelectedReportCase(null);setReportFields({});setReportRemarks('');setReportPhotos([]);
    setFieldReportMessage('');
    setError('Field verification report saved successfully. Status: Examin Complete. Waiting for Supervisor review.');
    await loadData();
@@ -323,7 +326,8 @@ function App(){
   if(error){setError('Could not save Supervisor review: '+error.message);setLoading(false);return}
   const{error:caseStatusError}=await db.from('cases').update({status:'Completed'}).eq('id',selectedViewReport.case_id);
   if(caseStatusError){setError('Review saved, but Case Status could not be changed to Completed: '+caseStatusError.message);setLoading(false);await loadFieldReports();return}
-  setError('Review Complete. Case Status is now Completed.');
+  await sendAndroidPush('final_status',selectedViewReport.case_id);
+   setError('Review Complete. Case Status is now Completed.');
   setSelectedViewReport(null);setFinalStatus('');setSupervisorRemarks('');
   await loadFieldReports();await loadData();setLoading(false);
  }
