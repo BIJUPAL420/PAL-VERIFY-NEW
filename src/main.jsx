@@ -634,6 +634,7 @@ function VerificationCaseCards({rows,role,users=[],onView,onAssign,onAssignSuper
    {r==='supervisor'?<div className="verification-case-card-meta"><b>Verifier:</b> {verifier?.full_name||verifier?.email||'Not assigned'}</div>:<div className="verification-case-card-meta"><b>Supervisor:</b> {supervisor?.full_name||supervisor?.email||'Not assigned'}</div>}
    <div className="verification-case-card-meta"><b>Created:</b> {c.created_at?new Date(c.created_at).toLocaleDateString():'—'}</div>
    <div className="verification-case-card-actions">
+    {r==='verifier'&&<a className="case-location-link verifier-location-action" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(getCaseAddress(c)||[c.customer_name||c.employee_name,c.phone].filter(Boolean).join(' '))} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()} title="Open customer location in Google Maps"><span className="case-location-pin"><MapPin size={17}/></span><span>Open Map</span></a>}
     <button type="button" className="secondary" onClick={()=>onView(c)}>{r==='verifier'?'Open Case':'View Details'}</button>
     {r==='admin'&&<button type="button" onClick={()=>onAssignSupervisor?.(c)}>{c.supervisor_id?'Reassign Supervisor':'Assign Supervisor'}</button>}
     {r==='company'&&!c.supervisor_id&&<button type="button" onClick={()=>onAssignSupervisor?.(c)}>Assign Supervisor</button>}
