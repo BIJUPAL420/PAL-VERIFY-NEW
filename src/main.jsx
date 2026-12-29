@@ -484,7 +484,7 @@ function App(){
    const pageHeader=(subtitle)=>{
     pdf.setFillColor(8,22,43);pdf.rect(0,0,pageW,29,'F');
     pdf.setFillColor(...teal);pdf.rect(pageW-42,0,42,1.2,'F');
-    pdf.setFillColor(255,255,255);pdf.setGState?.(new pdf.GState({opacity:0.06}));pdf.circle(pageW-8,7,19,'F');pdf.setGState?.(new pdf.GState({opacity:1}));
+    pdf.setFillColor(22,49,78);pdf.circle(pageW-8,7,19,'F');
     pdf.setFillColor(...gold);pdf.rect(0,0,4,29,'F');
     pdf.setFillColor(...teal);pdf.circle(left+6,14,7,'F');
     pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.text('PV',left+6,16.5,{align:'center'});
