@@ -659,46 +659,69 @@ function App(){
     const types=(Array.isArray(c.verification_types)&&c.verification_types.length?c.verification_types:[c.type||'Verification']).filter(Boolean);
     const allPaths=Array.isArray(r.photo_paths)?r.photo_paths:[];
     const findings=r.findings&&typeof r.findings==='object'?r.findings:{};
+    const typeDecisions=[];
     for(let typeIndex=0;typeIndex<types.length;typeIndex++){
      const type=types[typeIndex];
      const key=String(type).toLowerCase().replace(/[^a-z0-9]+/g,'_');
+     const review=findings._supervisor_reviews?.[key]||{};
      const mappedPaths=Array.isArray(findings[key+'_visit_photo_paths'])?findings[key+'_visit_photo_paths']:[];
      const paths=mappedPaths.length?mappedPaths:allPaths.filter(path=>String(path).includes('/'+key+'/'));
      const sectionPhotos=paths.length?paths:(typeIndex===0&&!allPaths.some(path=>types.some(t=>String(path).includes('/'+String(t).toLowerCase().replace(/[^a-z0-9]+/g,'_')+'/')))?allPaths:[]);
-     section(''+type);
-     const supervisorText=String(r.supervisor_remarks||'').trim();
-     const decision=String(r.final_status||'').trim();
-     const note=supervisorText||'No supervisor remark added.';
-     const leftW=contentW*0.52,photoX=left+leftW+5,photoW=contentW-leftW-5;
-     const photoH=45;
-     const noteLines=pdf.splitTextToSize(note,leftW-5);
-     const blockH=Math.max(22,Math.min(60,Math.max(noteLines.length*4.5+18,sectionPhotos.length?photoH:0)));
-     ensureSpace(blockH+7);
+     const supervisorText=String(review.remark||'').trim();
+     const decision=String(review.decision||'').trim();
+     if(decision)typeDecisions.push(decision);
+     section(String(type));
+     // Supervisor remark follows the verification type heading.
      pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...muted);
-     pdf.text('SUPERVISOR REMARK',left,y+4);
+     pdf.text('SUPERVISOR REMARKS',left,y+4);
      pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(...ink);
-     pdf.text(noteLines,left,y+10);
-     if(decision){
-      pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.setTextColor(...teal);
-      pdf.text('Supervisor Decision: '+decision,left,y+Math.min(blockH-2,14+noteLines.length*4.5));
-     }
+     const remarkLines=pdf.splitTextToSize(supervisorText||'No supervisor remark added.',contentW-5);
+     const remarkHeight=Math.max(9,remarkLines.length*4.5+5);
+     ensureSpace(remarkHeight+7);
+     pdf.text(remarkLines,left,y+10);
+     y+=remarkHeight+3;
+     // All visit photos for this verification type, arranged three across.
+     pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...muted);
+     pdf.text('VISIT PHOTOS',left,y+4);y+=8;
      if(sectionPhotos.length){
-      const photoPath=sectionPhotos[0];
-      try{
-       const dataUrl=await imageToDataUrl(photoPath);
-       const props=pdf.getImageProperties(dataUrl);
-       const scale=Math.min((photoW-2)/props.width,(photoH-2)/props.height);
-       const w=props.width*scale,h=props.height*scale;
-       pdf.addImage(dataUrl,'JPEG',photoX+(photoW-w)/2,y+(photoH-h)/2,w,h);
-       pdf.setFont('helvetica','normal');pdf.setFontSize(6.5);pdf.setTextColor(...muted);
-       pdf.text(sectionPhotos.length>1?'Visit Photo (1 of '+sectionPhotos.length+')':'Visit Photo',photoX,y+photoH+4);
-      }catch(photoError){
-       pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(...muted);
-       pdf.text('Photo unavailable',photoX,y+8);
+      for(let photoIndex=0;photoIndex<sectionPhotos.length;photoIndex++){
+       const col=photoIndex%3;
+       if(col===0)ensureSpace(34);
+       const photoX=left+col*(contentW/3),photoW=contentW/3-4,photoH=25;
+       try{
+        const dataUrl=await imageToDataUrl(sectionPhotos[photoIndex]);
+        const props=pdf.getImageProperties(dataUrl);
+        const scale=Math.min((photoW-2)/props.width,(photoH-2)/props.height);
+        const w=props.width*scale,h=props.height*scale;
+        pdf.addImage(dataUrl,'JPEG',photoX+(photoW-w)/2,y+(photoH-h)/2,w,h);
+       }catch(photoError){
+        pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(...muted);
+        pdf.text('Photo unavailable',photoX+2,y+10);
+       }
+       if(col===2||photoIndex===sectionPhotos.length-1)y+=30;
       }
+     }else{
+      pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...muted);
+      pdf.text('No visit photo uploaded.',left,y+3);y+=9;
      }
-     y+=blockH+7;
+     // Each verification type's decision is shown after its photos.
+     ensureSpace(16);
+     pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...muted);
+     pdf.text('DECISION',left,y+4);
+     pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(...teal);
+     pdf.text(decision||'Not recorded',left+28,y+4);
+     y+=12;
     }
+    // Overall decision appears once, after every verification type has been reviewed.
+    ensureSpace(22);
+    const uniqueDecisions=[...new Set(typeDecisions.map(value=>value.toLowerCase()))];
+    const finalDecision=uniqueDecisions.length===1?typeDecisions[0]:(uniqueDecisions.length>1?'Mixed':String(r.final_status||'Not recorded'));
+    pdf.setFillColor(...navy);pdf.roundedRect(left,y,contentW,15,2,2,'F');
+    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(9);
+    pdf.text('FINAL DECISION',left+5,y+9);
+    pdf.setTextColor(...gold);pdf.setFontSize(11);
+    pdf.text(finalDecision.toUpperCase(),pageW-right-5,y+9,{align:'right'});
+    y+=22;
    }
    const safeCustomerName=String(customerName||'Customer').trim().replace(/[^a-z0-9-_]+/gi,'-').replace(/^-+|-+$/g,'')||'Customer';
    const fileName='PAL-VERIFY-'+safeCustomerName+(onlyReportId?'-Field-Report':'-Final-Reports')+'.pdf';
