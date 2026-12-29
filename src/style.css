@@ -2575,3 +2575,73 @@ input,select,textarea{border-radius:9px}
  .case-details-modal .case-type-detail-card .case-requested-fields>.full,
  .verifier-report-section .case-requested-fields>.full{grid-column:1/-1!important}
 }
+
+
+/* Case details: slightly larger readable text and simple photo thumbnails. */
+.case-details-plain-list{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:9px!important;
+}
+.case-details-plain-list>p{
+  margin:0!important;
+  padding:0!important;
+  color:#263640!important;
+  font-size:16px!important;
+  line-height:1.65!important;
+  font-weight:500!important;
+  overflow-wrap:anywhere!important;
+}
+.case-details-plain-list>p strong{
+  color:#263f53!important;
+  font-size:16px!important;
+  font-weight:750!important;
+}
+.case-details-plain-section .case-type-photos{
+  margin-top:7px!important;
+  padding:0!important;
+  border:0!important;
+}
+.case-details-plain-section .case-type-photos>strong{
+  display:block!important;
+  margin-bottom:8px!important;
+  color:#263f53!important;
+  font-size:16px!important;
+  font-weight:750!important;
+}
+.case-details-plain-section .photo-grid{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:flex-start!important;
+  gap:8px!important;
+}
+.case-details-plain-section .photo-grid a{
+  display:block!important;
+  width:104px!important;
+  min-height:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:5px!important;
+  background:transparent!important;
+  overflow:hidden!important;
+}
+.case-details-plain-section .photo-grid img{
+  display:block!important;
+  width:104px!important;
+  height:82px!important;
+  max-height:82px!important;
+  object-fit:cover!important;
+  border:0!important;
+  border-radius:5px!important;
+}
+@media(max-width:560px){
+ .case-details-plain-list{gap:8px!important}
+ .case-details-plain-list>p,.case-details-plain-list>p strong,
+ .case-details-plain-section .case-type-photos>strong{
+   font-size:16px!important;
+ }
+ .case-details-plain-section .photo-grid{gap:7px!important}
+ .case-details-plain-section .photo-grid a,
+ .case-details-plain-section .photo-grid img{width:96px!important}
+ .case-details-plain-section .photo-grid img{height:76px!important;max-height:76px!important}
+}
