@@ -671,7 +671,34 @@ function App(){
      const decision=String(review.decision||'').trim();
      if(decision)typeDecisions.push(decision);
      section(String(type));
-     // Supervisor remark follows the verification type heading.
+     // Print every verifier-entered field for this verification type before review details.
+     const fieldPrefix=key+'_';
+     const knownFields=getVerificationFields(type).map(([field,label])=>({
+      key:fieldPrefix+field,
+      label:type==='Business Verification'&&field==='address_pincode'?'Business Address & PIN Code':label
+     }));
+     const usedFieldKeys=new Set();
+     const detailRows=[];
+     knownFields.forEach(item=>{
+      usedFieldKeys.add(item.key);
+      const value=findings[item.key];
+      if(value!==undefined&&value!==null&&String(value).trim()!=='')detailRows.push([item.label,value]);
+     });
+     Object.entries(findings).forEach(([field,value])=>{
+      if(field.startsWith(fieldPrefix)&&!field.endsWith('_visit_photo_paths')&&!field.endsWith('_section_remarks')&&!usedFieldKeys.has(field)&&value!==undefined&&value!==null&&String(value).trim()!==''){
+       const label=field.slice(fieldPrefix.length).replace(/_/g,' ').replace(/\\b\\w/g,ch=>ch.toUpperCase());
+       detailRows.push([type==='Business Verification'&&field===fieldPrefix+'business_address'?'Business Address':label,value]);
+      }
+     });
+     if(detailRows.length){
+      pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...muted);
+      pdf.text(type==='Business Verification'?'BUSINESS DETAILS':'VERIFICATION DETAILS',left,y+4);y+=7;
+      drawGrid(detailRows);
+     }else{
+      pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...muted);
+      pdf.text('No saved verification details found.',left,y+4);y+=8;
+     }
+     // Supervisor remark follows the complete verification details.
      pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...muted);
      pdf.text('SUPERVISOR REMARKS',left,y+4);
      pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(...ink);
