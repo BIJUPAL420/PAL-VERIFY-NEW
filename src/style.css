@@ -2815,3 +2815,170 @@ input,select,textarea{border-radius:9px}
   font-size:17px!important;
   font-weight:850!important;
 }
+
+
+/* Verifier forms — refined official field-report presentation. */
+.verifier-fill-form{
+  width:min(960px,96vw)!important;
+  padding:clamp(18px,3vw,30px)!important;
+  border:1px solid #dce6eb!important;
+  border-radius:16px!important;
+  background:#fff!important;
+  box-shadow:0 18px 48px rgba(20,48,66,.16)!important;
+}
+.verifier-fill-form .verifier-fill-form-heading{
+  padding:0 0 17px!important;
+  margin:0 0 20px!important;
+  border-bottom:1px solid #e5edf1!important;
+}
+.verifier-fill-form .case-details-eyebrow{
+  color:#137d70!important;
+  font-size:10px!important;
+  font-weight:850!important;
+  letter-spacing:1.35px!important;
+}
+.verifier-fill-form .verifier-fill-form-heading h2{
+  margin:5px 0!important;
+  color:#17384d!important;
+  font-size:clamp(23px,3vw,28px)!important;
+  font-weight:850!important;
+}
+.verifier-fill-form .case-details-plain-list{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px 22px!important;
+  padding:0 0 17px!important;
+  margin-bottom:18px!important;
+  border-bottom:1px solid #e8eef1!important;
+}
+.verifier-fill-form .case-details-plain-list p{
+  font-size:14px!important;
+  line-height:1.55!important;
+  color:#40596a!important;
+}
+.verifier-fill-form .case-details-plain-list strong{
+  color:#183b50!important;
+  font-weight:800!important;
+}
+.verifier-fill-form>.form-grid{
+  gap:19px 22px!important;
+}
+.verifier-fill-form>.form-grid>.verifier-report-section{
+  margin:5px 0 13px!important;
+  padding:0 0 17px!important;
+  border-bottom:1px solid #e8eef1!important;
+}
+.verifier-fill-form .verifier-report-section .case-type-detail-heading{
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:0 0 16px!important;
+  padding:0 0 10px!important;
+  border-bottom:1px solid #e8eef1!important;
+}
+.verifier-fill-form .verifier-report-section .case-type-detail-heading h3{
+  color:#173f53!important;
+  font-size:19px!important;
+  font-weight:850!important;
+}
+.verifier-fill-form .verifier-report-section .case-type-detail-heading .case-type-detail-icon{
+  width:34px!important;
+  height:34px!important;
+  border-radius:9px!important;
+  color:#08796f!important;
+  background:#eaf6f3!important;
+}
+.verifier-fill-form .verifier-report-section .form-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:15px 20px!important;
+}
+.verifier-fill-form .verifier-report-section .form-grid>.full{
+  grid-column:1/-1!important;
+}
+.verifier-fill-form .form-grid>div>label{
+  margin:0 0 7px!important;
+  color:#3d596b!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  letter-spacing:.12px!important;
+}
+.verifier-fill-form .form-grid input:not([type="file"]),
+.verifier-fill-form .form-grid select,
+.verifier-fill-form .form-grid textarea{
+  min-height:43px!important;
+  padding:10px 12px!important;
+  border:1px solid #d7e2e8!important;
+  border-radius:8px!important;
+  background:#fbfcfd!important;
+  color:#203b50!important;
+  font-size:14px!important;
+  box-shadow:inset 0 1px 2px rgba(20,48,66,.025)!important;
+}
+.verifier-fill-form .form-grid textarea{
+  min-height:96px!important;
+  resize:vertical!important;
+}
+.verifier-fill-form .form-grid input:focus,
+.verifier-fill-form .form-grid select:focus,
+.verifier-fill-form .form-grid textarea:focus{
+  background:#fff!important;
+  border-color:#258d80!important;
+  outline:3px solid rgba(19,125,112,.10)!important;
+}
+.verifier-fill-form input[type="file"]{
+  width:100%!important;
+  padding:10px!important;
+  border:1px dashed #b9cbd3!important;
+  border-radius:8px!important;
+  background:#f8fbfc!important;
+  color:#526b7e!important;
+  font-size:12px!important;
+}
+.verifier-fill-form .muted{
+  color:#7a8d9a!important;
+  font-size:11px!important;
+  line-height:1.5!important;
+}
+.verifier-fill-form .verifier-section-save-row{
+  justify-content:flex-start!important;
+  margin-top:5px!important;
+  padding-top:13px!important;
+  border-top:1px solid #edf1f3!important;
+}
+.verifier-fill-form .verifier-section-save-button{
+  min-width:135px!important;
+  min-height:42px!important;
+  padding:10px 19px!important;
+  border-radius:8px!important;
+  background:#137d70!important;
+  box-shadow:0 3px 8px rgba(19,125,112,.16)!important;
+  font-size:13px!important;
+}
+.verifier-fill-form .modal-actions{
+  position:sticky!important;
+  bottom:-30px!important;
+  margin:22px -2px -30px!important;
+  padding:15px 2px 5px!important;
+  border-top:1px solid #e8eef1!important;
+  background:#fff!important;
+}
+.verifier-fill-form .modal-actions .primary,
+.verifier-fill-form .modal-actions .secondary{
+  min-height:42px!important;
+  padding:10px 18px!important;
+  border-radius:8px!important;
+  font-size:13px!important;
+  font-weight:800!important;
+}
+@media(max-width:600px){
+  .verifier-fill-form{width:96vw!important;padding:15px!important;border-radius:13px!important}
+  .verifier-fill-form .case-details-plain-list{grid-template-columns:1fr!important;gap:6px!important}
+  .verifier-fill-form .verifier-report-section .form-grid{grid-template-columns:1fr!important;gap:13px!important}
+  .verifier-fill-form .verifier-report-section .form-grid>.full{grid-column:auto!important}
+  .verifier-fill-form .form-grid input:not([type="file"]),
+  .verifier-fill-form .form-grid select{min-height:42px!important}
+  .verifier-fill-form .verifier-section-save-row{justify-content:stretch!important}
+  .verifier-fill-form .verifier-section-save-button{width:100%!important}
+  .verifier-fill-form .modal-actions{bottom:-15px!important;margin-bottom:-15px!important}
+}
