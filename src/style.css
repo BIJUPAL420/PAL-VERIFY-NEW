@@ -3972,3 +3972,120 @@ td small,.user-row small,.attendance-row,.tiny{font-size:12px!important;line-hei
     margin:0 auto!important;
   }
 }
+
+
+/* PAL VERIFY — compact, clear mobile-first professional theme */
+:root{
+  --pv-navy:#12344b;
+  --pv-teal:#087f83;
+  --pv-teal-soft:#e7f5f3;
+  --pv-page:#f2f6f9;
+  --pv-line:#e1e9ee;
+  --pv-text:#18384d;
+  --pv-muted:#647b8b;
+}
+html{font-size:14px;-webkit-text-size-adjust:100%}
+body{background:var(--pv-page)!important;color:var(--pv-text)!important;font-size:14px!important;line-height:1.45!important}
+.app{background:var(--pv-page)!important}
+.main{padding:24px!important}
+header{margin-bottom:20px!important}
+header h1{font-size:23px!important;line-height:1.25!important;color:var(--pv-navy)!important}
+h2{font-size:16px!important;color:var(--pv-navy)!important}
+.muted{font-size:12px!important;color:var(--pv-muted)!important}
+.panel,.stat{
+  border:1px solid var(--pv-line)!important;
+  border-radius:11px!important;
+  box-shadow:0 3px 12px rgba(18,52,75,.045)!important;
+}
+.panel{padding:16px!important}
+.panel-head{margin-bottom:14px!important}
+.stat{padding:15px!important}
+.stat strong{font-size:25px!important;color:var(--pv-navy)!important}
+.stat span{font-size:11px!important}
+.primary{background:var(--pv-teal)!important;border-radius:7px!important;padding:9px 13px!important;font-size:12px!important}
+.secondary{background:#eaf0f4!important;color:var(--pv-navy)!important;border-radius:7px!important;padding:9px 12px!important;font-size:12px!important}
+.sidebar{background:linear-gradient(180deg,#12344b 0%,#0d2a40 100%)!important}
+.brand{font-size:17px!important}
+.sidebar nav button,.logout{font-size:12px!important;padding:10px!important;border-radius:7px!important}
+.role-chip{font-size:10px!important;padding:5px 9px!important}
+th{font-size:10px!important;letter-spacing:.35px!important;padding:10px 9px!important}
+td{font-size:12px!important;padding:10px 9px!important}
+td small{font-size:10px!important}
+.status{font-size:10px!important;padding:4px 7px!important}
+.search{border-radius:7px!important}
+.search input{font-size:13px!important}
+.modal{
+  border:1px solid var(--pv-line)!important;
+  border-radius:13px!important;
+  box-shadow:0 14px 38px rgba(12,42,62,.16)!important;
+}
+.modal .panel-head{margin-bottom:12px!important}
+.modal .panel-head h2{font-size:17px!important}
+.modal label,.auth label{font-size:11.5px!important;color:#38566a!important;margin-top:5px!important}
+.modal input,.modal select,.modal textarea,.auth input,.auth select{
+  min-height:39px!important;
+  padding:9px 10px!important;
+  border:1px solid #d7e2e9!important;
+  border-radius:7px!important;
+  color:var(--pv-text)!important;
+  font-size:13px!important;
+  background:#fff!important;
+}
+.modal textarea{min-height:70px!important}
+.modal-actions{gap:8px!important;margin-top:15px!important}
+.modal-actions button{min-height:36px!important;font-size:12px!important}
+.form-grid{gap:9px 12px!important}
+.form-grid>div{min-width:0!important}
+.form-grid label{line-height:1.35!important}
+.form-grid p{font-size:12.5px!important;line-height:1.45!important}
+input:focus,select:focus,textarea:focus{
+  outline:0!important;border-color:#0b9290!important;
+  box-shadow:0 0 0 2px rgba(8,127,131,.10)!important;
+}
+button{transition:background-color .15s ease,border-color .15s ease,transform .15s ease}
+button:active{transform:translateY(1px)}
+@media(max-width:900px){
+  .main{padding:17px!important}
+  header{margin-bottom:16px!important}
+  .stats{gap:10px!important;margin-bottom:16px!important}
+  .stat{padding:12px!important}
+  .panel{padding:13px!important}
+}
+@media(max-width:600px){
+  .main{padding:12px!important}
+  header h1{font-size:20px!important}
+  h2{font-size:15px!important}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .stat{padding:10px!important;min-width:0!important}
+  .stat strong{font-size:21px!important;margin-top:5px!important}
+  .stat span{font-size:10px!important}
+  .stat svg{width:32px!important;height:32px!important;padding:7px!important}
+  .panel{padding:11px!important;border-radius:9px!important}
+  .panel-head{gap:8px!important;margin-bottom:11px!important}
+  .panel-head h2{font-size:14px!important}
+  .actions{gap:6px!important}
+  .actions button,.primary,.secondary{font-size:11px!important;padding:8px 10px!important}
+  .table-wrap{margin:0 -4px!important}
+  th{font-size:9px!important;padding:8px 7px!important}
+  td{font-size:11px!important;padding:8px 7px!important}
+  td small{font-size:9px!important}
+  .overlay{padding:12px!important}
+  .modal{padding:14px!important;border-radius:11px!important;max-height:92vh!important}
+  .modal .panel-head h2{font-size:15px!important}
+  .modal label{font-size:10.5px!important}
+  .modal input,.modal select,.modal textarea{font-size:12px!important;min-height:36px!important;padding:8px!important}
+  .modal textarea{min-height:62px!important}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .form-grid>.full{grid-column:1/-1!important}
+  .form-grid>div{padding:0!important}
+  .modal-actions{margin-top:12px!important}
+  .modal-actions button{min-width:0!important;flex:1 1 auto!important;min-height:36px!important}
+  .user-row,.attendance-row{gap:8px!important;padding:10px 0!important;font-size:11px!important}
+}
+@media(max-width:370px){
+  .main{padding:9px!important}
+  .form-grid{grid-template-columns:1fr!important}
+  .form-grid>.full{grid-column:auto!important}
+  .modal{padding:12px!important}
+  header h1{font-size:18px!important}
+}
