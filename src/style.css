@@ -3728,3 +3728,62 @@ td small,.user-row small,.attendance-row,.tiny{font-size:12px!important;line-hei
 .supervisor-review-fullscreen>.modal-actions{
   border-top:0!important;
 }
+
+
+/* Each verification type gets its own borderless supervisor review section. */
+.supervisor-review-modal .supervisor-type-review{
+  width:100%!important;
+  max-width:1100px!important;
+  margin:28px auto 0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+.supervisor-review-modal .supervisor-type-review .case-type-detail-heading{
+  margin:0 0 14px!important;
+  padding:0 0 8px!important;
+  background:transparent!important;
+  border:0!important;
+  border-bottom:1px solid #e5edf1!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.supervisor-review-modal .supervisor-type-review h3{
+  margin:4px 0 10px!important;
+  color:#17364b!important;
+  font-size:21px!important;
+  font-weight:800!important;
+}
+.supervisor-review-modal .supervisor-type-review label{
+  display:block!important;
+  margin:12px 0 7px!important;
+  color:#294c60!important;
+  font-size:14px!important;
+  font-weight:800!important;
+}
+.supervisor-review-modal .supervisor-type-review textarea,
+.supervisor-review-modal .supervisor-type-review select{
+  width:100%!important;
+  min-height:48px!important;
+  padding:11px 13px!important;
+  border:1px solid #dce6eb!important;
+  border-radius:7px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+  color:#17364b!important;
+  font-size:16px!important;
+}
+.supervisor-review-modal .supervisor-type-review .modal-actions{
+  justify-content:flex-start!important;
+  margin:14px 0 0!important;
+  padding:0!important;
+  border:0!important;
+}
+.supervisor-review-modal .supervisor-type-review p{
+  color:#17364b!important;
+  font-size:16px!important;
+  line-height:1.6!important;
+}
