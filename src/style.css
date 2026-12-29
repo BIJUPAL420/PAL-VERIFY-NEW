@@ -2274,3 +2274,9 @@ button.primary,button.secondary,button.danger{
 .verification-case-card-actions .verifier-location-action{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:42px!important;padding:7px 14px!important;border-radius:10px!important;background:#e4f5e9!important;border:1px solid #8bc9a0!important;color:#176b3a!important;font-weight:700!important;text-decoration:none!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:3!important;}
 .verification-case-card-actions .verifier-location-action .case-location-pin{display:grid!important;place-items:center!important;width:27px!important;height:27px!important;border-radius:50%!important;background:#c8ebd3!important;color:#176b3a!important;flex:0 0 27px!important;}
 @media(max-width:560px){.verification-case-card-actions .verifier-location-action{flex:1 1 100%!important;width:100%!important;min-height:44px!important;}}
+
+/* Make the verifier dashboard map action visible on compact mobile cards */
+.dashboard-case-side .verifier-dashboard-map{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:5px 11px;margin:4px 0;background:linear-gradient(135deg,#dff8ec,#e3f0ff);border:1px solid #8fd5bd;color:#08765f;font-size:12px;font-weight:850;box-shadow:0 3px 10px rgba(8,118,95,.14)}
+.dashboard-case-side .verifier-dashboard-map .case-location-pin{width:28px;height:28px}
+.dashboard-case-row .dashboard-case-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:94px}
+@media(max-width:600px){.dashboard-case-row .dashboard-case-side{min-width:88px}.dashboard-case-side .verifier-dashboard-map{font-size:11px;padding:4px 8px}}
