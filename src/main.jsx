@@ -475,14 +475,16 @@ function App(){
    const pdf=new jsPDF({unit:'mm',format:'a4'});
    const pageW=210,pageH=297,left=12,right=12,contentW=pageW-left-right,gap=5,colW=(contentW-gap)/2;
    let y=12;
-   const navy=[16,42,67],teal=[19,125,112],gold=[196,151,72],ink=[35,54,70],muted=[103,122,137],pale=[244,248,249],line=[220,231,234];
+   const navy=[12,31,58],teal=[0,128,128],gold=[212,166,76],ink=[30,45,64],muted=[99,116,137],pale=[242,247,250],line=[211,224,232];
    const textValue=(value)=>{
     if(value===null||value===undefined||value==='')return '—';
     if(typeof value==='object')return Array.isArray(value)?value.join(', '):JSON.stringify(value);
     return String(value);
    };
    const pageHeader=(subtitle)=>{
-    pdf.setFillColor(...navy);pdf.rect(0,0,pageW,29,'F');
+    pdf.setFillColor(8,22,43);pdf.rect(0,0,pageW,29,'F');
+    pdf.setFillColor(...teal);pdf.rect(pageW-42,0,42,1.2,'F');
+    pdf.setFillColor(255,255,255);pdf.setGState?.(new pdf.GState({opacity:0.06}));pdf.circle(pageW-8,7,19,'F');pdf.setGState?.(new pdf.GState({opacity:1}));
     pdf.setFillColor(...gold);pdf.rect(0,0,4,29,'F');
     pdf.setFillColor(...teal);pdf.circle(left+6,14,7,'F');
     pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.text('PV',left+6,16.5,{align:'center'});
@@ -490,7 +492,8 @@ function App(){
     pdf.setTextColor(...gold);pdf.setFontSize(7.5);pdf.text('TRUST  •  VERIFY  •  REPORT',left+17,19);
     pdf.setTextColor(255,255,255);pdf.setFont('helvetica','normal');pdf.setFontSize(7.5);
     pdf.text(String(subtitle||'FIELD VERIFICATION REPORT').slice(0,70),pageW-right,20,{align:'right'});
-    pdf.setFillColor(...gold);pdf.rect(left,29,contentW,1,'F');
+    pdf.setFillColor(...gold);pdf.rect(left,29,contentW,1.2,'F');
+    pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(6);pdf.text('CONFIDENTIAL • AUTHENTICATED FIELD RECORD',left,33);
     y=36;
    };
    const ensureSpace=(height)=>{
@@ -498,8 +501,9 @@ function App(){
    };
    const section=(title)=>{
     ensureSpace(13);
-    pdf.setFillColor(...navy);pdf.roundedRect(left,y,contentW,9,1.5,1.5,'F');
-    pdf.setFillColor(...gold);pdf.roundedRect(left,y,2,9,0.8,0.8,'F');
+    pdf.setFillColor(...navy);pdf.roundedRect(left,y,contentW,9,1.8,1.8,'F');
+    pdf.setFillColor(...gold);pdf.roundedRect(left,y,2.5,9,0.8,0.8,'F');
+    pdf.setFillColor(...teal);pdf.circle(left+contentW-5,y+4.5,2,'F');
     pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(8.5);
     pdf.text(title.toUpperCase(),left+5,y+6);y+=12;
    };
@@ -516,7 +520,8 @@ function App(){
      ensureSpace(rowH+2);
      row.forEach((item,index)=>{
       const x=left+index*(colW+gap),cell=cells[index];
-      pdf.setFillColor(...pale);pdf.setDrawColor(...line);pdf.roundedRect(x,y,colW,rowH,1.5,1.5,'FD');
+      pdf.setFillColor(255,255,255);pdf.setDrawColor(...line);pdf.roundedRect(x,y,colW,rowH,1.8,1.8,'FD');
+      pdf.setFillColor(...pale);pdf.roundedRect(x+0.8,y+0.8,colW-1.6,5.2,1,1,'F');
       pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text(cell.labelLines,x+3,y+4.5);
       pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.text(cell.valueLines,x+3,y+4.5+cell.labelLines.length*3.2+1.5);
      });
@@ -554,13 +559,16 @@ function App(){
    };
    pageHeader((onlyReportId?'CASE REPORT: ':'CUSTOMER: ')+customerName);
    // Premium report cover summary.
-   pdf.setFillColor(...pale);pdf.setDrawColor(...line);pdf.roundedRect(left,y,contentW,34,3,3,'FD');
-   pdf.setFillColor(...teal);pdf.roundedRect(left,y,3,34,1,1,'F');
-   pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text('OFFICIAL DOCUMENT  /  CONFIDENTIAL',left+8,y+7);
-   pdf.setTextColor(...navy);pdf.setFontSize(16);pdf.text('FINAL VERIFICATION REPORT',left+8,y+16);
-   pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.text('Supervisor-reviewed field report',left+8,y+23);
-   pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text('FINAL',pageW-right-4,y+15,{align:'right'});
-   pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.text(new Date().toLocaleDateString(),pageW-right-4,y+23,{align:'right'});
+   pdf.setFillColor(...navy);pdf.roundedRect(left,y,contentW,36,3,3,'F');
+   pdf.setFillColor(...teal);pdf.roundedRect(left,y,3,36,1,1,'F');
+   pdf.setFillColor(...gold);pdf.circle(pageW-right-9,y+18,8,'F');
+   pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text('PV',pageW-right-9,y+20.5,{align:'center'});
+   pdf.setFillColor(...teal);pdf.roundedRect(left,y,3,36,1,1,'F');
+   pdf.setTextColor(190,210,220);pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text('PAL VERIFY  /  OFFICIAL DOCUMENT  /  CONFIDENTIAL',left+8,y+8);
+   pdf.setTextColor(255,255,255);pdf.setFontSize(16);pdf.text('FINAL VERIFICATION REPORT',left+8,y+18);
+   pdf.setTextColor(205,220,230);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.text('Supervisor-reviewed • Verified field record',left+8,y+26);
+   pdf.setTextColor(...gold);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text('FINAL',pageW-right-22,y+13,{align:'right'});
+   pdf.setTextColor(225,235,240);pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.text(new Date().toLocaleDateString(),pageW-right-22,y+23,{align:'right'});
    y+=39;
    drawGrid([['CUSTOMER NAME',customerName],['TOTAL FIELD REPORTS',reports.length],['REPORT TYPE',onlyReportId?'INDIVIDUAL CASE':'CUSTOMER SUMMARY'],['GENERATED ON',new Date().toLocaleString()]]);
    const photosAtEnd=[];
