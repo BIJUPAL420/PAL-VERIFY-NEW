@@ -3430,3 +3430,60 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     margin:0!important;
   }
 }
+
+
+/* Verifier form: borderless header and true full-screen layout. */
+.verifier-fill-form .verifier-fill-form-heading,
+.verifier-fill-form .panel-head.case-details-heading.verifier-fill-form-heading{
+  border:0!important;
+  border-bottom:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  background-image:none!important;
+  border-radius:0!important;
+}
+.overlay:has(>form.verifier-fill-form){
+  padding:0!important;
+  display:flex!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+}
+.overlay>form.modal.verifier-fill-form{
+  position:relative!important;
+  display:block!important;
+  width:100vw!important;
+  max-width:100vw!important;
+  min-width:100vw!important;
+  height:100dvh!important;
+  min-height:100dvh!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  padding:24px clamp(18px,4vw,56px)!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  overflow-y:auto!important;
+  box-sizing:border-box!important;
+}
+.overlay>form.modal.verifier-fill-form>.verifier-fill-form-heading,
+.overlay>form.modal.verifier-fill-form>.case-details-plain-list,
+.overlay>form.modal.verifier-fill-form>.form-grid,
+.overlay>form.modal.verifier-fill-form>.modal-actions{
+  width:100%!important;
+  max-width:1000px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+@media(max-width:600px){
+  .overlay>form.modal.verifier-fill-form{
+    width:100vw!important;
+    min-width:100vw!important;
+    max-width:100vw!important;
+    height:100dvh!important;
+    min-height:100dvh!important;
+    max-height:100dvh!important;
+    padding:18px 16px!important;
+  }
+}
