@@ -3787,3 +3787,46 @@ td small,.user-row small,.attendance-row,.tiny{font-size:12px!important;line-hei
   font-size:16px!important;
   line-height:1.6!important;
 }
+
+
+/* Supervisor review workspace: restore a clean full white canvas and visible writing fields. */
+.overlay:has(>.supervisor-review-modal.supervisor-review-fullscreen){
+  background:#ffffff!important;
+}
+.overlay>.supervisor-review-modal.supervisor-review-fullscreen{
+  background:#ffffff!important;
+  color:#17364b!important;
+}
+.supervisor-review-modal .supervisor-type-review{
+  background:#ffffff!important;
+}
+.supervisor-review-modal .supervisor-type-review textarea{
+  display:block!important;
+  min-height:116px!important;
+  padding:13px 14px!important;
+  border:1.5px solid #b9cbd5!important;
+  border-radius:8px!important;
+  background:#ffffff!important;
+  color:#17364b!important;
+  line-height:1.55!important;
+  resize:vertical!important;
+  outline:none!important;
+  box-shadow:inset 0 1px 2px rgba(20,48,66,.05)!important;
+}
+.supervisor-review-modal .supervisor-type-review textarea:focus,
+.supervisor-review-modal .supervisor-type-review select:focus{
+  border-color:#168b91!important;
+  box-shadow:0 0 0 3px rgba(22,139,145,.12)!important;
+}
+.supervisor-review-modal .supervisor-type-review select{
+  min-height:48px!important;
+  padding:10px 13px!important;
+  border:1.5px solid #b9cbd5!important;
+  border-radius:8px!important;
+  background:#ffffff!important;
+  color:#17364b!important;
+}
+.supervisor-review-modal .supervisor-type-review textarea::placeholder{
+  color:#8295a2!important;
+  opacity:1!important;
+}
