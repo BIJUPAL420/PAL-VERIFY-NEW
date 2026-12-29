@@ -2313,3 +2313,55 @@ button.primary,button.secondary,button.danger{
 .notification-menu>.link{margin-top:7px;color:#bd354b;font-size:11px;font-weight:700}
 @keyframes notificationPop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:600px){.notification-button{height:40px;min-width:40px;padding:0 10px!important}.notification-menu{top:48px;right:-5px;width:min(310px,88vw)}}
+
+
+/* ADMIN BILL DESK — high-clarity typography and readable finance data */
+.billing-dashboard .billing-heading h2{font-size:clamp(20px,2.6vw,26px)!important;line-height:1.25!important;font-weight:900!important}
+.billing-dashboard .billing-heading .muted{font-size:13px!important;line-height:1.55!important;color:rgba(255,255,255,.9)!important}
+.billing-dashboard .billing-eyebrow{font-size:11px!important;font-weight:900!important;letter-spacing:1.5px!important}
+.billing-dashboard .billing-kpis article{min-height:88px!important;padding:13px 12px 11px!important}
+.billing-dashboard .billing-kpis article span{font-size:11px!important;line-height:1.35!important;font-weight:850!important;color:#526477!important;letter-spacing:.35px!important}
+.billing-dashboard .billing-kpis article strong{font-size:clamp(18px,2.3vw,23px)!important;line-height:1.25!important;font-weight:900!important;color:#142e49!important;overflow-wrap:anywhere}
+.billing-dashboard .billing-kpis article small{font-size:11px!important;line-height:1.4!important;color:#5b6d7e!important}
+.billing-dashboard .billing-section-heading h3{font-size:17px!important;line-height:1.35!important;font-weight:900!important;color:#173b50!important}
+.billing-dashboard .billing-section-heading .muted,
+.billing-dashboard .billing-select-toolbar p.muted{font-size:12px!important;line-height:1.55!important;color:#526477!important}
+.billing-dashboard .billing-select-toolbar p.muted:last-child{font-size:12px!important;color:#075f58!important}
+.billing-dashboard .billing-rate-card label{font-size:12px!important;line-height:1.4!important;font-weight:850!important;color:#263f50!important}
+.billing-dashboard .billing-rate-card input{font-size:15px!important;font-weight:800!important;min-height:40px!important}
+.billing-dashboard .billing-rate-card button,
+.billing-dashboard .billing-section-heading button{font-size:12px!important;font-weight:850!important;min-height:39px!important}
+.billing-dashboard .billing-company-tabs button{min-height:66px!important}
+.billing-dashboard .billing-company-tabs .billing-tab-name{font-size:12px!important;line-height:1.35!important;font-weight:900!important}
+.billing-dashboard .billing-company-tabs small{font-size:11px!important;font-weight:700!important}
+.billing-dashboard .billing-table-wrap table{min-width:780px!important}
+.billing-dashboard .table-wrap thead th{font-size:11px!important;line-height:1.35!important;font-weight:900!important;color:#334b60!important;padding:12px 11px!important;letter-spacing:.35px!important}
+.billing-dashboard .table-wrap tbody td{font-size:13px!important;line-height:1.45!important;font-weight:600!important;color:#263b4f!important;padding:12px 11px!important}
+.billing-dashboard .billing-history-table thead th{color:#fff!important;background:#12314e!important}
+.billing-dashboard .billing-history-table tbody td:nth-child(1),
+.billing-dashboard .billing-history-table tbody td:nth-child(8){font-size:13px!important;font-weight:900!important}
+.billing-dashboard .billing-history-table .status{font-size:11px!important;font-weight:900!important;min-height:26px!important}
+.billing-dashboard .table-wrap button{font-size:12px!important;font-weight:850!important;min-height:35px!important;padding:7px 10px!important}
+.billing-dashboard .billing-history-title{font-size:18px!important;font-weight:900!important}
+.billing-dashboard .billing-company-prompt,
+.billing-dashboard>.empty{font-size:13px!important;line-height:1.55!important}
+@media(max-width:650px){
+ .billing-dashboard .billing-heading h2{font-size:20px!important}
+ .billing-dashboard .billing-heading .muted{font-size:12px!important}
+ .billing-dashboard .billing-kpis article{min-height:78px!important;padding:10px 9px 9px 11px!important}
+ .billing-dashboard .billing-kpis article span{font-size:10px!important;line-height:1.35!important}
+ .billing-dashboard .billing-kpis article strong{font-size:17px!important;line-height:1.25!important}
+ .billing-dashboard .billing-kpis article small{font-size:10px!important;line-height:1.35!important}
+ .billing-dashboard .billing-section-heading h3{font-size:16px!important}
+ .billing-dashboard .billing-section-heading .muted,
+ .billing-dashboard .billing-select-toolbar p.muted{font-size:11px!important;line-height:1.5!important}
+ .billing-dashboard .billing-rate-card label{font-size:11px!important}
+ .billing-dashboard .billing-rate-card input{font-size:14px!important;min-height:38px!important}
+ .billing-dashboard .billing-company-tabs .billing-tab-name{font-size:11px!important}
+ .billing-dashboard .billing-company-tabs small{font-size:10px!important}
+ .billing-dashboard .table-wrap thead th{font-size:10px!important;padding:10px 9px!important}
+ .billing-dashboard .table-wrap tbody td{font-size:12px!important;padding:10px 9px!important}
+ .billing-dashboard .billing-history-table .status{font-size:10px!important}
+ .billing-dashboard .table-wrap button{font-size:11px!important;min-height:34px!important}
+ .billing-dashboard .billing-history-title{font-size:16px!important}
+}
