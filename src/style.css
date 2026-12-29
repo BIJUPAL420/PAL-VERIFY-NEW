@@ -3927,3 +3927,48 @@ td small,.user-row small,.attendance-row,.tiny{font-size:12px!important;line-hei
 .supervisor-review-modal .supervisor-verifier-section{
   width:100%!important;
 }
+
+
+/* Restore all role forms and case views to the original centered modal position. */
+.overlay:has(>form.verifier-fill-form),
+.overlay:has(>.case-details-modal),
+.overlay:has(>.supervisor-review-modal){
+  padding:18px!important;
+  display:grid!important;
+  place-items:center!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.overlay>form.modal.verifier-fill-form,
+.overlay>.modal.case-details-modal,
+.overlay>.modal.supervisor-review-modal{
+  position:relative!important;
+  width:min(100%,650px)!important;
+  min-width:0!important;
+  max-width:min(100%,650px)!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:90vh!important;
+  margin:0 auto!important;
+  padding:23px!important;
+  border:0!important;
+  border-radius:15px!important;
+  outline:0!important;
+  box-shadow:0 12px 36px #102f4820!important;
+  overflow-y:auto!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:600px){
+  .overlay>form.modal.verifier-fill-form,
+  .overlay>.modal.case-details-modal,
+  .overlay>.modal.supervisor-review-modal{
+    width:calc(100vw - 28px)!important;
+    min-width:0!important;
+    max-width:calc(100vw - 28px)!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:92vh!important;
+    padding:16px!important;
+    margin:0 auto!important;
+  }
+}
