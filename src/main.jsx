@@ -700,6 +700,8 @@ function App(){
      y+=blockH+7;
     }
    }
+   const safeCustomerName=String(customerName||'Customer').trim().replace(/[^a-z0-9-_]+/gi,'-').replace(/^-+|-+$/g,'')||'Customer';
+   const fileName='PAL-VERIFY-'+safeCustomerName+(onlyReportId?'-Field-Report':'-Final-Reports')+'.pdf';
    await saveGeneratedPdf(pdf,fileName);
   }catch(err){setError('Could not generate PDF: '+(err?.message||String(err)))}
   finally{setLoading(false)}
