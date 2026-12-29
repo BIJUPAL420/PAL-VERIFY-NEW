@@ -475,21 +475,26 @@ function App(){
     return String(value);
    };
    const pageHeader=(subtitle)=>{
-    pdf.setFillColor(...navy);pdf.rect(0,0,pageW,24,'F');
-    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(17);pdf.text('PAL VERIFY',left,10);
-    pdf.setTextColor(...gold);pdf.setFontSize(9);pdf.text('FIELD VERIFICATION REPORT',left,17);
-    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','normal');pdf.setFontSize(8);
-    pdf.text(String(subtitle||'PROFESSIONAL VERIFICATION SERVICES').slice(0,70),pageW-right,17,{align:'right'});
-    y=30;
+    pdf.setFillColor(...navy);pdf.rect(0,0,pageW,29,'F');
+    pdf.setFillColor(...gold);pdf.rect(0,0,4,29,'F');
+    pdf.setFillColor(...teal);pdf.circle(left+6,14,7,'F');
+    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.text('PV',left+6,16.5,{align:'center'});
+    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(17);pdf.text('PAL VERIFY',left+17,12);
+    pdf.setTextColor(...gold);pdf.setFontSize(7.5);pdf.text('TRUST  •  VERIFY  •  REPORT',left+17,19);
+    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','normal');pdf.setFontSize(7.5);
+    pdf.text(String(subtitle||'FIELD VERIFICATION REPORT').slice(0,70),pageW-right,20,{align:'right'});
+    pdf.setFillColor(...gold);pdf.rect(left,29,contentW,1,'F');
+    y=36;
    };
    const ensureSpace=(height)=>{
     if(y+height>pageH-16){pdf.addPage();pageHeader('FIELD VERIFICATION REPORT')}
    };
    const section=(title)=>{
     ensureSpace(13);
-    pdf.setFillColor(...navy);pdf.roundedRect(left,y,contentW,8,1.5,1.5,'F');
-    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(9);
-    pdf.text(title.toUpperCase(),left+3,y+5.5);y+=11;
+    pdf.setFillColor(...navy);pdf.roundedRect(left,y,contentW,9,1.5,1.5,'F');
+    pdf.setFillColor(...gold);pdf.roundedRect(left,y,2,9,0.8,0.8,'F');
+    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(8.5);
+    pdf.text(title.toUpperCase(),left+5,y+6);y+=12;
    };
    const drawGrid=(items)=>{
     const rows=[];
@@ -541,7 +546,16 @@ function App(){
     }finally{URL.revokeObjectURL(objectUrl)}
    };
    pageHeader((onlyReportId?'CASE REPORT: ':'CUSTOMER: ')+customerName);
-   drawGrid([['CUSTOMER NAME',customerName],['TOTAL FIELD REPORTS',reports.length]]);
+   // Premium report cover summary.
+   pdf.setFillColor(...pale);pdf.setDrawColor(...line);pdf.roundedRect(left,y,contentW,34,3,3,'FD');
+   pdf.setFillColor(...teal);pdf.roundedRect(left,y,3,34,1,1,'F');
+   pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text('OFFICIAL DOCUMENT  /  CONFIDENTIAL',left+8,y+7);
+   pdf.setTextColor(...navy);pdf.setFontSize(16);pdf.text('FINAL VERIFICATION REPORT',left+8,y+16);
+   pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.text('Supervisor-reviewed field report',left+8,y+23);
+   pdf.setTextColor(...teal);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text('FINAL',pageW-right-4,y+15,{align:'right'});
+   pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.text(new Date().toLocaleDateString(),pageW-right-4,y+23,{align:'right'});
+   y+=39;
+   drawGrid([['CUSTOMER NAME',customerName],['TOTAL FIELD REPORTS',reports.length],['REPORT TYPE',onlyReportId?'INDIVIDUAL CASE':'CUSTOMER SUMMARY'],['GENERATED ON',new Date().toLocaleString()]]);
    for(let index=0;index<reports.length;index++){
     const r=reports[index],c=cases.find(x=>x.id===r.case_id)||{},v=users.find(x=>x.id===r.verifier_id)||{};
     if(index>0){pdf.addPage();pageHeader('FIELD REPORT '+(index+1))}
@@ -550,7 +564,7 @@ function App(){
      ['CASE NUMBER',c.case_number||r.case_id],['CUSTOMER NAME',c.customer_name||customerName],
      ['PHONE NUMBER',c.phone],['VERIFICATION TYPE',c.type],
      ['ADDRESS / LOCATION',c.address],['CASE STATUS',c.status],
-     ['VERIFIER NAME',v.full_name||v.email||r.verifier_id],['SUBMITTED AT',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—'],['PRODUCT / COMPANY',c.product_name||c.company_name||'PAL VERIFY'],['PRODUCT CODE',c.product_code||'—']
+     ['VERIFIER NAME',v.full_name||v.email||r.verifier_id],['SUBMITTED AT',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—'],['PRODUCT / COMPANY',c.product_name||c.company_name||'PAL VERIFY'],['COMPANY NAME',c.organization_name||c.company_name||'—'],['PRODUCT CODE',c.product_code||'—']
     ]);
     section('02. Verification Findings');
     const findings=r.findings&&typeof r.findings==='object'?Object.entries(r.findings):[];
