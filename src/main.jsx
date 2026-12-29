@@ -593,29 +593,45 @@ function App(){
     section('06. Final Report Summary');
     drawGrid([['REPORT SUBMITTED',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—'],['VERIFIER REMARKS',r.remarks||'—'],['SUPERVISOR REVIEW STATUS',r.reviewed_at||r.final_status?'Reviewed':'Awaiting Review']]);
    }
-   // Put every visit photo after all report text, one large photo on each page.
-   let photoNumber=0;
+   // Put all visit photos after report text: 6 photos per page (2 columns x 3 rows).
+   const allVisitPhotos=[];
    for(const group of photosAtEnd){
     for(const path of group.paths){
-     photoNumber++;
-     pdf.addPage();pageHeader('VISIT PHOTO '+photoNumber);
-     pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(8);
-     pdf.text('CASE: '+String(group.caseNumber),left,y);
-     pdf.text('CUSTOMER: '+String(group.customerName),left,y+6);
-     const boxY=y+12,boxH=pageH-16-boxY;
-     pdf.setFillColor(...pale);pdf.setDrawColor(...line);pdf.roundedRect(left,boxY,contentW,boxH,2,2,'FD');
+     allVisitPhotos.push({caseNumber:group.caseNumber,customerName:group.customerName,path});
+    }
+   }
+   const photoCellGap=5;
+   const photoColW=(contentW-photoCellGap)/2;
+   const photoRowH=74;
+   const photoRowGap=4;
+   const photosPerPage=6;
+   for(let offset=0;offset<allVisitPhotos.length;offset+=photosPerPage){
+    pdf.addPage();
+    pageHeader('VISIT PHOTOS');
+    const pagePhotos=allVisitPhotos.slice(offset,offset+photosPerPage);
+    pagePhotos.forEach(async()=>{});
+    for(let i=0;i<pagePhotos.length;i++){
+     const item=pagePhotos[i];
+     const col=i%2,row=Math.floor(i/2);
+     const x=left+col*(photoColW+photoCellGap);
+     const boxY=46+row*(photoRowH+photoRowGap);
+     pdf.setFillColor(...pale);pdf.setDrawColor(...line);
+     pdf.roundedRect(x,boxY,photoColW,photoRowH,2,2,'FD');
+     pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(6.5);
+     pdf.text('CASE: '+String(item.caseNumber||'—').slice(0,34),x+3,boxY+5);
+     pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(6);
+     pdf.text(String(item.customerName||'').slice(0,38),x+3,boxY+9.5);
      try{
-      const dataUrl=await imageToDataUrl(path);
+      const dataUrl=await imageToDataUrl(item.path);
       const props=pdf.getImageProperties(dataUrl);
-      const maxW=contentW-12,maxH=boxH-18;
-      const scale=Math.min(maxW/props.width,maxH/props.height);
-      const imageW=props.width*scale,imageH=props.height*scale;
-      const imageX=left+(contentW-imageW)/2,imageY=boxY+9+(boxH-18-imageH)/2;
-      pdf.addImage(dataUrl,'JPEG',imageX,imageY,imageW,imageH,undefined,'FAST');
+      const imageX=x+3,imageY=boxY+12,imageW=photoColW-6,imageH=photoRowH-15;
+      const scale=Math.min(imageW/props.width,imageH/props.height);
+      const drawW=props.width*scale,drawH=props.height*scale;
+      pdf.addImage(dataUrl,'JPEG',imageX+(imageW-drawW)/2,imageY+(imageH-drawH)/2,drawW,drawH,undefined,'FAST');
      }catch(photoError){
       console.error('PDF visit photo error:',photoError);
-      pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(9);
-      pdf.text('Photo could not be loaded',left+8,boxY+18);
+      pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(8);
+      pdf.text('Photo could not be loaded',x+photoColW/2,boxY+43,{align:'center'});
      }
     }
    }
