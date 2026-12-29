@@ -2280,3 +2280,9 @@ button.primary,button.secondary,button.danger{
 .dashboard-case-side .verifier-dashboard-map .case-location-pin{width:28px;height:28px}
 .dashboard-case-row .dashboard-case-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:94px}
 @media(max-width:600px){.dashboard-case-row .dashboard-case-side{min-width:88px}.dashboard-case-side .verifier-dashboard-map{font-size:11px;padding:4px 8px}}
+
+/* Compact elegant map action on verifier dashboard cards */
+.dashboard-case-side .verifier-dashboard-map{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:29px;padding:3px 8px;margin:2px 0;border-radius:8px;background:linear-gradient(135deg,#e8f8f0,#edf4ff);border:1px solid #b8dfce;color:#16765f;font-size:10px;font-weight:800;line-height:1;box-shadow:0 1px 4px rgba(20,100,80,.10)}
+.dashboard-case-side .verifier-dashboard-map .case-location-pin{width:20px;height:20px;border-radius:6px;background:linear-gradient(145deg,#28a77e,#3986ae);box-shadow:none}
+.dashboard-case-side .verifier-dashboard-map .case-location-pin svg{width:13px;height:13px}
+@media(max-width:600px){.dashboard-case-side .verifier-dashboard-map{min-height:27px;padding:3px 7px;font-size:9px;gap:4px}.dashboard-case-side .verifier-dashboard-map .case-location-pin{width:18px;height:18px}}
