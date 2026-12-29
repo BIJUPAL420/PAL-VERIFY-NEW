@@ -2492,3 +2492,86 @@ input,select,textarea{border-radius:9px}
  .profile-section-title,.billing-history-title{font-size:17px!important}
  .attendance-hero h2,.live-map-heading h3,.attendance-calendar-heading h3,.attendance-list-heading h3{font-size:19px!important}
 }
+
+
+
+/* Simple, text-first case details: read like a clean document, not input cards. */
+.case-details-modal .case-details-grid,
+.verifier-report-section .case-detail-card,
+.case-type-detail-card .case-requested-fields,
+.verifier-report-section .case-requested-fields{
+  gap:10px 22px!important;
+}
+.case-details-modal .case-detail-tile,
+.case-details-modal .case-type-detail-card .case-requested-fields>div,
+.verifier-report-section .case-detail-tile,
+.verifier-report-section .case-requested-fields>div{
+  min-width:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.case-details-modal .case-detail-tile label,
+.case-details-modal .case-type-detail-card .case-requested-fields label,
+.verifier-report-section .case-detail-tile label,
+.verifier-report-section .case-requested-fields label{
+  display:block!important;
+  margin:0 0 3px!important;
+  color:#788591!important;
+  font-size:10px!important;
+  font-weight:650!important;
+  letter-spacing:.045em!important;
+  text-transform:uppercase!important;
+}
+.case-details-modal .case-detail-tile p,
+.case-details-modal .case-type-detail-card .case-requested-fields p,
+.verifier-report-section .case-detail-tile p,
+.verifier-report-section .case-requested-fields p{
+  margin:0!important;
+  padding:0!important;
+  color:#263640!important;
+  font-size:14px!important;
+  line-height:1.55!important;
+  font-weight:500!important;
+  overflow-wrap:anywhere!important;
+}
+.case-details-modal .case-details-grid>.case-detail-tile{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.case-details-modal .case-type-detail-card{
+  padding:12px 0!important;
+  border:0!important;
+  border-top:1px solid #e9eef1!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.verifier-report-section .case-detail-tile.case-detail-highlight{
+  border:0!important;
+  background:transparent!important;
+}
+.verifier-report-section .case-detail-card{
+  border:0!important;
+  background:transparent!important;
+}
+.verifier-report-section .case-type-detail-card{
+  border:0!important;
+  border-top:1px solid #edf1f3!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  padding:10px 0 0!important;
+}
+.case-details-modal .case-details-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+@media(max-width:560px){
+ .case-details-modal .case-details-grid{grid-template-columns:1fr!important}
+ .case-details-modal .case-details-grid>.full,
+ .case-details-modal .case-type-detail-card .case-requested-fields>.full,
+ .verifier-report-section .case-requested-fields>.full{grid-column:1/-1!important}
+}
