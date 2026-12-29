@@ -3348,3 +3348,51 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     text-align:center!important;
   }
 }
+
+
+/* Case Overview: remove inherited panel/box styling from the heading and details. */
+.case-details-modal,
+.case-details-modal.panel,
+.modal.case-details-modal{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+.case-details-modal .case-details-heading,
+.case-details-modal .panel-head.case-details-heading{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0 0 18px!important;
+  margin:0 0 18px!important;
+}
+.case-details-modal .case-details-plain-list,
+.case-details-modal .case-details-plain-list p{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+.case-details-modal .case-type-detail-card,
+.case-details-modal .case-requested-fields,
+.case-details-modal .case-requested-fields>div{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+.case-details-modal .case-type-detail-heading{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
