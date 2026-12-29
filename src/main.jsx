@@ -4,6 +4,7 @@ import{createClient}from'@supabase/supabase-js';
 import{ShieldCheck,LayoutDashboard,ClipboardList,Users,MapPin,LogOut,Plus,Search,FileDown,FileText,CheckCircle,Clock,Menu,X,Building2,UserRound,KeyRound,Camera,RefreshCw,Wallet}from'lucide-react';
 import{jsPDF}from'jspdf';
 import{Capacitor}from'@capacitor/core';
+import{PushNotifications}from'@capacitor/push-notifications';
 import{Directory,Filesystem}from'@capacitor/filesystem';
 import{Share}from'@capacitor/share';
 import './style.css';
@@ -81,6 +82,25 @@ function App(){
   track();const timer=setInterval(track,15000);
   return()=>{active=false;clearInterval(timer)};
  },[session?.user?.id,profile?.role]);
+ useEffect(()=>{
+  if(!session?.user?.id||!db||!Capacitor.isNativePlatform())return;
+  let active=true;
+  const setupPush=async()=>{try{
+   let permission=await PushNotifications.checkPermissions();
+   if(permission.receive!=='granted')permission=await PushNotifications.requestPermissions();
+   if(permission.receive!=='granted')return;
+   await PushNotifications.addListener('registration',async token=>{
+    if(!active||!token?.value)return;
+    const{error}=await db.from('device_push_tokens').upsert({user_id:session.user.id,device_token:token.value,platform:'android',updated_at:new Date().toISOString()},{onConflict:'user_id,device_token'});
+    if(error)console.warn('Could not save push token:',error.message);
+   });
+   await PushNotifications.addListener('registrationError',error=>console.warn('Push registration failed:',error));
+   await PushNotifications.addListener('pushNotificationActionPerformed',()=>setPage('Dashboard'));
+   await PushNotifications.register();
+  }catch(error){console.warn('PAL VERIFY push setup unavailable:',error?.message||error)}};
+  setupPush();
+  return()=>{active=false;PushNotifications.removeAllListeners().catch(()=>{})};
+ },[session?.user?.id]);
  useEffect(()=>{let active=true;setProfilePhotoUrl('');const path=profile?.id_card_photo_path;if(path&&db){db.storage.from('case-photos').createSignedUrl(path,3600).then(({data,error})=>{if(active&&!error&&data?.signedUrl)setProfilePhotoUrl(data.signedUrl)}).catch(err=>console.warn('Could not load profile photo:',err))}return()=>{active=false}},[profile?.id_card_photo_path]);
  useEffect(()=>{if(session&&!recovery)loadData();else if(!session){setProfile(null);setCases([]);previousCasesRef.current=null;setNotifications([])}},[session,recovery]);
  useEffect(()=>{if(session&&!recovery&&profile?.role==='admin'&&page==='Field Reports')loadFieldReports()},[session,recovery,profile?.role,page]);
