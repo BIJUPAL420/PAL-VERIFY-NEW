@@ -839,24 +839,31 @@ function App(){
      return canvas.toDataURL('image/jpeg',0.9);
     }finally{URL.revokeObjectURL(objectUrl)}
    };
-   const customerRows=[
-    ['Customer Name',caseRow.customer_name||caseRow.employee_name||customerName],
-    ['Phone Number',caseRow.phone||caseRow.phone_number],
-    ['Case Number',caseRow.case_number],
-    ['Customer Address',caseRow.full_address||caseRow.customer_full_address||caseRow.address||caseRow.customer_address]
-   ].filter(([,value])=>value!==undefined&&value!==null&&String(value).trim()!=='');
    const typeReports=reports.map(report=>{
     const rawType=String(report.verification_type||'').trim();
     return {report,type:rawType||String((caseRow.verification_types||[])[0]||caseRow.type||'Verification')};
    });
    const typeDecisions=[];
    for(let index=0;index<typeReports.length;index++){
-    // Each verification type starts on its own report page, with the case details repeated.
+    const {report:r,type}=typeReports[index];
+    // Use the Add Case details belonging to this verification type on its PDF page.
+    const typeDetail=caseRow.verification_details?.[type]||{};
+    const groupPeople=Array.isArray(typeDetail.group_people)?typeDetail.group_people:[];
+    const groupNames=groupPeople.map(person=>person.customer_name).filter(Boolean).join(', ');
+    const groupPhones=groupPeople.map(person=>person.mobile||person.phone_number).filter(Boolean).join(', ');
+    const groupAddresses=groupPeople.map(person=>person.address).filter(Boolean).join(' | ');
+    const customerRows=[
+     ['Customer Name',groupNames||typeDetail.customer_name||typeDetail.applicant_name||typeDetail.employee_name||caseRow.customer_name||caseRow.employee_name||customerName],
+     ['Father/Spouse Name',typeDetail.father_name||typeDetail.father_spouse_name],
+     ['Phone Number',groupPhones||typeDetail.phone_number||typeDetail.mobile||caseRow.phone||caseRow.phone_number],
+     ['Case Number',caseRow.case_number],
+     ['Customer Address',groupAddresses||typeDetail.address||typeDetail.full_address||typeDetail.customer_address||caseRow.full_address||caseRow.customer_full_address||caseRow.address||caseRow.customer_address]
+    ].filter(([,value])=>value!==undefined&&value!==null&&String(value).trim()!=='');
+    // Each verification type starts on its own report page, with its own details repeated.
     if(index>0)pdf.addPage();
     pageHeader();
     section('Customer Details');
     drawGrid(customerRows);
-    const {report:r,type}=typeReports[index];
     const key=String(type).toLowerCase().replace(/[^a-z0-9]+/g,'_');
     const findings=r.findings&&typeof r.findings==='object'?r.findings:{};
     const review=findings._supervisor_reviews?.[key]||{};
