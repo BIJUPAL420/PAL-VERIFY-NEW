@@ -5391,3 +5391,71 @@ tbody tr:nth-child(even),tbody tr:hover{background:#fafbfc!important}
  #root .main h2,#root main h2{font-size:17px!important}
  #root .main [class*="hero"],#root main [class*="hero"]{border-radius:6px!important}
 }
+
+
+/* PAL VERIFY — one consistent premium navy page header on every screen */
+#root .main>header{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:14px!important;
+  min-height:76px!important;
+  margin:0 0 24px!important;
+  padding:16px 20px!important;
+  background:#244e68!important;
+  color:#fff!important;
+  border:1px solid #244e68!important;
+  border-radius:10px!important;
+  box-shadow:0 4px 14px #17324d18!important;
+}
+#root .main>header .page-title,
+#root .main>header .page-title>div{background:transparent!important}
+#root .main>header .page-title h1,
+#root .main>header h1{
+  margin:0 0 4px!important;
+  color:#fff!important;
+  font-size:22px!important;
+  font-weight:800!important;
+  line-height:1.25!important;
+  letter-spacing:.01em!important;
+}
+#root .main>header .page-title p,
+#root .main>header .muted{
+  margin:0!important;
+  color:#dbe7ee!important;
+  font-size:12px!important;
+}
+#root .main>header .role-chip{
+  background:#eaf1f5!important;
+  border:1px solid #d4e0e8!important;
+  color:#244e68!important;
+}
+#root .main>header .mobile-menu{
+  color:#fff!important;
+  background:#315d78!important;
+  border:1px solid #52748a!important;
+  border-radius:7px!important;
+  padding:8px!important;
+}
+#root .main>header .notification-button{
+  background:#315d78!important;
+  border:1px solid #52748a!important;
+  color:#fff!important;
+}
+#root .main>header .notification-button:hover,
+#root .main>header .mobile-menu:hover{
+  background:#3b6985!important;
+}
+@media(max-width:600px){
+  #root .main>header{
+    min-height:66px!important;
+    gap:9px!important;
+    margin-bottom:17px!important;
+    padding:12px 13px!important;
+    border-radius:8px!important;
+  }
+  #root .main>header .page-title h1,
+  #root .main>header h1{font-size:19px!important}
+  #root .main>header .page-title p,
+  #root .main>header .muted{font-size:10px!important}
+}
