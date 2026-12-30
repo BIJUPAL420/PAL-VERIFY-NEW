@@ -886,58 +886,21 @@ function App(){
     const paths=mappedPaths.length?mappedPaths:allPaths;
     const photoData=[];
     for(const photoPath of paths){try{photoData.push(await imageToDataUrl(photoPath))}catch(photoError){console.warn('Could not add report photo:',photoError)}}
-    const remarkLines=pdf.splitTextToSize(supervisorText||'No supervisor remark recorded.',contentW-8);
-    const photoRows=Math.ceil(photoData.length/3);
-    const remarkHeight=Math.max(12,remarkLines.length*4.2+7);
-    ensureSpace(remarkHeight+ (photoRows?photoRows*31+2:0));
-    // Report paragraph is a full-width table row.
-    pdf.setDrawColor(...line);pdf.setLineWidth(.3);pdf.rect(left,y,contentW,remarkHeight,'S');
-    pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(...ink);
-    pdf.text(remarkLines,left+4,y+6);
-    y+=remarkHeight;
-    // Photos are placed in their own bordered table cells below the paragraph.
-    if(photoData.length){
-     const photoGap=2,cellW=contentW/3,cellH=29;
-     for(let photoIndex=0;photoIndex<photoData.length;photoIndex+=3){
-      const batch=photoData.slice(photoIndex,photoIndex+3);
-      ensureSpace(31);
-      const rowY=y;pdf.setDrawColor(...line);pdf.rect(left,rowY,contentW,31,'S');
-      for(let j=0;j<batch.length;j++){
-       const px=left+j*cellW;
-       if(j>0)pdf.line(px,rowY,px,rowY+31);
-       try{
-        const props=pdf.getImageProperties(batch[j]);
-        const scale=Math.min((cellW-8)/props.width,(cellH-4)/props.height);
-        const w=props.width*scale,h=props.height*scale;
-        pdf.addImage(batch[j],'JPEG',px+(cellW-w)/2,rowY+(31-h)/2,w,h);
-       }catch(photoError){console.warn('Could not render report photo:',photoError)}
-      }
-      y+=31;
-     }
-    }
-    ensureSpace(10);
-    pdf.setFont('helvetica','bold');pdf.setFontSize(9);
-    const decisionColor=decision.toLowerCase()==='positive'?[0,128,80]:decision.toLowerCase()==='negative'?[190,45,45]:muted;
-    pdf.setTextColor(...decisionColor);
-    pdf.text(decision.toUpperCase(),left+contentW-2,y+4,{align:'right'});
-    y+=11;
+    const remarkLines=supervisorText?pdf.splitTextToSize(supervisorText,contentW-8):[];
+    if(supervisorText){section('Supervisor Remark');const remarkHeight=Math.max(12,remarkLines.length*4.2+7);ensureSpace(remarkHeight);pdf.setDrawColor(...line);pdf.setLineWidth(.3);pdf.rect(left,y,contentW,remarkHeight,'S');pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(...ink);pdf.text(remarkLines,left+4,y+6);y+=remarkHeight;}
+    if(photoData.length){section('Verification Photos');const cellW=contentW/3,cellH=29;for(let photoIndex=0;photoIndex<photoData.length;photoIndex+=3){const batch=photoData.slice(photoIndex,photoIndex+3);ensureSpace(31);const rowY=y;pdf.setDrawColor(...line);pdf.rect(left,rowY,contentW,31,'S');for(let j=0;j<batch.length;j++){const px=left+j*cellW;if(j>0)pdf.line(px,rowY,px,rowY+31);try{const props=pdf.getImageProperties(batch[j]);const scale=Math.min((cellW-8)/props.width,(cellH-4)/props.height);const w=props.width*scale,h=props.height*scale;pdf.addImage(batch[j],'JPEG',px+(cellW-w)/2,rowY+(31-h)/2,w,h);}catch(photoError){console.warn('Could not render report photo:',photoError);}}y+=31;}}
+    if(['positive','negative'].includes(decision.toLowerCase())){section('Final Result');ensureSpace(10);pdf.setFont('helvetica','bold');pdf.setFontSize(10);const decisionColor=decision.toLowerCase()==='positive'?[0,128,80]:[190,45,45];pdf.setTextColor(...decisionColor);pdf.text(decision.toUpperCase(),left+contentW-4,y+5,{align:'right'});y+=10;}
    }
-   ensureSpace(18);
-   pdf.setFillColor(238,242,245);pdf.setDrawColor(...line);pdf.setLineWidth(.4);
-   pdf.rect(left,y,contentW,18,'FD');
-   pdf.setTextColor(25,35,45);pdf.setFont('helvetica','bold');pdf.setFontSize(9);
-   pdf.text('FINAL STATUS',left+5,y+7);
-   const decisions=typeDecisions.map(item=>item.decision.toLowerCase());
-   const finalDecision=decisions.length&&decisions.every(value=>value==='positive')?'POSITIVE':decisions.some(value=>value==='negative')?'NEGATIVE':String(reports[0]?.final_status||'PENDING').toUpperCase();
-   pdf.setTextColor(25,35,45);pdf.setFontSize(10);pdf.text(finalDecision,left+contentW-5,y+12,{align:'right'});
-   y+=18;
+   const decisions=typeDecisions.map(item=>item.decision.toLowerCase()).filter(value=>['positive','negative'].includes(value));
+   const finalDecision=decisions.length&&decisions.every(value=>value==='positive')?'POSITIVE':decisions.some(value=>value==='negative')?'NEGATIVE':'';
+   if(finalDecision){section('Final Result');ensureSpace(12);pdf.setFont('helvetica','bold');pdf.setFontSize(10);const finalColor=finalDecision==='POSITIVE'?[0,128,80]:[190,45,45];pdf.setTextColor(...finalColor);pdf.text(finalDecision,left+contentW-4,y+5,{align:'right'});y+=10;}
    const safeCustomerName=String(customerName||'Customer').trim().replace(/[^a-z0-9-_]+/gi,'-').replace(/^-+|-+$/g,'')||'Customer';
    const totalPages=pdf.getNumberOfPages();
    for(let page=1;page<=totalPages;page++){
     pdf.setPage(page);
     pdf.setDrawColor(205,210,215);pdf.setLineWidth(.25);pdf.line(left,pageH-13,pageW-right,pageH-13);
     pdf.setTextColor(105,110,115);pdf.setFont('helvetica','normal');pdf.setFontSize(7);
-    pdf.text('System Generated Report',left,pageH-8);
+    pdf.text('System Generated Report  |  Signature Not Required',pageW/2,pageH-8,{align:'center'});
     pdf.text('PAL VERIFY  |  '+page+' / '+totalPages,pageW-right,pageH-8,{align:'right'});
    }
    const fileName='PAL-VERIFY-'+safeCustomerName+'-Final-Report.pdf';
