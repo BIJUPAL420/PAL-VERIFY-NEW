@@ -773,6 +773,8 @@ function App(){
     pdf.setTextColor(25,35,45);pdf.setFont('helvetica','bold');pdf.setFontSize(16);
     pdf.text('PAL VERIFY',pageW/2,17,{align:'center'});
     pdf.setDrawColor(175,185,195);pdf.setLineWidth(.35);pdf.line(left,23,pageW-right,23);
+    // One continuous report table frame on every page.
+    pdf.setDrawColor(145,155,165);pdf.setLineWidth(.45);pdf.rect(left,27,contentW,pageH-45,'S');
     y=31;
    };
    const ensureSpace=(height)=>{
@@ -780,31 +782,31 @@ function App(){
    };
    const section=(title)=>{
     ensureSpace(13);
-    pdf.setFillColor(255,255,255);pdf.setDrawColor(150,160,170);pdf.setLineWidth(.35);
+    pdf.setFillColor(238,242,245);pdf.setDrawColor(...line);pdf.setLineWidth(.3);
     pdf.rect(left,y,contentW,9,'FD');
     pdf.setTextColor(25,35,45);pdf.setFont('helvetica','bold');pdf.setFontSize(8.5);
-    pdf.text(title.toUpperCase(),left+4,y+6);y+=12;
+    pdf.text(title.toUpperCase(),left+4,y+6);y+=9;
    };
    const drawGrid=(items)=>{
-    const rows=[];
-    for(let i=0;i<items.length;i+=2)rows.push(items.slice(i,i+2));
-    rows.forEach(row=>{
+    for(let i=0;i<items.length;i+=2){
+     const row=items.slice(i,i+2);
      const cells=row.map(([label,value])=>{
-      pdf.setFont('helvetica','bold');pdf.setFontSize(7);const labelLines=pdf.splitTextToSize(String(label).replace(/_/g,' ').toUpperCase(),colW-6);
-      pdf.setFont('helvetica','normal');pdf.setFontSize(9);const valueLines=pdf.splitTextToSize(textValue(value),colW-6);
-      return {labelLines,valueLines,height:Math.max(15,4+labelLines.length*3.2+valueLines.length*4.2)};
+      const cellW=row.length===1?contentW:contentW/2-3;
+      pdf.setFont('helvetica','bold');pdf.setFontSize(7);const labelLines=pdf.splitTextToSize(String(label).replace(/_/g,' ').toUpperCase(),cellW-8);
+      pdf.setFont('helvetica','normal');pdf.setFontSize(9);const valueLines=pdf.splitTextToSize(textValue(value),cellW-8);
+      return {labelLines,valueLines,height:Math.max(14,4+labelLines.length*3.1+valueLines.length*4)};
      });
      const rowH=Math.max(...cells.map(c=>c.height));
-     ensureSpace(rowH+2);
-     row.forEach((item,index)=>{
-      const x=left+index*(colW+gap),cell=cells[index];
-      pdf.setFillColor(255,255,255);pdf.setDrawColor(...line);pdf.roundedRect(x,y,colW,rowH,1.8,1.8,'FD');
-      pdf.setFillColor(...pale);pdf.roundedRect(x+0.8,y+0.8,colW-1.6,5.2,1,1,'F');
-      pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text(cell.labelLines,x+3,y+4.5);
-      pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.text(cell.valueLines,x+3,y+4.5+cell.labelLines.length*3.2+1.5);
+     ensureSpace(rowH);
+     pdf.setDrawColor(...line);pdf.setLineWidth(.3);pdf.rect(left,y,contentW,rowH,'S');
+     if(row.length===2)pdf.line(left+contentW/2,y,left+contentW/2,y+rowH);
+     row.forEach(([label,value],index)=>{
+      const cell=cells[index],x=left+(row.length===2?index*contentW/2:0);
+      pdf.setTextColor(...muted);pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.text(cell.labelLines,x+4,y+4);
+      pdf.setTextColor(...ink);pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.text(cell.valueLines,x+4,y+4+cell.labelLines.length*3.1+1.2);
      });
-     y+=rowH+2;
-    });
+     y+=rowH;
+    }
    };
    const imageToDataUrl=async(path)=>{
     // Prefer the authenticated Storage download; fall back to a short-lived signed URL.
@@ -884,28 +886,35 @@ function App(){
     const paths=mappedPaths.length?mappedPaths:allPaths;
     const photoData=[];
     for(const photoPath of paths){try{photoData.push(await imageToDataUrl(photoPath))}catch(photoError){console.warn('Could not add report photo:',photoError)}}
-    const remarkLines=pdf.splitTextToSize(supervisorText||' ',contentW*0.53-10);
-    const photoRows=Math.max(1,Math.ceil(photoData.length/2));
-    const cardHeight=Math.max(27,remarkLines.length*4.4+12,photoRows*27+12);
-    ensureSpace(cardHeight+17);
-    pdf.setDrawColor(...line);pdf.setFillColor(255,255,255);pdf.roundedRect(left,y,contentW,cardHeight,2,2,'FD');
-    const textX=left+4,photoX=left+contentW*0.55,photoW=contentW*0.43;
+    const remarkLines=pdf.splitTextToSize(supervisorText||'No supervisor remark recorded.',contentW-8);
+    const photoRows=Math.ceil(photoData.length/3);
+    const remarkHeight=Math.max(12,remarkLines.length*4.2+7);
+    ensureSpace(remarkHeight+ (photoRows?photoRows*31+2:0));
+    // Report paragraph is a full-width table row.
+    pdf.setDrawColor(...line);pdf.setLineWidth(.3);pdf.rect(left,y,contentW,remarkHeight,'S');
     pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(...ink);
-    if(supervisorText)pdf.text(remarkLines,textX,y+8);
+    pdf.text(remarkLines,left+4,y+6);
+    y+=remarkHeight;
+    // Photos are placed in their own bordered table cells below the paragraph.
     if(photoData.length){
-     const photoGap=2,cellW=(photoW-photoGap)/2,cellH=23;
-     for(let photoIndex=0;photoIndex<photoData.length;photoIndex++){
-      const col=photoIndex%2,row=Math.floor(photoIndex/2),px=photoX+col*(cellW+photoGap),py=y+3+row*27;
-      try{
-       const props=pdf.getImageProperties(photoData[photoIndex]);
-       const scale=Math.min((cellW-2)/props.width,(cellH-2)/props.height);
-       const w=props.width*scale,h=props.height*scale;
-       pdf.setDrawColor(...line);pdf.roundedRect(px,py,cellW,cellH,1,1,'S');
-       pdf.addImage(photoData[photoIndex],'JPEG',px+(cellW-w)/2,py+(cellH-h)/2,w,h);
-      }catch(photoError){console.warn('Could not render report photo:',photoError)}
+     const photoGap=2,cellW=contentW/3,cellH=29;
+     for(let photoIndex=0;photoIndex<photoData.length;photoIndex+=3){
+      const batch=photoData.slice(photoIndex,photoIndex+3);
+      ensureSpace(31);
+      const rowY=y;pdf.setDrawColor(...line);pdf.rect(left,rowY,contentW,31,'S');
+      for(let j=0;j<batch.length;j++){
+       const px=left+j*cellW;
+       if(j>0)pdf.line(px,rowY,px,rowY+31);
+       try{
+        const props=pdf.getImageProperties(batch[j]);
+        const scale=Math.min((cellW-8)/props.width,(cellH-4)/props.height);
+        const w=props.width*scale,h=props.height*scale;
+        pdf.addImage(batch[j],'JPEG',px+(cellW-w)/2,rowY+(31-h)/2,w,h);
+       }catch(photoError){console.warn('Could not render report photo:',photoError)}
+      }
+      y+=31;
      }
     }
-    y+=cardHeight+3;
     ensureSpace(10);
     pdf.setFont('helvetica','bold');pdf.setFontSize(9);
     const decisionColor=decision.toLowerCase()==='positive'?[0,128,80]:decision.toLowerCase()==='negative'?[190,45,45]:muted;
@@ -913,15 +922,15 @@ function App(){
     pdf.text(decision.toUpperCase(),left+contentW-2,y+4,{align:'right'});
     y+=11;
    }
-   ensureSpace(24);
-   pdf.setFillColor(255,255,255);pdf.setDrawColor(120,130,140);pdf.setLineWidth(.5);
-   pdf.rect(left,y,contentW,17,'FD');
+   ensureSpace(18);
+   pdf.setFillColor(238,242,245);pdf.setDrawColor(...line);pdf.setLineWidth(.4);
+   pdf.rect(left,y,contentW,18,'FD');
    pdf.setTextColor(25,35,45);pdf.setFont('helvetica','bold');pdf.setFontSize(9);
-   pdf.text('FINAL REMARK',left+5,y+7);
+   pdf.text('FINAL STATUS',left+5,y+7);
    const decisions=typeDecisions.map(item=>item.decision.toLowerCase());
    const finalDecision=decisions.length&&decisions.every(value=>value==='positive')?'POSITIVE':decisions.some(value=>value==='negative')?'NEGATIVE':String(reports[0]?.final_status||'PENDING').toUpperCase();
-   pdf.setTextColor(25,35,45);pdf.setFontSize(10);pdf.text(finalDecision,left+contentW-5,y+11,{align:'right'});
-   y+=23;
+   pdf.setTextColor(25,35,45);pdf.setFontSize(10);pdf.text(finalDecision,left+contentW-5,y+12,{align:'right'});
+   y+=18;
    const safeCustomerName=String(customerName||'Customer').trim().replace(/[^a-z0-9-_]+/gi,'-').replace(/^-+|-+$/g,'')||'Customer';
    const totalPages=pdf.getNumberOfPages();
    for(let page=1;page<=totalPages;page++){
