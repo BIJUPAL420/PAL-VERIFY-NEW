@@ -908,7 +908,8 @@ function App(){
     y+=cardHeight+3;
     ensureSpace(10);
     pdf.setFont('helvetica','bold');pdf.setFontSize(9);
-    pdf.setTextColor(decision.toLowerCase()==='positive'?0:decision.toLowerCase()==='negative'?190:muted,decision.toLowerCase()==='positive'?128:decision.toLowerCase()==='negative'?45:muted,decision.toLowerCase()==='positive'?80:decision.toLowerCase()==='negative'?45:muted);
+    const decisionColor=decision.toLowerCase()==='positive'?[0,128,80]:decision.toLowerCase()==='negative'?[190,45,45]:muted;
+    pdf.setTextColor(...decisionColor);
     pdf.text(decision.toUpperCase(),left+contentW-2,y+4,{align:'right'});
     y+=11;
    }
