@@ -378,7 +378,8 @@ function App(){
   finally{setLoading(false)}
  }
  async function changeStatus(c,status){const{error}=await db.from('cases').update({status}).eq('id',c.id);if(error)setError(error.message);else loadData()}
- function returnCaseToSupervisor(c){const ownTypes=(c.assigned_verification_types?.length?c.assigned_verification_types:(c.verification_types?.length?c.verification_types:[c.type])).filter(Boolean);setReturningCase(c);setReturningVerificationType(ownTypes[0]||'');setReturnReasonDraft('');setReturnTarget('supervisor');setError('')}\n function returnCaseToAdminCompany(c){setReturningCase(c);setReturningVerificationType('');setReturnReasonDraft('');setReturnTarget('admin_company');setError('')}
+ function returnCaseToSupervisor(c){const ownTypes=(c.assigned_verification_types?.length?c.assigned_verification_types:(c.verification_types?.length?c.verification_types:[c.type])).filter(Boolean);setReturningCase(c);setReturningVerificationType(ownTypes[0]||'');setReturnReasonDraft('');setReturnTarget('supervisor');setError('')}
+ function returnCaseToAdminCompany(c){setReturningCase(c);setReturningVerificationType('');setReturnReasonDraft('');setReturnTarget('admin_company');setError('')}
  async function submitCaseReturn(e){
   e.preventDefault();
   if(!returningCase)return;
@@ -1010,7 +1011,8 @@ function VerificationCaseCards({rows,role,users=[],onView,onAssign,onAssignSuper
    <div className="verification-case-card-meta"><b>Type:</b> {(c.verification_types?.length?c.verification_types:[c.type]).filter(Boolean).join(', ')||'—'}</div>
    <div className="verification-case-card-meta"><b>Company:</b> {c.organization_name||c.product_name||'—'}</div>
    {r==='supervisor'?<div className="verification-case-card-meta"><b>Verifier:</b> {verifier?.full_name||verifier?.email||'Not assigned'}</div>:<div className="verification-case-card-meta"><b>Supervisor:</b> {supervisor?.full_name||supervisor?.email||'Not assigned'}</div>}
-   <div className="verification-case-card-meta"><b>Created:</b> {c.created_at?new Date(c.created_at).toLocaleDateString():'—'}</div>\n   {['admin','company'].includes(r)&&returnReasons[c.id]&&<div className="verification-case-card-meta"><b>Supervisor Return Reason:</b> {returnReasons[c.id].reason||'No reason provided'}</div>}
+   <div className="verification-case-card-meta"><b>Created:</b> {c.created_at?new Date(c.created_at).toLocaleDateString():'—'}</div>
+   {['admin','company'].includes(r)&&returnReasons[c.id]&&<div className="verification-case-card-meta"><b>Supervisor Return Reason:</b> {returnReasons[c.id].reason||'No reason provided'}</div>}
    <div className="verification-case-card-actions">
     {r==='verifier'&&<a className="case-location-link verifier-location-action" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(getCaseAddress(c)||[c.customer_name||c.employee_name,c.phone].filter(Boolean).join(' '))} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()} title="Open customer location in Google Maps"><span className="case-location-pin"><MapPin size={17}/></span><span>Open Map</span></a>}
     <button type="button" className="secondary" onClick={()=>onView(c)}>{r==='verifier'?'Open Case':'View Details'}</button>
