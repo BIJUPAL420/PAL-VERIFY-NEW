@@ -232,7 +232,6 @@ function App(){
   if(!assignTarget)return;
   const types=(assignTarget.verification_types?.length?assignTarget.verification_types:[assignTarget.type]).filter(Boolean);
   const existingAssignments=assignTarget.verification_assignments||[];
-  const lockedTypes=types.filter(type=>existingAssignments.some(a=>a.verification_type===type));
   const availableTypes=types.filter(type=>!existingAssignments.some(a=>a.verification_type===type));
   if(!availableTypes.length){setError('All verification types are already assigned. They can be assigned again only after the Verifier returns them to the Supervisor.');return}
   const missing=availableTypes.filter(type=>!selectedTypeVerifierIds[type]);
