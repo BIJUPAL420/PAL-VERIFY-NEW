@@ -55,7 +55,7 @@ function generateSupervisorReviewNarrative(type,entries,verifierRemark){
  const details=(entries||[]).filter(x=>String(x.value??'').trim()).map(x=>String(x.label||'').replace(/[?:]+$/,'')+' was recorded as '+String(x.value).trim());
  const remark=String(verifierRemark||'').trim();
  if(!details.length&&!remark)return '';
- let paragraph='I have reviewed the submitted '+String(type||'field verification').toLowerCase()+' report and the details recorded by the verifier.';
+ let paragraph='We have reviewed the submitted '+String(type||'field verification').toLowerCase()+' report and the details recorded by our field team.';
  if(details.length)paragraph+=' The verification details are as follows: '+details.join('; ')+'.';
  if(remark)paragraph+=' The verifier’s field remarks state: '+remark.replace(/[\\s]+/g,' ').replace(/[.\\s]+$/,'')+'.';
  paragraph+=' This review is based on the information and observations available in the submitted report.';
