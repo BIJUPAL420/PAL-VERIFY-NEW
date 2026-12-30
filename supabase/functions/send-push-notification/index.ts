@@ -64,8 +64,8 @@ Deno.serve(async (req) => {
     const { data: authData, error: authError } = await callerClient.auth.getUser();
     if (authError || !authData.user) return Response.json({ error: "Invalid session" }, { status: 401, headers: cors });
     const admin = createClient(supabaseUrl, serviceKey);
-    const { data: caller } = await admin.from("profiles").select("id,role").eq("id", authData.user.id).maybeSingle();
-    if (!caller) return Response.json({ error: "Profile not found" }, { status: 403, headers: cors });
+    const { data: caller } = await admin.from("profiles").select("id,role,verification_company_id").eq("id", authData.user.id).maybeSingle();
+    if (!caller || !caller.verification_company_id || (authData.user.email || "").toLowerCase() === "bijupalacc@gmail.com") return Response.json({ error: "Only a Verification Company user can send tenant notifications." }, { status: 403, headers: cors });
 
     const body = await req.json();
     const event = String(body.event || "");
@@ -75,6 +75,7 @@ Deno.serve(async (req) => {
     }
     const { data: c, error: caseError } = await admin.from("cases").select("id,case_number,customer_name,employee_name,created_by,supervisor_id,verifier_id,status").eq("id", caseId).maybeSingle();
     if (caseError || !c) return Response.json({ error: "Case not found" }, { status: 404, headers: cors });
+    if (c.verification_company_id !== caller.verification_company_id) return Response.json({ error: "This case belongs to another Verification Company." }, { status: 403, headers: cors });
 
     let recipientIds: string[] = [];
     let title = "PAL VERIFY";
@@ -99,7 +100,7 @@ Deno.serve(async (req) => {
     }
     if (!recipientIds.length) return Response.json({ ok: true, sent: 0 }, { headers: cors });
 
-    const { data: tokens, error: tokenError } = await admin.from("device_push_tokens").select("id,device_token,user_id").in("user_id", recipientIds);
+    const { data: tokens, error: tokenError } = await admin.from("device_push_tokens").select("id,device_token,user_id").in("user_id", recipientIds).eq("verification_company_id", caller.verification_company_id);
     if (tokenError) throw tokenError;
     if (!tokens?.length) return Response.json({ ok: true, sent: 0, reason: "No registered Android devices for recipient." }, { headers: cors });
 
