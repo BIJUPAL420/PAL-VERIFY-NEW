@@ -806,7 +806,7 @@ function App(){
      const sectionPhotos=paths.length?paths:(typeIndex===0&&!allPaths.some(path=>types.some(t=>String(path).includes('/'+String(t).toLowerCase().replace(/[^a-z0-9]+/g,'_')+'/')))?allPaths:[]);
      const supervisorText=String(review.remark||'').trim();
      const decision=String(review.decision||'').trim();
-     if(decision)typeDecisions.push(decision);
+     if(decision)typeDecisions.push({type,decision});
      section(String(type));
      // Print every verifier-entered field for this verification type before review details.
      const fieldPrefix=key+'_';
@@ -835,57 +835,31 @@ function App(){
       pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...muted);
       pdf.text('No saved verification details found.',left,y+4);y+=8;
      }
-     // Supervisor remark follows the complete verification details.
-     pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...muted);
-     pdf.text('SUPERVISOR REMARKS',left,y+4);
-     pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(...ink);
-     const remarkLines=pdf.splitTextToSize(supervisorText||'No supervisor remark added.',contentW-5);
-     const remarkHeight=Math.max(9,remarkLines.length*4.5+5);
-     ensureSpace(remarkHeight+7);
-     pdf.text(remarkLines,left,y+10);
-     y+=remarkHeight+3;
-     // All visit photos for this verification type, arranged three across.
-     pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...muted);
-     pdf.text('VISIT PHOTOS',left,y+4);y+=8;
-     if(sectionPhotos.length){
-      for(let photoIndex=0;photoIndex<sectionPhotos.length;photoIndex++){
-       const col=photoIndex%3;
-       if(col===0)ensureSpace(34);
-       const photoX=left+col*(contentW/3),photoW=contentW/3-4,photoH=25;
-       try{
-        const dataUrl=await imageToDataUrl(sectionPhotos[photoIndex]);
-        const props=pdf.getImageProperties(dataUrl);
-        const scale=Math.min((photoW-2)/props.width,(photoH-2)/props.height);
-        const w=props.width*scale,h=props.height*scale;
-        pdf.addImage(dataUrl,'JPEG',photoX+(photoW-w)/2,y+(photoH-h)/2,w,h);
-       }catch(photoError){
-        pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(...muted);
-        pdf.text('Photo unavailable',photoX+2,y+10);
-       }
-       if(col===2||photoIndex===sectionPhotos.length-1)y+=30;
-      }
-     }else{
-      pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...muted);
-      pdf.text('No visit photo uploaded.',left,y+3);y+=9;
-     }
-     // Each verification type's decision is shown after its photos.
-     ensureSpace(16);
-     pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...muted);
-     pdf.text('DECISION',left,y+4);
-     pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(...teal);
-     pdf.text(decision||'Not recorded',left+28,y+4);
+     // A separate card for this verification type: supervisor paragraph beside its own photos.
+     const remarkLines=pdf.splitTextToSize(supervisorText||'No supervisor remark added.',contentW*0.53-10);
+     const photoData=[];
+     for(const photoPath of sectionPhotos){try{photoData.push(await imageToDataUrl(photoPath))}catch(photoError){console.warn('Could not add report photo:',photoError)}}
+     const photoRows=Math.max(1,Math.ceil(photoData.length/2));
+     const cardHeight=Math.max(28,remarkLines.length*4.4+18,photoRows*27+17);
+     ensureSpace(cardHeight+5);
+     pdf.setDrawColor(...line);pdf.setFillColor(255,255,255);pdf.roundedRect(left,y,contentW,cardHeight,2,2,'FD');
+     const textX=left+4,photoX=left+contentW*0.55,photoW=contentW*0.43;
+     pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...teal);pdf.text('SUPERVISOR REMARK',textX,y+7);
+     pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(...ink);pdf.text(remarkLines,textX,y+14);
+     pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...teal);pdf.text('VERIFICATION PHOTOS',photoX,y+7);
+     if(photoData.length){const photoGap=2,cellW=(photoW-photoGap)/2,cellH=23;for(let photoIndex=0;photoIndex<photoData.length;photoIndex++){const col=photoIndex%2,row=Math.floor(photoIndex/2),px=photoX+col*(cellW+photoGap),py=y+10+row*27;try{const props=pdf.getImageProperties(photoData[photoIndex]);const scale=Math.min((cellW-2)/props.width,(cellH-2)/props.height);const w=props.width*scale,h=props.height*scale;pdf.setDrawColor(...line);pdf.roundedRect(px,py,cellW,cellH,1,1,'S');pdf.addImage(photoData[photoIndex],'JPEG',px+(cellW-w)/2,py+(cellH-h)/2,w,h)}catch(photoError){pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(...muted);pdf.text('Photo unavailable',px+2,py+12)}}}
+     else{pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...muted);pdf.text('No visit photos uploaded.',photoX,y+17)}
+     y+=cardHeight+5;
      y+=12;
     }
-    // Overall decision appears once, after every verification type has been reviewed.
-    ensureSpace(22);
-    const uniqueDecisions=[...new Set(typeDecisions.map(value=>value.toLowerCase()))];
-    const finalDecision=uniqueDecisions.length===1?typeDecisions[0]:(uniqueDecisions.length>1?'Mixed':String(r.final_status||'Not recorded'));
-    pdf.setFillColor(...navy);pdf.roundedRect(left,y,contentW,15,2,2,'F');
-    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(9);
-    pdf.text('FINAL DECISION',left+5,y+9);
-    pdf.setTextColor(...gold);pdf.setFontSize(11);
-    pdf.text(finalDecision.toUpperCase(),pageW-right-5,y+9,{align:'right'});
-    y+=22;
+    // List every verification type's decision together at the end of the PDF.
+    const decisionRows=typeDecisions.length?typeDecisions.map(item=>[item.type,item.decision||'Not recorded']):[['Final Decision',String(r.final_status||'Not recorded')]];
+    const decisionHeight=14+decisionRows.length*8;
+    ensureSpace(decisionHeight+5);
+    pdf.setFillColor(...navy);pdf.roundedRect(left,y,contentW,decisionHeight,2,2,'F');
+    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.text('FINAL DECISIONS',left+5,y+8);
+    decisionRows.forEach((item,index)=>{const rowY=y+15+index*8;pdf.setTextColor(255,255,255);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.text(String(item[0]).slice(0,60),left+5,rowY);pdf.setTextColor(...gold);pdf.setFont('helvetica','bold');pdf.text(String(item[1]).toUpperCase(),pageW-right-5,rowY,{align:'right'})});
+    y+=decisionHeight+7;
    }
    const safeCustomerName=String(customerName||'Customer').trim().replace(/[^a-z0-9-_]+/gi,'-').replace(/^-+|-+$/g,'')||'Customer';
    const fileName='PAL-VERIFY-'+safeCustomerName+(onlyReportId?'-Field-Report':'-Final-Reports')+'.pdf';
