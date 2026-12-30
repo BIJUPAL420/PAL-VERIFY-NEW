@@ -711,31 +711,22 @@ function App(){
     if(typeof value==='object')return Array.isArray(value)?value.join(', '):JSON.stringify(value);
     return String(value);
    };
-   const pageHeader=(subtitle)=>{
-    pdf.setFillColor(8,22,43);pdf.rect(0,0,pageW,29,'F');
-    pdf.setFillColor(...teal);pdf.rect(pageW-42,0,42,1.2,'F');
-    pdf.setFillColor(22,49,78);pdf.circle(pageW-8,7,19,'F');
-    pdf.setFillColor(...gold);pdf.rect(0,0,4,29,'F');
-    pdf.setFillColor(...teal);pdf.circle(left+6,14,7,'F');
-    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.text('PV',left+6,16.5,{align:'center'});
-    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(17);pdf.text('PAL VERIFY',left+17,12);
-    pdf.setTextColor(...gold);pdf.setFontSize(7.5);pdf.text('TRUST  •  VERIFY  •  REPORT',left+17,19);
-    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','normal');pdf.setFontSize(7.5);
-    pdf.text(String(subtitle||'FIELD VERIFICATION REPORT').slice(0,70),pageW-right,20,{align:'right'});
-    pdf.setFillColor(...gold);pdf.rect(left,29,contentW,1.2,'F');
-    pdf.setTextColor(...muted);pdf.setFont('helvetica','normal');pdf.setFontSize(6);pdf.text('CONFIDENTIAL • AUTHENTICATED FIELD RECORD',left,33);
-    y=36;
+   const pageHeader=()=>{
+    pdf.setFillColor(255,255,255);pdf.rect(0,0,pageW,pageH,'F');
+    pdf.setTextColor(25,35,45);pdf.setFont('helvetica','bold');pdf.setFontSize(16);
+    pdf.text('PAL VERIFY',pageW/2,17,{align:'center'});
+    pdf.setDrawColor(175,185,195);pdf.setLineWidth(.35);pdf.line(left,23,pageW-right,23);
+    y=31;
    };
    const ensureSpace=(height)=>{
-    if(y+height>pageH-16){pdf.addPage();pageHeader('FIELD VERIFICATION REPORT')}
+    if(y+height>pageH-22){pdf.addPage();pageHeader()}
    };
    const section=(title)=>{
     ensureSpace(13);
-    pdf.setFillColor(...navy);pdf.roundedRect(left,y,contentW,9,1.8,1.8,'F');
-    pdf.setFillColor(...gold);pdf.roundedRect(left,y,2.5,9,0.8,0.8,'F');
-    pdf.setFillColor(...teal);pdf.circle(left+contentW-5,y+4.5,2,'F');
-    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(8.5);
-    pdf.text(title.toUpperCase(),left+5,y+6);y+=12;
+    pdf.setFillColor(255,255,255);pdf.setDrawColor(150,160,170);pdf.setLineWidth(.35);
+    pdf.rect(left,y,contentW,9,'FD');
+    pdf.setTextColor(25,35,45);pdf.setFont('helvetica','bold');pdf.setFontSize(8.5);
+    pdf.text(title.toUpperCase(),left+4,y+6);y+=12;
    };
    const drawGrid=(items)=>{
     const rows=[];
@@ -787,7 +778,7 @@ function App(){
      return canvas.toDataURL('image/jpeg',0.9);
     }finally{URL.revokeObjectURL(objectUrl)}
    };
-   pageHeader('CUSTOMER: '+customerName);
+   pageHeader();
    const caseRow=cases.find(x=>x.id===targetCaseId)||{};
    section('Customer Details');
    const customerRows=[
@@ -865,14 +856,23 @@ function App(){
     y+=11;
    }
    ensureSpace(24);
-   pdf.setFillColor(...navy);pdf.roundedRect(left,y,contentW,17,2,2,'F');
-   pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(9);
+   pdf.setFillColor(255,255,255);pdf.setDrawColor(120,130,140);pdf.setLineWidth(.5);
+   pdf.rect(left,y,contentW,17,'FD');
+   pdf.setTextColor(25,35,45);pdf.setFont('helvetica','bold');pdf.setFontSize(9);
    pdf.text('FINAL REMARK',left+5,y+7);
    const decisions=typeDecisions.map(item=>item.decision.toLowerCase());
    const finalDecision=decisions.length&&decisions.every(value=>value==='positive')?'POSITIVE':decisions.some(value=>value==='negative')?'NEGATIVE':String(reports[0]?.final_status||'PENDING').toUpperCase();
-   pdf.setTextColor(...gold);pdf.setFontSize(10);pdf.text(finalDecision,left+contentW-5,y+11,{align:'right'});
+   pdf.setTextColor(25,35,45);pdf.setFontSize(10);pdf.text(finalDecision,left+contentW-5,y+11,{align:'right'});
    y+=23;
    const safeCustomerName=String(customerName||'Customer').trim().replace(/[^a-z0-9-_]+/gi,'-').replace(/^-+|-+$/g,'')||'Customer';
+   const totalPages=pdf.getNumberOfPages();
+   for(let page=1;page<=totalPages;page++){
+    pdf.setPage(page);
+    pdf.setDrawColor(205,210,215);pdf.setLineWidth(.25);pdf.line(left,pageH-13,pageW-right,pageH-13);
+    pdf.setTextColor(105,110,115);pdf.setFont('helvetica','normal');pdf.setFontSize(7);
+    pdf.text('System Generated Report',left,pageH-8);
+    pdf.text('PAL VERIFY  |  '+page+' / '+totalPages,pageW-right,pageH-8,{align:'right'});
+   }
    const fileName='PAL-VERIFY-'+safeCustomerName+'-Final-Report.pdf';
    await saveGeneratedPdf(pdf,fileName);
   }catch(err){setError('Could not generate PDF: '+(err?.message||String(err)))}
