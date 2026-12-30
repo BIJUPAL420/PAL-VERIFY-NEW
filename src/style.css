@@ -5948,3 +5948,23 @@ tbody tr:nth-child(even),tbody tr:hover{background:#fafbfc!important}
  .salary-slip-amount{margin-left:55px;text-align:left;min-width:calc(50% - 55px)}
  .salary-slip-row>button{margin-left:auto}
 }
+
+/* Payroll page: keep text and content areas clean, without outlined boxes. */
+.salary-workspace .salary-panel,
+.salary-workspace .salary-month-picker,
+.salary-workspace .salary-employee-list article,
+.salary-workspace .salary-employee-row,
+.salary-workspace .salary-slip-row,
+.salary-workspace .salary-empty,
+.salary-workspace .salary-message,
+.salary-workspace input,
+.salary-workspace .salary-rate-input>div{
+ border:0!important;
+ box-shadow:none!important;
+}
+.salary-workspace .salary-employee-list article,
+.salary-workspace .salary-slip-row,
+.salary-workspace .salary-empty,
+.salary-workspace .salary-month-picker,
+.salary-workspace .salary-message{background:transparent}
+.salary-workspace .salary-employee-list article>div[style*="border-top"]{border-top:0!important}
