@@ -775,96 +775,92 @@ function App(){
     }finally{URL.revokeObjectURL(objectUrl)}
    };
    pageHeader('CUSTOMER: '+customerName);
-   for(let index=0;index<reports.length;index++){
-    const r=reports[index],c=cases.find(x=>x.id===r.case_id)||{};
-    if(index>0){pdf.addPage();pageHeader('FIELD REPORT '+(index+1))}
-    section('Customer Details');
-    const customerRows=[
-     ['Customer Name',c.customer_name||customerName],
-     ['Phone Number',c.phone||'—'],
-     ['Case Number',c.case_number||r.case_id],
-     ['Address',c.address||'—'],
-     ['Company / Product',[c.product_name||c.company_name,c.product_code].filter(Boolean).join(' · ')||'—']
-    ];
-    customerRows.forEach(([label,value])=>{
-     ensureSpace(10);
-     pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...muted);
-     pdf.text(label+':',left,y+4);
-     pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(...ink);
-     const lines=pdf.splitTextToSize(textValue(value),contentW-43);
-     pdf.text(lines,left+43,y+4);
-     y+=Math.max(8,lines.length*4.2+3);
-    });
-    const types=(Array.isArray(c.verification_types)&&c.verification_types.length?c.verification_types:[c.type||'Verification']).filter(Boolean);
-    const allPaths=Array.isArray(r.photo_paths)?r.photo_paths:[];
+   const caseRow=cases.find(x=>x.id===targetCaseId)||{};
+   section('Customer Details');
+   const customerRows=[
+    ['Customer Name',caseRow.customer_name||customerName],
+    ['Father / Spouse Name',caseRow.father_name||caseRow.spouse_name],
+    ['Phone Number',caseRow.phone||caseRow.phone_number],
+    ['Case Number',caseRow.case_number],
+    ['Company / Product',[caseRow.product_name||caseRow.company_name||caseRow.organization_name,caseRow.product_code].filter(Boolean).join(' - ')],
+    ['Employee Name',caseRow.employee_name],
+    ['Document Name',caseRow.document_name],
+    ['Verification Trigger',caseRow.trigger]
+   ].filter(([,value])=>value!==undefined&&value!==null&&String(value).trim()!=='');
+   drawGrid(customerRows);
+   const typeReports=reports.map(report=>{
+    const rawType=String(report.verification_type||'').trim();
+    return {report,type:rawType||String((caseRow.verification_types||[])[0]||caseRow.type||'Verification')};
+   });
+   const typeDecisions=[];
+   for(let index=0;index<typeReports.length;index++){
+    const {report:r,type}=typeReports[index];
+    const key=String(type).toLowerCase().replace(/[^a-z0-9]+/g,'_');
     const findings=r.findings&&typeof r.findings==='object'?r.findings:{};
-    const typeDecisions=[];
-    for(let typeIndex=0;typeIndex<types.length;typeIndex++){
-     const type=types[typeIndex];
-     const key=String(type).toLowerCase().replace(/[^a-z0-9]+/g,'_');
-     const review=findings._supervisor_reviews?.[key]||{};
-     const mappedPaths=Array.isArray(findings[key+'_visit_photo_paths'])?findings[key+'_visit_photo_paths']:[];
-     const paths=mappedPaths.length?mappedPaths:allPaths.filter(path=>String(path).includes('/'+key+'/'));
-     const sectionPhotos=paths.length?paths:(typeIndex===0&&!allPaths.some(path=>types.some(t=>String(path).includes('/'+String(t).toLowerCase().replace(/[^a-z0-9]+/g,'_')+'/')))?allPaths:[]);
-     const supervisorText=String(review.remark||'').trim();
-     const decision=String(review.decision||'').trim();
-     if(decision)typeDecisions.push({type,decision});
-     section(String(type));
-     // Print every verifier-entered field for this verification type before review details.
-     const fieldPrefix=key+'_';
-     const knownFields=getVerificationFields(type).map(([field,label])=>({
-      key:fieldPrefix+field,
-      label:type==='Business Verification'&&field==='address_pincode'?'Business Address & PIN Code':label
-     }));
-     const usedFieldKeys=new Set();
-     const detailRows=[];
-     knownFields.forEach(item=>{
-      usedFieldKeys.add(item.key);
-      const value=findings[item.key];
-      if(value!==undefined&&value!==null&&String(value).trim()!=='')detailRows.push([item.label,value]);
-     });
-     Object.entries(findings).forEach(([field,value])=>{
-      if(field.startsWith(fieldPrefix)&&!field.endsWith('_visit_photo_paths')&&!field.endsWith('_section_remarks')&&!usedFieldKeys.has(field)&&value!==undefined&&value!==null&&String(value).trim()!==''){
-       const label=field.slice(fieldPrefix.length).replace(/_/g,' ').replace(/\\b\\w/g,ch=>ch.toUpperCase());
-       detailRows.push([type==='Business Verification'&&field===fieldPrefix+'business_address'?'Business Address':label,value]);
-      }
-     });
-     if(detailRows.length){
-      pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...muted);
-      pdf.text(type==='Business Verification'?'BUSINESS DETAILS':'VERIFICATION DETAILS',left,y+4);y+=7;
-      drawGrid(detailRows);
-     }else{
-      pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...muted);
-      pdf.text('No saved verification details found.',left,y+4);y+=8;
+    const review=findings._supervisor_reviews?.[key]||{};
+    const supervisorText=String(review.remark||'').trim();
+    const decision=String(review.decision||'').trim()||'Not recorded';
+    typeDecisions.push({type,decision});
+    section(type);
+    const fieldPrefix=key+'_';
+    const knownFields=getVerificationFields(type).map(([field,label])=>({key:fieldPrefix+field,label}));
+    const usedFieldKeys=new Set();
+    const detailRows=[];
+    knownFields.forEach(item=>{
+     usedFieldKeys.add(item.key);
+     const value=findings[item.key];
+     if(value!==undefined&&value!==null&&String(value).trim()!=='')detailRows.push([item.label,value]);
+    });
+    Object.entries(findings).forEach(([field,value])=>{
+     if(field.startsWith(fieldPrefix)&&!field.endsWith('_visit_photo_paths')&&!field.endsWith('_section_remarks')&&!usedFieldKeys.has(field)&&value!==undefined&&value!==null&&String(value).trim()!==''){
+      const label=field.slice(fieldPrefix.length).replace(/_/g,' ').replace(/\\b\\w/g,ch=>ch.toUpperCase());
+      detailRows.push([label,value]);
      }
-     // A separate card for this verification type: supervisor paragraph beside its own photos.
-     const remarkLines=pdf.splitTextToSize(supervisorText||'No supervisor remark added.',contentW*0.53-10);
-     const photoData=[];
-     for(const photoPath of sectionPhotos){try{photoData.push(await imageToDataUrl(photoPath))}catch(photoError){console.warn('Could not add report photo:',photoError)}}
-     const photoRows=Math.max(1,Math.ceil(photoData.length/2));
-     const cardHeight=Math.max(28,remarkLines.length*4.4+18,photoRows*27+17);
-     ensureSpace(cardHeight+5);
-     pdf.setDrawColor(...line);pdf.setFillColor(255,255,255);pdf.roundedRect(left,y,contentW,cardHeight,2,2,'FD');
-     const textX=left+4,photoX=left+contentW*0.55,photoW=contentW*0.43;
-     pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...teal);pdf.text('SUPERVISOR REMARK',textX,y+7);
-     pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(...ink);pdf.text(remarkLines,textX,y+14);
-     pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(...teal);pdf.text('VERIFICATION PHOTOS',photoX,y+7);
-     if(photoData.length){const photoGap=2,cellW=(photoW-photoGap)/2,cellH=23;for(let photoIndex=0;photoIndex<photoData.length;photoIndex++){const col=photoIndex%2,row=Math.floor(photoIndex/2),px=photoX+col*(cellW+photoGap),py=y+10+row*27;try{const props=pdf.getImageProperties(photoData[photoIndex]);const scale=Math.min((cellW-2)/props.width,(cellH-2)/props.height);const w=props.width*scale,h=props.height*scale;pdf.setDrawColor(...line);pdf.roundedRect(px,py,cellW,cellH,1,1,'S');pdf.addImage(photoData[photoIndex],'JPEG',px+(cellW-w)/2,py+(cellH-h)/2,w,h)}catch(photoError){pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(...muted);pdf.text('Photo unavailable',px+2,py+12)}}}
-     else{pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...muted);pdf.text('No visit photos uploaded.',photoX,y+17)}
-     y+=cardHeight+5;
-     y+=12;
+    });
+    // Keep the report simple: supervisor's paragraph and its related photos only.
+    const mappedPaths=Array.isArray(findings[key+'_visit_photo_paths'])?findings[key+'_visit_photo_paths']:[];
+    const allPaths=Array.isArray(r.photo_paths)?r.photo_paths:[];
+    const paths=mappedPaths.length?mappedPaths:allPaths;
+    const photoData=[];
+    for(const photoPath of paths){try{photoData.push(await imageToDataUrl(photoPath))}catch(photoError){console.warn('Could not add report photo:',photoError)}}
+    const remarkLines=pdf.splitTextToSize(supervisorText||' ',contentW*0.53-10);
+    const photoRows=Math.max(1,Math.ceil(photoData.length/2));
+    const cardHeight=Math.max(27,remarkLines.length*4.4+12,photoRows*27+12);
+    ensureSpace(cardHeight+17);
+    pdf.setDrawColor(...line);pdf.setFillColor(255,255,255);pdf.roundedRect(left,y,contentW,cardHeight,2,2,'FD');
+    const textX=left+4,photoX=left+contentW*0.55,photoW=contentW*0.43;
+    pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(...ink);
+    if(supervisorText)pdf.text(remarkLines,textX,y+8);
+    if(photoData.length){
+     const photoGap=2,cellW=(photoW-photoGap)/2,cellH=23;
+     for(let photoIndex=0;photoIndex<photoData.length;photoIndex++){
+      const col=photoIndex%2,row=Math.floor(photoIndex/2),px=photoX+col*(cellW+photoGap),py=y+3+row*27;
+      try{
+       const props=pdf.getImageProperties(photoData[photoIndex]);
+       const scale=Math.min((cellW-2)/props.width,(cellH-2)/props.height);
+       const w=props.width*scale,h=props.height*scale;
+       pdf.setDrawColor(...line);pdf.roundedRect(px,py,cellW,cellH,1,1,'S');
+       pdf.addImage(photoData[photoIndex],'JPEG',px+(cellW-w)/2,py+(cellH-h)/2,w,h);
+      }catch(photoError){console.warn('Could not render report photo:',photoError)}
+     }
     }
-    // List every verification type's decision together at the end of the PDF.
-    const decisionRows=typeDecisions.length?typeDecisions.map(item=>[item.type,item.decision||'Not recorded']):[['Final Decision',String(r.final_status||'Not recorded')]];
-    const decisionHeight=14+decisionRows.length*8;
-    ensureSpace(decisionHeight+5);
-    pdf.setFillColor(...navy);pdf.roundedRect(left,y,contentW,decisionHeight,2,2,'F');
-    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.text('FINAL DECISIONS',left+5,y+8);
-    decisionRows.forEach((item,index)=>{const rowY=y+15+index*8;pdf.setTextColor(255,255,255);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.text(String(item[0]).slice(0,60),left+5,rowY);pdf.setTextColor(...gold);pdf.setFont('helvetica','bold');pdf.text(String(item[1]).toUpperCase(),pageW-right-5,rowY,{align:'right'})});
-    y+=decisionHeight+7;
+    y+=cardHeight+3;
+    ensureSpace(10);
+    pdf.setFont('helvetica','bold');pdf.setFontSize(9);
+    pdf.setTextColor(decision.toLowerCase()==='positive'?0:decision.toLowerCase()==='negative'?190:muted,decision.toLowerCase()==='positive'?128:decision.toLowerCase()==='negative'?45:muted,decision.toLowerCase()==='positive'?80:decision.toLowerCase()==='negative'?45:muted);
+    pdf.text(decision.toUpperCase(),left+contentW-2,y+4,{align:'right'});
+    y+=11;
    }
+   ensureSpace(24);
+   pdf.setFillColor(...navy);pdf.roundedRect(left,y,contentW,17,2,2,'F');
+   pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(9);
+   pdf.text('FINAL REMARK',left+5,y+7);
+   const decisions=typeDecisions.map(item=>item.decision.toLowerCase());
+   const finalDecision=decisions.length&&decisions.every(value=>value==='positive')?'POSITIVE':decisions.some(value=>value==='negative')?'NEGATIVE':String(reports[0]?.final_status||'PENDING').toUpperCase();
+   pdf.setTextColor(...gold);pdf.setFontSize(10);pdf.text(finalDecision,left+contentW-5,y+11,{align:'right'});
+   y+=23;
    const safeCustomerName=String(customerName||'Customer').trim().replace(/[^a-z0-9-_]+/gi,'-').replace(/^-+|-+$/g,'')||'Customer';
-   const fileName='PAL-VERIFY-'+safeCustomerName+(onlyReportId?'-Field-Report':'-Final-Reports')+'.pdf';
+   const fileName='PAL-VERIFY-'+safeCustomerName+'-Final-Report.pdf';
    await saveGeneratedPdf(pdf,fileName);
   }catch(err){setError('Could not generate PDF: '+(err?.message||String(err)))}
   finally{setLoading(false)}
