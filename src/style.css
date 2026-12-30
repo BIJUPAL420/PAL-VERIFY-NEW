@@ -4562,3 +4562,38 @@ button:active{transform:translateY(1px)}
 .case-details-modal .case-view-back-button:hover{
   background:#f5f7f8!important;
 }
+
+
+/* Admin / Company uploaded photos card */
+.case-photo-preview{
+  width:100%!important;
+  max-width:1100px!important;
+  margin:16px auto!important;
+  padding:16px!important;
+  background:#fff!important;
+  border:1px solid #dce5ee!important;
+  border-radius:14px!important;
+  box-shadow:0 3px 12px rgba(24,61,86,.07)!important;
+}
+.case-photo-preview>div{width:100%!important}
+.case-photo-preview h3{
+  margin:0 0 13px!important;
+  padding:0 0 11px!important;
+  border-bottom:1px solid #e8eef3!important;
+  font-size:16px!important;
+  line-height:1.4!important;
+  font-weight:800!important;
+  color:#183d56!important;
+}
+.case-photo-preview img{
+  border-radius:10px!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+.case-photo-preview a:hover img{
+  transform:translateY(-2px)!important;
+  box-shadow:0 5px 14px rgba(24,61,86,.16)!important;
+}
+@media(max-width:600px){
+  .case-photo-preview{padding:13px!important;border-radius:12px!important}
+  .case-photo-preview h3{font-size:15px!important}
+}
