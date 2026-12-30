@@ -5125,3 +5125,11 @@ input:focus,select:focus,textarea:focus,
   .add-case-modal .form-grid>.full{grid-column:1!important}
   .add-case-modal .form-grid label{font-size:14px!important}
 }
+
+/* Submitted report cards stay compact until the user opens one. */
+.submitted-report-card{display:block;cursor:pointer}
+.submitted-report-card>.submitted-report-card-head{list-style:none;align-items:center;min-height:42px}
+.submitted-report-card>.submitted-report-card-head::-webkit-details-marker{display:none}
+.submitted-report-card>.submitted-report-card-head::after{content:'＋';flex:0 0 auto;margin-left:4px;color:var(--primary,#087b78);font-size:17px;font-weight:700}
+.submitted-report-card[open]>.submitted-report-card-head::after{content:'−'}
+.submitted-report-card>.submitted-report-card-head small{font-size:10px;color:#718181}
