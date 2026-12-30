@@ -55,22 +55,56 @@ function generateSupervisorReviewNarrative(type,entries,verifierRemark){
  const clean=(entries||[]).filter(x=>String(x.value??'').trim()).map(x=>({label:String(x.label||'').replace(/[?:]+$/,'').trim(),value:String(x.value).trim().replace(/\\s+/g,' ')}));
  const remark=String(verifierRemark||'').trim().replace(/\\s+/g,' ').replace(/[.\\s]+$/,'');
  if(!clean.length&&!remark)return '';
- const take=pattern=>clean.filter(x=>pattern.test(x.label));
- const render=items=>items.map(x=>x.label.toLowerCase()+': '+x.value).join(', ');
- const person=take(/meet person|relationship|designation|family member|earning member|member/i);
- const premises=take(/address|building|house|office setup|stay from|since when/i);
- const operation=take(/business name|nature of business|stock|staff|turnover|profit|sign board|operating/i);
- const community=take(/neighbou?r feedback/i);
- const used=new Set([...person,...premises,...operation,...community]);
- const other=clean.filter(x=>!used.has(x));
+ const norm=s=>String(s||'').toLowerCase();
+ const find=(re)=>clean.filter(x=>re.test(norm(x.label)));
+ const value=(re)=>find(re).map(x=>x.value);
+ const sentences=[];
+ const people=value(/who did you meet|meet person/);
+ const relationships=value(/relationship/);
+ const designation=value(/designation/);
+ if(people.length){
+  let line='During the field visit, our team met '+people.join(' and ');
+  if(relationships.length)line+='; the relationship with the applicant was recorded as '+relationships.join(', ');
+  if(designation.length)line+=', and the designation was noted as '+designation.join(', ');
+  sentences.push(line+'.');
+ }
+ const residence=value(/family members|earning members|member/);
+ if(residence.length)sentences.push('The household and family details provided during the visit were recorded as '+residence.join('; ')+'.');
+ const address=value(/complete .* address|address with pin|full address|visit address/);
+ if(address.length)sentences.push('The address visited and recorded by our field team was '+address.join('; ')+'.');
+ const premises=value(/structure of the building|building details|structure of the building|house|office setup|premises/);
+ if(premises.length)sentences.push('The condition and structure of the premises were noted as follows: '+premises.join('; ')+'.');
+ const tenure=value(/since when|how long.*operating|living at this address/);
+ if(tenure.length)sentences.push('The period of residence or operation at the stated premises was reported as '+tenure.join('; ')+'.');
+ const businessName=value(/name of the business/);
+ const businessNature=value(/type of business/);
+ const stock=value(/what stock/);
+ const staff=value(/how many staff/);
+ const turnover=value(/annual turnover/);
+ const profit=value(/profit margin/);
+ const sign=value(/signboard/);
+ if(businessName.length||businessNature.length||stock.length||staff.length||turnover.length||profit.length||sign.length){
+  let line='With regard to the business/workplace';
+  if(businessName.length)line+=', the business name was recorded as '+businessName.join(', ');
+  if(businessNature.length)line+=', and its activity was described as '+businessNature.join(', ');
+  if(stock.length)line+='; available stock was reported as '+stock.join(', ');
+  if(staff.length)line+='; staffing was reported as '+staff.join(', ');
+  if(turnover.length)line+='; annual turnover was stated as '+turnover.join(', ');
+  if(profit.length)line+='; the approximate profit margin was stated as '+profit.join(', ');
+  if(sign.length)line+='; signboard observations were recorded as '+sign.join(', ');
+  sentences.push(line+'.');
+ }
+ const neighbour=value(/neighbou?r feedback/);
+ if(neighbour.length)sentences.push('As part of the local enquiry, the feedback received from neighbours was recorded as '+neighbour.join('; ')+'.');
+ const result=value(/verification result|verification mark/);
+ if(result.length)sentences.push('The document/verification outcome was recorded as '+result.join(', ')+'.');
+ const known=[/who did you meet|meet person/,/relationship/,/designation/,/family members|earning members|member/,/complete .* address|address with pin|full address|visit address/,/structure of the building|building details|house|office setup|premises/,/since when|how long.*operating|living at this address/,/name of the business|type of business|what stock|how many staff|annual turnover|profit margin|signboard/,/neighbou?r feedback/,/verification result|verification mark/];
+ const other=clean.filter(x=>!known.some(re=>re.test(norm(x.label))));
+ if(other.length)sentences.push('Other relevant details recorded during the verification included '+other.map(x=>x.value).join('; ')+'.');
  let paragraph='We have carefully reviewed the '+String(type||'field verification').toLowerCase()+' report submitted by our field team.';
- if(person.length)paragraph+=' During the visit, our team recorded the details of the person(s) met and their relationship or role as follows: '+render(person)+'.';
- if(premises.length)paragraph+=' The residence, office or premises and its address-related details were noted as follows: '+render(premises)+'.';
- if(operation.length)paragraph+=' The relevant business or workplace observations were recorded as follows: '+render(operation)+'.';
- if(community.length)paragraph+=' Local enquiry and neighbour feedback were noted as follows: '+render(community)+'.';
- if(other.length)paragraph+=' Other verification information recorded in the report includes '+render(other)+'.';
- if(remark)paragraph+=' Our field team has additionally reported: '+remark+(/[.!?]$/.test(remark)?'':'.');
- paragraph+=' Based on the submitted findings, this supervisor review reflects the information and observations available from the field visit.';
+ if(sentences.length)paragraph+=' '+sentences.join(' ');
+ if(remark)paragraph+=' Our field team further noted that '+remark+(/[.!?]$/.test(remark)?'':'.');
+ paragraph+=' This review has been prepared from the information, responses and observations documented during the visit.';
  return paragraph;
 }
 function getVerificationFields(type){
