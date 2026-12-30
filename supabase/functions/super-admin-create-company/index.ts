@@ -78,6 +78,15 @@ Deno.serve(async (req) => {
       return json({ error: "Tenant Admin profile setup failed; temporary records were rolled back: " + upsertError.message }, 500);
     }
 
+    const { error: billingError } = await admin.from("billing_settings").insert({
+      id: 1, per_case_rate: 0, verification_company_id: tenant.id,
+    });
+    if (billingError) {
+      await admin.auth.admin.deleteUser(created.user.id);
+      await admin.from("verification_companies").delete().eq("id", tenant.id);
+      return json({ error: "Company Admin was created but tenant billing setup failed; temporary records were rolled back: " + billingError.message }, 500);
+    }
+
     return json({
       success: true,
       verification_company: tenant,
