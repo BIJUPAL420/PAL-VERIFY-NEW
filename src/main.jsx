@@ -56,13 +56,13 @@ async function addGpsWatermark(file){
   const img=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Could not read the selected photo.'));image.src=objectUrl;});
   const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
   const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
-  const scale=Math.max(1,canvas.width/1100),pad=18*scale,line=25*scale;
+  const scale=Math.max(1,canvas.width/1100),pad=24*scale,line=36*scale;
   const lat=position.coords.latitude.toFixed(6),lon=position.coords.longitude.toFixed(6);
   const accuracy=Math.round(position.coords.accuracy||0),stamp=new Date().toLocaleString();
   const lines=['PAL VERIFY · GPS VERIFIED PHOTO','Lat: '+lat+'  |  Long: '+lon,'Accuracy: ±'+accuracy+' m','Date & Time: '+stamp];
   const height=pad*2+line*lines.length;
   ctx.fillStyle='rgba(0,0,0,0.68)';ctx.fillRect(0,canvas.height-height,canvas.width,height);
-  ctx.fillStyle='#fff';ctx.font='600 '+(16*scale)+'px Arial';ctx.textBaseline='top';
+  ctx.fillStyle='#fff';ctx.font='700 '+(23*scale)+'px Arial';ctx.textBaseline='top';
   lines.forEach((text,index)=>ctx.fillText(text,pad,canvas.height-height+pad+line*index,canvas.width-pad*2));
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.92));
   if(!blob)throw new Error('Could not prepare GPS photo.');
