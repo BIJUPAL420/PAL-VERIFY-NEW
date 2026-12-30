@@ -768,14 +768,15 @@ function App(){
     if(typeof value==='object')return Array.isArray(value)?value.join(', '):JSON.stringify(value);
     return String(value);
    };
+   const supervisor=users.find(u=>u.id===caseRow.supervisor_id)||{};
+   const companyName=String(caseRow.company_name||caseRow.organization_name||supervisor.company_name||supervisor.company||'').trim()||'Company';
    const pageHeader=()=>{
     pdf.setFillColor(255,255,255);pdf.rect(0,0,pageW,pageH,'F');
-    pdf.setTextColor(25,35,45);pdf.setFont('helvetica','bold');pdf.setFontSize(16);
-    pdf.text('PAL VERIFY',pageW/2,17,{align:'center'});
-    pdf.setDrawColor(175,185,195);pdf.setLineWidth(.35);pdf.line(left,23,pageW-right,23);
-    // One continuous report table frame on every page.
-    pdf.setDrawColor(145,155,165);pdf.setLineWidth(.45);pdf.rect(left,27,contentW,pageH-45,'S');
-    y=31;
+    pdf.setTextColor(25,35,45);pdf.setFont('helvetica','bold');pdf.setFontSize(12);
+    const companyLines=pdf.splitTextToSize(companyName,contentW-8).slice(0,2);pdf.text(companyLines,pageW/2,9,{align:'center'});
+    pdf.setFontSize(15);pdf.text('PAL VERIFY',pageW/2,18,{align:'center'});
+    pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.text('Verification Management System',pageW/2,24,{align:'center'});
+    pdf.setDrawColor(145,155,165);pdf.setLineWidth(.45);pdf.rect(left,29,contentW,pageH-47,'S');y=33;
    };
    const ensureSpace=(height)=>{
     if(y+height>pageH-22){pdf.addPage();pageHeader()}
@@ -841,14 +842,10 @@ function App(){
    const caseRow=cases.find(x=>x.id===targetCaseId)||{};
    section('Customer Details');
    const customerRows=[
-    ['Customer Name',caseRow.customer_name||customerName],
-    ['Father / Spouse Name',caseRow.father_name||caseRow.spouse_name],
+    ['Customer Name',caseRow.customer_name||caseRow.employee_name||customerName],
     ['Phone Number',caseRow.phone||caseRow.phone_number],
     ['Case Number',caseRow.case_number],
-    ['Company / Product',[caseRow.product_name||caseRow.company_name||caseRow.organization_name,caseRow.product_code].filter(Boolean).join(' - ')],
-    ['Employee Name',caseRow.employee_name],
-    ['Document Name',caseRow.document_name],
-    ['Verification Trigger',caseRow.trigger]
+    ['Customer Address',caseRow.full_address||caseRow.customer_full_address||caseRow.address||caseRow.customer_address]
    ].filter(([,value])=>value!==undefined&&value!==null&&String(value).trim()!=='');
    drawGrid(customerRows);
    const typeReports=reports.map(report=>{
@@ -862,7 +859,7 @@ function App(){
     const findings=r.findings&&typeof r.findings==='object'?r.findings:{};
     const review=findings._supervisor_reviews?.[key]||{};
     const supervisorText=String(review.remark||'').trim();
-    const decision=String(review.decision||'').trim()||'Not recorded';
+    const decision=String(review.decision||'').trim();
     typeDecisions.push({type,decision});
     section(type);
     const fieldPrefix=key+'_';
