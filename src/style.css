@@ -4713,3 +4713,8 @@ button:active{transform:translateY(1px)}
   .case-details-modal .case-type-detail-card{padding:14px!important}
   .case-details-modal .case-details-heading h2{font-size:22px!important}
 }
+
+/* GPS camera action beside existing photo upload */
+.gps-camera-button{display:inline-flex;align-items:center;gap:8px;margin:10px 0;padding:10px 15px;border:1px solid #bfd5e3;border-radius:9px;background:#f5f9fc;color:#17445f;font-weight:700;cursor:pointer}
+.gps-camera-button input[type="file"]{display:none}
+.gps-camera-button:hover{background:#eaf3f8}
