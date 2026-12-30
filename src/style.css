@@ -4541,3 +4541,24 @@ button:active{transform:translateY(1px)}
     grid-template-columns:minmax(112px,38%) minmax(0,1fr)!important;
   }
 }
+
+
+.case-details-modal .case-view-back-button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  align-self:flex-start!important;
+  margin:0 0 14px!important;
+  padding:7px 12px!important;
+  border:1px solid #d9dfe3!important;
+  border-radius:6px!important;
+  background:#fff!important;
+  color:#263746!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  cursor:pointer!important;
+  box-shadow:none!important;
+}
+.case-details-modal .case-view-back-button:hover{
+  background:#f5f7f8!important;
+}
