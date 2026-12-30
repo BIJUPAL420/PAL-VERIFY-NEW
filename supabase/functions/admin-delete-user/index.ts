@@ -43,9 +43,9 @@ Deno.serve(async (req) => {
     });
 
     const { data: callerProfile, error: roleError } = await adminClient
-      .from("profiles").select("role").eq("id", caller.id).maybeSingle();
+      .from("profiles").select("role,verification_company_id").eq("id", caller.id).maybeSingle();
     if (roleError) return json({ error: "Could not verify Admin permissions: " + roleError.message }, 500);
-    if (callerProfile?.role !== "admin") return json({ error: "Only an Admin can delete accounts." }, 403);
+    if (callerProfile?.role !== "admin" || !callerProfile.verification_company_id || (caller.email || "").toLowerCase() === MAIN_ADMIN_EMAIL) return json({ error: "Only a Verification Company Admin can delete accounts in their own company." }, 403);
 
     let body: Record<string, unknown>;
     try {
@@ -62,6 +62,13 @@ Deno.serve(async (req) => {
     if (targetError || !target.user) return json({ error: "The selected account was not found." }, 404);
     if ((target.user.email || "").toLowerCase() === MAIN_ADMIN_EMAIL) {
       return json({ error: "The Main Admin account is permanently protected." }, 403);
+    }
+
+    const { data: targetProfile, error: targetProfileError } = await adminClient
+      .from("profiles").select("verification_company_id").eq("id", userId).maybeSingle();
+    if (targetProfileError) return json({ error: "Could not verify the selected account's Verification Company: " + targetProfileError.message }, 500);
+    if (!targetProfile || targetProfile.verification_company_id !== callerProfile.verification_company_id) {
+      return json({ error: "You can only delete accounts belonging to your own Verification Company." }, 403);
     }
 
     // Remove dependent records first because the schema intentionally keeps
