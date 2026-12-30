@@ -888,9 +888,7 @@ function App(){
     if(photoData.length){section('Verification Photos');const cellW=contentW/3,cellH=29;for(let photoIndex=0;photoIndex<photoData.length;photoIndex+=3){const batch=photoData.slice(photoIndex,photoIndex+3);ensureSpace(31);const rowY=y;pdf.setDrawColor(...line);pdf.rect(left,rowY,contentW,31,'S');for(let j=0;j<batch.length;j++){const px=left+j*cellW;if(j>0)pdf.line(px,rowY,px,rowY+31);try{const props=pdf.getImageProperties(batch[j]);const scale=Math.min((cellW-8)/props.width,(cellH-4)/props.height);const w=props.width*scale,h=props.height*scale;pdf.addImage(batch[j],'JPEG',px+(cellW-w)/2,rowY+(31-h)/2,w,h);}catch(photoError){console.warn('Could not render report photo:',photoError);}}y+=31;}}
     if(['positive','negative'].includes(decision.toLowerCase())){section('Final Result');ensureSpace(10);pdf.setFont('helvetica','bold');pdf.setFontSize(10);const decisionColor=decision.toLowerCase()==='positive'?[0,128,80]:[190,45,45];pdf.setTextColor(...decisionColor);pdf.text(decision.toUpperCase(),left+contentW-4,y+5,{align:'right'});y+=10;}
    }
-   const decisions=typeDecisions.map(item=>item.decision.toLowerCase()).filter(value=>['positive','negative'].includes(value));
-   const finalDecision=decisions.length&&decisions.every(value=>value==='positive')?'POSITIVE':decisions.some(value=>value==='negative')?'NEGATIVE':'';
-   if(finalDecision){section('Final Result');ensureSpace(12);pdf.setFont('helvetica','bold');pdf.setFontSize(10);const finalColor=finalDecision==='POSITIVE'?[0,128,80]:[190,45,45];pdf.setTextColor(...finalColor);pdf.text(finalDecision,left+contentW-4,y+5,{align:'right'});y+=10;}
+
    const safeCustomerName=String(customerName||'Customer').trim().replace(/[^a-z0-9-_]+/gi,'-').replace(/^-+|-+$/g,'')||'Customer';
    const totalPages=pdf.getNumberOfPages();
    for(let page=1;page<=totalPages;page++){
