@@ -690,7 +690,7 @@ function App(){
   const pendingLabels=[...pendingTypes,...unreviewedReports.filter(report=>!expectedTypes.some(type=>normalizeType(type)===normalizeType(report.verification_type))).map(report=>report.verification_type||'Verification')];
   if(pendingLabels.length){
    const uniquePending=[...new Set(pendingLabels)];
-   setError(uniquePending.map(type=>type+' is pending').join(' • ')+'. Please complete all verification reviews before downloading the Final PDF.');
+   setError(uniquePending.map(type=>type+' is pending').join(' • ')+'.');
    return;
   }
   setLoading(true);setError('');
