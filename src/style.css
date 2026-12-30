@@ -5968,3 +5968,10 @@ tbody tr:nth-child(even),tbody tr:hover{background:#fafbfc!important}
 .salary-workspace .salary-month-picker,
 .salary-workspace .salary-message{background:transparent}
 .salary-workspace .salary-employee-list article>div[style*="border-top"]{border-top:0!important}
+
+/* Global app-wide preference: no visible borders on cards, text boxes, tables or form controls. */
+.app :where(*),
+.app :where(*)::before,
+.app :where(*)::after{
+ border:0!important;
+}
