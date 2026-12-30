@@ -54,8 +54,17 @@ async function addGpsWatermark(file){
  const objectUrl=URL.createObjectURL(file);
  try{
   const img=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Could not read the selected photo.'));image.src=objectUrl;});
-  const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
-  const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
+  // Resize large phone-camera images before watermarking to avoid Android
+  // WebView memory pressure/reload when returning from the native camera.
+  const sourceWidth=img.naturalWidth||img.width,sourceHeight=img.naturalHeight||img.height;
+  if(!sourceWidth||!sourceHeight)throw new Error('Captured photo has invalid dimensions. Please take the photo again.');
+  const maxDimension=1800,resize=Math.min(1,maxDimension/Math.max(sourceWidth,sourceHeight));
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(sourceWidth*resize));
+  canvas.height=Math.max(1,Math.round(sourceHeight*resize));
+  const ctx=canvas.getContext('2d');
+  if(!ctx)throw new Error('Could not prepare the GPS photo on this device.');
+  ctx.drawImage(img,0,0,canvas.width,canvas.height);
   const scale=Math.max(1,canvas.width/1100),pad=24*scale,line=36*scale;
   const lat=position.coords.latitude.toFixed(6),lon=position.coords.longitude.toFixed(6);
   const accuracy=Math.round(position.coords.accuracy||0),stamp=new Date().toLocaleString();
