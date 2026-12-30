@@ -878,9 +878,9 @@ function App(){
      }
     });
     // Keep the report simple: supervisor's paragraph and its related photos only.
-    const mappedPaths=Array.isArray(findings[key+'_visit_photo_paths'])?findings[key+'_visit_photo_paths']:[];
-    const allPaths=Array.isArray(r.photo_paths)?r.photo_paths:[];
-    const paths=mappedPaths.length?mappedPaths:allPaths;
+    // PDF photos must come only from this Verifier's submitted photos for this verification type.
+    // Never fall back to aggregated report.photo_paths, which may contain unrelated uploads.
+    const paths=Array.isArray(findings[key+'_visit_photo_paths'])?findings[key+'_visit_photo_paths']:[];
     const photoData=[];
     for(const photoPath of paths){try{photoData.push(await imageToDataUrl(photoPath))}catch(photoError){console.warn('Could not add report photo:',photoError)}}
     const remarkLines=supervisorText?pdf.splitTextToSize(supervisorText,contentW-8):[];
