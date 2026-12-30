@@ -386,7 +386,8 @@ function App(){
   if(!returnReasonDraft.trim()){setError('Please enter a reason before returning the case.');return}
   setLoading(true);setError('');
   try{
-   if(returnTarget==='admin_company'){const{data,error}=await db.rpc('supervisor_return_case_to_admin_company',{p_case_id:returningCase.id,p_reason:returnReasonDraft.trim()});if(error)throw error;if(data?.success===false)throw new Error(data.message||'Could not return the case to Admin/Company.');setReturningCase(null);setReturnReasonDraft('');setReturnTarget('supervisor');await loadData();setError('Case returned to Admin and Company successfully.');return;}\n   const assignedTypes=(returningCase.assigned_verification_types?.length?returningCase.assigned_verification_types:(returningCase.verification_types?.length?returningCase.verification_types:[returningCase.type])).filter(Boolean);
+   if(returnTarget==='admin_company'){const{data,error}=await db.rpc('supervisor_return_case_to_admin_company',{p_case_id:returningCase.id,p_reason:returnReasonDraft.trim()});if(error)throw error;if(data?.success===false)throw new Error(data.message||'Could not return the case to Admin/Company.');setReturningCase(null);setReturnReasonDraft('');setReturnTarget('supervisor');await loadData();setError('Case returned to Admin and Company successfully.');return;}
+   const assignedTypes=(returningCase.assigned_verification_types?.length?returningCase.assigned_verification_types:(returningCase.verification_types?.length?returningCase.verification_types:[returningCase.type])).filter(Boolean);
    const typesToReturn=returningVerificationType==='__ALL__'?assignedTypes:[returningVerificationType||assignedTypes[0]].filter(Boolean);
    if(!typesToReturn.length)throw new Error('No assigned verification type was found.');
    for(const verificationType of typesToReturn){
