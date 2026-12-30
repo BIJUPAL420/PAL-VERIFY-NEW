@@ -40,9 +40,9 @@ Deno.serve(async (req) => {
       auth: { persistSession: false, autoRefreshToken: false },
     });
     const { data: callerProfile, error: roleError } = await adminClient
-      .from("profiles").select("role").eq("id", caller.id).maybeSingle();
+      .from("profiles").select("role,verification_company_id").eq("id", caller.id).maybeSingle();
     if (roleError) return json({ error: "Could not verify Admin permissions: " + roleError.message }, 500);
-    if (callerProfile?.role !== "admin") return json({ error: "Only an Admin can create accounts." }, 403);
+    if (callerProfile?.role !== "admin" || !callerProfile.verification_company_id || (caller.email || "").toLowerCase() === "bijupalacc@gmail.com") return json({ error: "Only an active Verification Company Admin can create tenant accounts." }, 403);
 
     let body: Record<string, unknown>;
     try {
@@ -60,7 +60,7 @@ Deno.serve(async (req) => {
     if (!full_name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 6) {
       return json({ error: "Enter a name, a valid email address, and a password of at least 6 characters." }, 400);
     }
-    if (!["admin", "company", "supervisor", "verifier"].includes(role)) {
+    if (!["company", "supervisor", "verifier"].includes(role)) {
       return json({ error: "Invalid account role." }, 400);
     }
 
@@ -68,7 +68,7 @@ Deno.serve(async (req) => {
     if (role === "company") {
       if (!company_code) return json({ error: "Company pass/code is required." }, 400);
       const { data: company, error: companyError } = await adminClient
-        .from("company_codes").select("company_name").eq("code", company_code).eq("active", true).maybeSingle();
+        .from("company_codes").select("company_name").eq("code", company_code).eq("active", true).eq("verification_company_id", callerProfile.verification_company_id).maybeSingle();
       if (companyError) return json({ error: "Could not validate company pass/code: " + companyError.message }, 500);
       if (!company) return json({ error: "Company pass/code is invalid or inactive." }, 400);
       company_name = company.company_name;
