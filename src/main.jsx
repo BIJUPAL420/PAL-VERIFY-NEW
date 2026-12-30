@@ -729,12 +729,22 @@ function App(){
   const caseRow=cases.find(c=>c.id===targetCaseId)||{};
   const expectedTypes=(Array.isArray(caseRow.verification_types)?caseRow.verification_types:(caseRow.type?[caseRow.type]:[])).filter(Boolean);
   const normalizeType=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+  const reviewKey=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,'_');
+  const reportHasTypeReview=(report,type)=>{
+   const savedReview=report?.findings?._supervisor_reviews?.[reviewKey(type)];
+   return Boolean((savedReview?.reviewed_at&&savedReview?.decision&&String(savedReview?.remark||'').trim())||
+    (normalizeType(report?.verification_type)===normalizeType(type)&&report?.reviewed_at&&String(report?.final_status||'').trim()));
+  };
   const pendingTypes=expectedTypes.filter(type=>{
    const typeReport=reports.find(report=>normalizeType(report.verification_type)===normalizeType(type));
-   return !typeReport||!typeReport.reviewed_at||!String(typeReport.final_status||'').trim();
+   const nestedReviewReport=reports.find(report=>reportHasTypeReview(report,type));
+   return !reportHasTypeReview(typeReport,type)&&!nestedReviewReport;
   });
-  const unreviewedReports=reports.filter(report=>!report.reviewed_at||!String(report.final_status||'').trim());
-  const pendingLabels=[...pendingTypes,...unreviewedReports.filter(report=>!expectedTypes.some(type=>normalizeType(type)===normalizeType(report.verification_type))).map(report=>report.verification_type||'Verification')];
+  const pendingLabels=[...pendingTypes,...reports.filter(report=>{
+   const reportType=report.verification_type||'Verification';
+   return !expectedTypes.some(type=>normalizeType(type)===normalizeType(reportType))&&
+    !report.reviewed_at&&!String(report.final_status||'').trim();
+  }).map(report=>report.verification_type||'Verification')];
   if(pendingLabels.length){
    const uniquePending=[...new Set(pendingLabels)];
    setError(uniquePending.map(type=>type+' is pending').join(' • ')+'.');
