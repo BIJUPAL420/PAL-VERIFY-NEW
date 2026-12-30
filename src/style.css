@@ -4459,3 +4459,56 @@ button:active{transform:translateY(1px)}
 @media(max-width:370px){
  .case-details-modal .case-details-plain-list>p{grid-template-columns:1fr!important;gap:1px!important}
 }
+
+
+/* Case View: clean plain-white presentation */
+.case-details-modal,
+.overlay > .case-details-modal,
+.case-details-modal .case-details-heading,
+.case-details-modal .case-details-plain-list,
+.case-details-modal .case-type-detail-card,
+.case-details-modal .case-type-detail-heading,
+.case-details-modal .case-type-detail-card .form-grid,
+.case-details-modal .case-type-detail-card .case-type-photos{
+  background:#fff!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+.case-details-modal{
+  color:#222!important;
+  border:0!important;
+}
+.case-details-modal .case-details-heading{
+  border:0!important;
+  padding:0 0 14px!important;
+}
+.case-details-modal .case-details-heading:before,
+.case-details-modal .case-type-detail-heading:before{
+  display:none!important;
+  content:none!important;
+}
+.case-details-modal .case-details-heading h2,
+.case-details-modal .case-type-detail-heading h3{
+  color:#222!important;
+}
+.case-details-modal .case-details-eyebrow,
+.case-details-modal .case-details-plain-list>p strong,
+.case-details-modal .case-type-detail-card .form-grid label{
+  color:#666!important;
+}
+.case-details-modal .case-details-plain-list{
+  padding:0!important;
+  border:0!important;
+}
+.case-details-modal .case-type-detail-card{
+  border:0!important;
+  padding:0 0 18px!important;
+  margin:20px auto!important;
+}
+.case-details-modal .case-type-detail-heading{
+  border:0!important;
+  padding:0!important;
+}
+.case-details-modal .case-type-detail-card .case-type-photos{
+  border:0!important;
+}
