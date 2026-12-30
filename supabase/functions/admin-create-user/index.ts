@@ -95,6 +95,7 @@ Deno.serve(async (req) => {
       full_name,
       email,
       role,
+      verification_company_id: callerProfile.verification_company_id,
     };
     if (company_name) profileRow.company_name = company_name;
 
