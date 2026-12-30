@@ -5031,3 +5031,97 @@ input:focus,select:focus,textarea:focus,
 [style*="linear-gradient"]{
   background-image:none!important;
 }
+
+/* Larger, roomier Add Case form */
+.overlay:has(>.modal.add-case-modal){
+  padding:14px!important;
+  align-items:center!important;
+}
+.overlay>.modal.add-case-modal{
+  width:min(960px,calc(100vw - 32px))!important;
+  max-width:960px!important;
+  max-height:94dvh!important;
+  overflow-y:auto!important;
+  padding:28px!important;
+  border-radius:18px!important;
+  box-sizing:border-box!important;
+}
+.add-case-modal>.panel-head{
+  margin-bottom:22px!important;
+  padding-bottom:16px!important;
+}
+.add-case-modal>.panel-head h2{
+  font-size:24px!important;
+  line-height:1.3!important;
+}
+.add-case-modal .form-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:20px 22px!important;
+  width:100%!important;
+}
+.add-case-modal .form-grid>.full{
+  grid-column:1/-1!important;
+}
+.add-case-modal .form-grid label{
+  display:block!important;
+  margin-bottom:8px!important;
+  font-size:14px!important;
+  line-height:1.4!important;
+  font-weight:700!important;
+}
+.add-case-modal .form-grid input:not([type="checkbox"]):not([type="file"]),
+.add-case-modal .form-grid select,
+.add-case-modal .form-grid textarea{
+  width:100%!important;
+  min-height:48px!important;
+  padding:12px 14px!important;
+  font-size:15px!important;
+  border-radius:10px!important;
+  box-sizing:border-box!important;
+}
+.add-case-modal .form-grid textarea{min-height:100px!important}
+.add-case-modal .verification-type-picker summary{
+  min-height:58px!important;
+  padding:15px 16px!important;
+}
+.add-case-modal .verification-type-picker summary strong{font-size:15px!important}
+.add-case-modal .verification-type-picker summary small{font-size:13px!important}
+.add-case-modal .verification-type-picker label{
+  min-height:54px!important;
+  padding:13px!important;
+  font-size:14px!important;
+}
+.add-case-modal .verification-type-picker input[type="checkbox"]{
+  width:19px!important;height:19px!important;
+}
+.add-case-modal .modal-actions{
+  margin-top:24px!important;
+  gap:12px!important;
+}
+.add-case-modal .modal-actions button{
+  min-height:48px!important;
+  padding:12px 22px!important;
+  font-size:15px!important;
+}
+@media(max-width:650px){
+  .overlay:has(>.modal.add-case-modal){
+    padding:8px!important;
+    align-items:flex-start!important;
+  }
+  .overlay>.modal.add-case-modal{
+    width:100%!important;
+    max-width:none!important;
+    max-height:calc(100dvh - 16px)!important;
+    margin:0 auto!important;
+    padding:19px 16px!important;
+    border-radius:15px!important;
+  }
+  .add-case-modal>.panel-head h2{font-size:21px!important}
+  .add-case-modal .form-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:16px!important;
+  }
+  .add-case-modal .form-grid>.full{grid-column:1!important}
+  .add-case-modal .form-grid label{font-size:14px!important}
+}
