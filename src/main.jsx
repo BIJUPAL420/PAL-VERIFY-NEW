@@ -13,7 +13,7 @@ import Salary from './Salary.jsx';
 const url=import.meta.env.VITE_SUPABASE_URL,key=import.meta.env.VITE_SUPABASE_ANON_KEY;
 const appUrl=import.meta.env.VITE_APP_URL||window.location.origin+import.meta.env.BASE_URL;
 const db=url&&key&&!url.includes('YOUR_PROJECT')?createClient(url,key):null;
-const roles=['admin','company','supervisor','verifier'];
+const roles=['company','supervisor','verifier'];
 const types=['Address Verification','Residence Verification','Business Verification','Office Verification','Employee Verification','Document Verification','SLI / Group Verification'];
 function getCaseAddress(c){if(!c)return '';const candidates=[];const add=v=>{if(typeof v==='string'&&v.trim())candidates.push(v.trim());};const addressKeys=/^(address|full_address|customer_address|visit_address|address_line|customer_full_address|customeraddress|location_address|fulladdress|permanent_address|current_address|residence_address|business_address|office_address|visitaddress|customeraddress)$/i;const walk=(value,depth=0)=>{if(!value||typeof value!=='object'||depth>5)return;if(Array.isArray(value)){value.forEach(item=>walk(item,depth+1));return;}for(const [key,v] of Object.entries(value)){if(addressKeys.test(key.replace(/[- ]/g,''))||/address|location/i.test(key))add(v);if(v&&typeof v==='object')walk(v,depth+1);}};for(const v of [c.address,c.full_address,c.customer_address,c.visit_address,c.address_line,c.customer_full_address,c.customerAddress,c.location_address,c.fullAddress])add(v);walk(c.verification_details);walk(c);return candidates.find(v=>v.length>5)||candidates[0]||'';}
 function generateFieldVisitNarrative(type,values){
