@@ -52,13 +52,25 @@ function generateFieldVisitNarrative(type,values){
  return intro+' '+sentences.join(' ')+' The above report is based on the details entered and observations recorded during the field visit.';
 }
 function generateSupervisorReviewNarrative(type,entries,verifierRemark){
- const details=(entries||[]).filter(x=>String(x.value??'').trim()).map(x=>String(x.label||'').replace(/[?:]+$/,'')+' was recorded as '+String(x.value).trim());
- const remark=String(verifierRemark||'').trim();
- if(!details.length&&!remark)return '';
- let paragraph='We have reviewed the submitted '+String(type||'field verification').toLowerCase()+' report and the details recorded by our field team.';
- if(details.length)paragraph+=' The verification details are as follows: '+details.join('; ')+'.';
- if(remark)paragraph+=' The verifier’s field remarks state: '+remark.replace(/[\\s]+/g,' ').replace(/[.\\s]+$/,'')+'.';
- paragraph+=' This review is based on the information and observations available in the submitted report.';
+ const clean=(entries||[]).filter(x=>String(x.value??'').trim()).map(x=>({label:String(x.label||'').replace(/[?:]+$/,'').trim(),value:String(x.value).trim().replace(/\\s+/g,' ')}));
+ const remark=String(verifierRemark||'').trim().replace(/\\s+/g,' ').replace(/[.\\s]+$/,'');
+ if(!clean.length&&!remark)return '';
+ const take=pattern=>clean.filter(x=>pattern.test(x.label));
+ const render=items=>items.map(x=>x.label.toLowerCase()+': '+x.value).join(', ');
+ const person=take(/meet person|relationship|designation|family member|earning member|member/i);
+ const premises=take(/address|building|house|office setup|stay from|since when/i);
+ const operation=take(/business name|nature of business|stock|staff|turnover|profit|sign board|operating/i);
+ const community=take(/neighbou?r feedback/i);
+ const used=new Set([...person,...premises,...operation,...community]);
+ const other=clean.filter(x=>!used.has(x));
+ let paragraph='We have carefully reviewed the '+String(type||'field verification').toLowerCase()+' report submitted by our field team.';
+ if(person.length)paragraph+=' During the visit, our team recorded the details of the person(s) met and their relationship or role as follows: '+render(person)+'.';
+ if(premises.length)paragraph+=' The residence, office or premises and its address-related details were noted as follows: '+render(premises)+'.';
+ if(operation.length)paragraph+=' The relevant business or workplace observations were recorded as follows: '+render(operation)+'.';
+ if(community.length)paragraph+=' Local enquiry and neighbour feedback were noted as follows: '+render(community)+'.';
+ if(other.length)paragraph+=' Other verification information recorded in the report includes '+render(other)+'.';
+ if(remark)paragraph+=' Our field team has additionally reported: '+remark+(/[.!?]$/.test(remark)?'':'.');
+ paragraph+=' Based on the submitted findings, this supervisor review reflects the information and observations available from the field visit.';
  return paragraph;
 }
 function getVerificationFields(type){
