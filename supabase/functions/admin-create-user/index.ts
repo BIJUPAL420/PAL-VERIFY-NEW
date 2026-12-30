@@ -84,6 +84,7 @@ Deno.serve(async (req) => {
         // The exact Admin-selected role is written to profiles immediately below.
         requested_role: role === "company" ? "company" : "verifier",
         company_code: role === "company" ? company_code : "",
+        verification_company_id: callerProfile.verification_company_id,
       },
     });
     if (createError || !created.user) {
