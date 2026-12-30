@@ -45,15 +45,16 @@ export default function Billing({db,profile}){
    else setInvoices(data||[]);
    return;
   }
-  const [p,i,s,c,r]=await Promise.all([
+  const [p,i,s,c,r,fr]=await Promise.all([
    db.from('profiles').select('id,full_name,email,company_name').eq('role','company').order('company_name'),
    db.from('company_invoices').select('*').order('billing_month',{ascending:false}).order('issued_at',{ascending:false}),
    db.from('billing_settings').select('per_case_rate').eq('id',1).maybeSingle(),
-   db.from('cases').select('id,case_number,customer_name,created_by,organization_name,product_name,status,created_at,completed_at,type,verification_types,field_reports(submitted_at,reviewed_at)').eq('status','Completed'),
-   db.from('company_verification_rates').select('company_id,verification_type,rate')
+   db.from('cases').select('id,case_number,customer_name,created_by,organization_name,product_name,status,created_at,completed_at,type,verification_types').eq('status','Completed'),
+   db.from('company_verification_rates').select('company_id,verification_type,rate'),
+   db.from('field_reports').select('case_id,submitted_at,reviewed_at')
   ]);
-  if(p.error||i.error||s.error||c.error||r.error){setError([p.error,i.error,s.error,c.error,r.error].filter(Boolean).map(x=>x.message).join(' · '));return}
-  const inMonth=(c.data||[]).filter(row=>{const reports=row.field_reports||[];const reportDates=reports.flatMap(r=>[r.submitted_at,r.reviewed_at]).filter(Boolean).sort();const completedAt=row.completed_at||reportDates[reportDates.length-1]||row.created_at||null;if(!completedAt)return false;const stamp=new Date(completedAt).getTime();return stamp>=new Date(range.start).getTime()&&stamp<new Date(range.end).getTime()});const companyRows=p.data||[];const nextCompanyId=companyRows.some(x=>x.id===selectedCompanyId)?selectedCompanyId:(companyRows.length===1?companyRows[0].id:'');setCompanies(companyRows);setSelectedCompanyId(nextCompanyId);setInvoices(i.data||[]);setRateRows(r.data||[]);const rateMap={...DEFAULT_RATES};(r.data||[]).filter(row=>row.company_id===nextCompanyId).forEach(row=>{rateMap[row.verification_type]=Number(row.rate)});setRates(rateMap);setCompletedCases(inMonth);
+  if(p.error||i.error||s.error||c.error||r.error||fr.error){setError([p.error,i.error,s.error,c.error,r.error,fr.error].filter(Boolean).map(x=>x.message).join(' · '));return}
+  const reportsByCase=new Map();(fr.data||[]).forEach(report=>{if(!reportsByCase.has(report.case_id))reportsByCase.set(report.case_id,[]);reportsByCase.get(report.case_id).push(report)});const inMonth=(c.data||[]).filter(row=>{const reports=reportsByCase.get(row.id)||[];const reportDates=reports.flatMap(report=>[report.submitted_at,report.reviewed_at]).filter(Boolean).sort((a,b)=>new Date(a).getTime()-new Date(b).getTime());const completedAt=row.completed_at||reportDates[reportDates.length-1]||row.created_at||null;if(!completedAt)return false;const stamp=new Date(completedAt).getTime();return stamp>=new Date(range.start).getTime()&&stamp<new Date(range.end).getTime()});const companyRows=p.data||[];const nextCompanyId=companyRows.some(x=>x.id===selectedCompanyId)?selectedCompanyId:(companyRows.length===1?companyRows[0].id:'');setCompanies(companyRows);setSelectedCompanyId(nextCompanyId);setInvoices(i.data||[]);setRateRows(r.data||[]);const rateMap={...DEFAULT_RATES};(r.data||[]).filter(row=>row.company_id===nextCompanyId).forEach(row=>{rateMap[row.verification_type]=Number(row.rate)});setRates(rateMap);setCompletedCases(inMonth);
  }
  useEffect(()=>{setSelectedCaseIds([]);load()},[month,profile?.id,profile?.role]);
 
