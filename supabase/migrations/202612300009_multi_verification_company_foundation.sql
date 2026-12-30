@@ -119,7 +119,7 @@ begin
     update public.verifier_locations v
        set verification_company_id = coalesce(p.verification_company_id, tenant_id)
       from public.profiles p
-     where p.id = v.verifier_id and v.verification_company_id is null;
+     where p.id = v.user_id and v.verification_company_id is null;
   end if;
 
   if to_regclass('public.company_invoices') is not null then
