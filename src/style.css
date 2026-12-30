@@ -5279,3 +5279,115 @@ tbody tr:nth-child(even),tbody tr:hover{background:#fafbfc!important}
 @media(max-width:600px){
  .panel,.stat,header,.billing-dashboard{border-radius:6px!important}
 }
+
+
+/* PAL VERIFY — unified page headers and page-level design */
+:root{
+ --pv-page-heading:#244e68;
+ --pv-page-heading-soft:#edf2f6;
+ --pv-page-border:#d9dfe4;
+ --pv-page-text:#202a33;
+ --pv-page-muted:#66727d;
+}
+#root .main h1,#root .main h2,#root .main h3,
+#root main h1,#root main h2,#root main h3{
+ color:var(--pv-page-text)!important;
+}
+#root .main h1,#root main h1{
+ font-size:22px!important;font-weight:750!important;line-height:1.3!important;
+}
+#root .main h2,#root main h2{
+ font-size:18px!important;font-weight:750!important;line-height:1.35!important;
+}
+#root .main h3,#root main h3{
+ font-size:15px!important;font-weight:750!important;line-height:1.4!important;
+}
+#root .main [class*="page-header"],
+#root .main [class*="dashboard-header"],
+#root .main [class*="section-header"],
+#root .main [class*="list-header"],
+#root main [class*="page-header"],
+#root main [class*="dashboard-header"],
+#root main [class*="section-header"],
+#root main [class*="list-header"]{
+ background:#fff!important;
+ color:var(--pv-page-text)!important;
+ border-color:var(--pv-page-border)!important;
+ box-shadow:none!important;
+}
+#root .main [class*="hero"],
+#root main [class*="hero"]{
+ background:#fff!important;
+ color:var(--pv-page-text)!important;
+ border:1px solid var(--pv-page-border)!important;
+ border-radius:7px!important;
+ box-shadow:none!important;
+}
+#root .main [class*="hero"] h1,
+#root .main [class*="hero"] h2,
+#root .main [class*="hero"] h3,
+#root main [class*="hero"] h1,
+#root main [class*="hero"] h2,
+#root main [class*="hero"] h3{
+ color:var(--pv-page-heading)!important;
+}
+#root .main [class*="eyebrow"],
+#root .main [class*="overline"],
+#root main [class*="eyebrow"],
+#root main [class*="overline"]{
+ color:var(--pv-page-heading)!important;
+ font-weight:750!important;letter-spacing:.045em!important;
+}
+#root .main [class*="hero"] p,
+#root main [class*="hero"] p{
+ color:var(--pv-page-muted)!important;
+}
+#root .main [class*="hero"] [class*="icon"],
+#root .main [class*="header"] [class*="icon"],
+#root main [class*="hero"] [class*="icon"],
+#root main [class*="header"] [class*="icon"]{
+ background:var(--pv-page-heading-soft)!important;
+ color:var(--pv-page-heading)!important;
+ box-shadow:none!important;
+}
+#root .main [class*="section"],
+#root main [class*="section"]{
+ border-color:var(--pv-page-border);
+}
+#root .main .panel,
+#root .main .stat,
+#root .main .modal,
+#root main .panel,
+#root main .stat,
+#root main .modal{
+ background:#fff!important;
+ border:1px solid var(--pv-page-border)!important;
+ border-radius:7px!important;
+ box-shadow:none!important;
+}
+#root .main button.primary,
+#root .main button[class*="primary"],
+#root main button.primary,
+#root main button[class*="primary"]{
+ background:var(--pv-page-heading)!important;
+ border-color:var(--pv-page-heading)!important;
+ color:#fff!important;
+}
+#root .main button.secondary,
+#root .main button[class*="secondary"],
+#root main button.secondary,
+#root main button[class*="secondary"]{
+ background:#f1f4f6!important;
+ border:1px solid var(--pv-page-border)!important;
+ color:var(--pv-page-heading)!important;
+}
+#root .main input:focus,#root .main select:focus,#root .main textarea:focus,
+#root main input:focus,#root main select:focus,#root main textarea:focus{
+ border-color:var(--pv-page-heading)!important;
+ box-shadow:0 0 0 2px #244e6818!important;
+}
+@media(max-width:600px){
+ #root .main h1,#root main h1{font-size:20px!important}
+ #root .main h2,#root main h2{font-size:17px!important}
+ #root .main [class*="hero"],#root main [class*="hero"]{border-radius:6px!important}
+}
