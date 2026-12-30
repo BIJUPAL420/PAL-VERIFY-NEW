@@ -4512,3 +4512,32 @@ button:active{transform:translateY(1px)}
 .case-details-modal .case-type-detail-card .case-type-photos{
   border:0!important;
 }
+
+
+/* Desktop Case View: arrange customer details side by side */
+@media (min-width: 900px){
+  .case-details-modal .case-details-plain-list{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    column-gap:36px!important;
+    row-gap:4px!important;
+    align-items:start!important;
+  }
+  .case-details-modal .case-details-plain-list>p{
+    grid-template-columns:minmax(130px,175px) minmax(0,1fr)!important;
+    margin:7px 0!important;
+  }
+  .case-details-modal .case-type-detail-card .form-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    column-gap:42px!important;
+    row-gap:12px!important;
+  }
+}
+@media (max-width:899px){
+  .case-details-modal .case-details-plain-list{
+    display:block!important;
+  }
+  .case-details-modal .case-details-plain-list>p{
+    grid-template-columns:minmax(112px,38%) minmax(0,1fr)!important;
+  }
+}
