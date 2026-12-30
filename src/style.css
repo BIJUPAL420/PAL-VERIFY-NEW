@@ -4133,3 +4133,25 @@ button:active{transform:translateY(1px)}
   border-radius:0!important;
   box-shadow:none!important;
 }
+
+
+/* Compact, consistent headings across all verification forms. */
+.verifier-fill-form .verifier-report-section h2,
+.verifier-fill-form .verifier-report-section h3,
+.case-details-modal .case-type-detail-heading h3,
+.supervisor-review-modal .supervisor-type-review .case-type-detail-heading h3,
+.supervisor-review-modal .supervisor-case-type-sections .case-type-detail-heading h3 {
+  font-size: 16px !important;
+  line-height: 1.35 !important;
+  font-weight: 750 !important;
+}
+@media (max-width: 600px) {
+  .verifier-fill-form .verifier-report-section h2,
+  .verifier-fill-form .verifier-report-section h3,
+  .case-details-modal .case-type-detail-heading h3,
+  .supervisor-review-modal .supervisor-type-review .case-type-detail-heading h3,
+  .supervisor-review-modal .supervisor-case-type-sections .case-type-detail-heading h3 {
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+  }
+}
