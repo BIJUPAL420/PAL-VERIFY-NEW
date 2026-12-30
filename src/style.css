@@ -4926,3 +4926,108 @@ hr,.divider{border-color:var(--pv-border)!important}
 @media(max-width:900px){
   .sidebar{background:var(--pv-brand-dark)!important}
 }
+
+/* FINAL GLOBAL PALETTE LOCK — one consistent colour system on every screen */
+:root{
+  color-scheme:light!important;
+  --pv-ink:#183247!important;
+  --pv-muted:#687d8d!important;
+  --pv-border:#dfe7ed!important;
+  --pv-surface:#ffffff!important;
+  --pv-canvas:#f5f7f9!important;
+  --pv-brand:#245b78!important;
+  --pv-brand-dark:#19465f!important;
+  --pv-brand-soft:#edf3f7!important;
+  --pv-brand-line:#cbdbe5!important;
+}
+html,body,#root,.app,.main{
+  background:#f5f7f9!important;
+  color:#183247!important;
+}
+.sidebar,.auth{
+  background:#19465f!important;
+}
+header,.panel,.stat,.modal,.auth-card,.setup,.notification-menu,
+.profile-panel,.profile-detail,.case-identity-card,.case-type-detail-card,
+[class*="card"],[class*="panel"]{
+  background:#fff!important;
+  border-color:#dfe7ed!important;
+  box-shadow:0 3px 14px #1832470a!important;
+}
+h1,h2,h3,h4,h5,h6,p,label,td,.stat strong,.profile-detail strong{
+  color:#183247;
+}
+.muted,small,th,.profile-detail label{color:#687d8d!important}
+.primary,.primary:hover,.auth .wide,.button-primary,.btn-primary{
+  background:#245b78!important;
+  border-color:#245b78!important;
+  color:#fff!important;
+}
+.secondary,.secondary:hover,.button-secondary,.btn-secondary,
+.case-view-back-button{
+  background:#edf3f7!important;
+  border-color:#cbdbe5!important;
+  color:#19465f!important;
+}
+.danger,.success,.warning,.error,.text-danger,.text-success,.text-warning,
+[class*="danger"],[class*="success"],[class*="warning"]{
+  color:#19465f!important;
+}
+[class*="badge"],[class*="status"],[class*="chip"],[class*="pill"],[class*="tag"],
+.status,.role-chip,.badge{
+  background:#edf3f7!important;
+  border-color:#cbdbe5!important;
+  color:#19465f!important;
+}
+.dashboard-status-tab,.dashboard-status-tab.selected,
+[class*="tab"].active,[role="tab"][aria-selected="true"]{
+  background:#edf3f7!important;
+  border-color:#cbdbe5!important;
+  color:#19465f!important;
+  box-shadow:inset 0 -2px #245b78!important;
+}
+a,.link,.text-link,.table-actions button,.icon-btn{
+  color:#245b78!important;
+}
+.stat svg,.profile-avatar,.avatar{
+  background:#edf3f7!important;
+  color:#245b78!important;
+  box-shadow:none!important;
+}
+th{background:#f1f4f6!important}
+tbody tr:nth-child(even),tbody tr:hover,
+.form-grid>div,.modal .form-grid>div{
+  background:#f8fafb!important;
+}
+input,select,textarea{
+  border-color:#dfe7ed!important;
+  color:#183247!important;
+}
+input:focus,select:focus,textarea:focus,
+.auth input:focus,.auth select:focus,.modal input:focus,
+.modal select:focus,.modal textarea:focus{
+  border-color:#245b78!important;
+  box-shadow:0 0 0 3px #245b7818!important;
+}
+.notice,.alert,.error-message,.success-message,.warning-message{
+  background:#edf3f7!important;
+  border-color:#cbdbe5!important;
+  color:#19465f!important;
+}
+.sidebar nav button.active{
+  background:#ffffff18!important;
+  color:#fff!important;
+  box-shadow:inset 3px 0 #cbdbe5!important;
+}
+.sidebar nav button:hover,.logout:hover{background:#ffffff10!important}
+.profile-hero{
+  background:#19465f!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+.profile-hero *{color:#fff!important}
+.profile-detail:nth-child(n){border-top-color:#dfe7ed!important}
+.notification-item:hover{background:#edf3f7!important}
+[style*="linear-gradient"]{
+  background-image:none!important;
+}
