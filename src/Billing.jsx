@@ -49,7 +49,7 @@ export default function Billing({db,profile}){
    db.from('profiles').select('id,full_name,email,company_name').eq('role','company').order('company_name'),
    db.from('company_invoices').select('*').order('billing_month',{ascending:false}).order('issued_at',{ascending:false}),
    db.from('billing_settings').select('per_case_rate').eq('id',1).maybeSingle(),
-   db.from('cases').select('id,case_number,customer_name,created_by,organization_name,product_name,status,created_at,completed_at,type,verification_types,field_reports(submitted_at,reviewed_at)').in('status',['Completed','Examin Complete']),
+   db.from('cases').select('id,case_number,customer_name,created_by,organization_name,product_name,status,created_at,completed_at,type,verification_types,field_reports(submitted_at,reviewed_at)').eq('status','Completed'),
    db.from('company_verification_rates').select('company_id,verification_type,rate')
   ]);
   if(p.error||i.error||s.error||c.error||r.error){setError([p.error,i.error,s.error,c.error,r.error].filter(Boolean).map(x=>x.message).join(' · '));return}
