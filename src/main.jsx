@@ -524,7 +524,7 @@ function App(){
     const assignmentId=selectedReportCase.assignment_ids?.[type];
     if(!assignmentId)throw new Error('No saved assignment found for '+type+'. Please ask Supervisor to assign this type again.');
     const saved=await waitOrTimeout(db.from('field_reports').insert({
-     case_id:selectedReportCase.id,verifier_id:session.user.id,verification_type:type,assignment_id:assignmentId,
+     case_id:selectedReportCase.id,verifier_id:session.user.id,verification_type:type,assignment_id:assignmentId,submitted_at:new Date().toISOString(),
      findings:typeFindings,remarks:[savedReportSectionData[key]?.remarks||'',type===requiredTypes[0]?reportRemarks.trim():''].filter(Boolean).join('\n\n'),
      photo_paths:[...new Set(typePhotos)]
     }).select('*').single(),'Saving '+type+' report');
@@ -651,7 +651,7 @@ function App(){
   }
  }
  const visibleFieldReports=profile?.role==='supervisor'?fieldReports.filter(r=>cases.some(c=>c.id===r.case_id&&c.supervisor_id===session?.user?.id)):profile?.role==='company'?fieldReports.filter(r=>cases.some(c=>c.id===r.case_id&&String(c.organization_name||'').trim().toLowerCase()===String(profile?.company_name||'').trim().toLowerCase()&&String(profile?.company_name||'').trim()!=='')):fieldReports;
- const supervisorDisplayReports=profile?.role==='supervisor'?[...new Map([...visibleFieldReports].sort((a,b)=>new Date(b.submitted_at||0)-new Date(a.submitted_at||0)).map(r=>[r.case_id+'|'+String(r.verification_type||'').toLowerCase().replace(/[^a-z0-9]+/g,''),r])).values()]:visibleFieldReports;
+ const supervisorDisplayReports=[...new Map([...visibleFieldReports].sort((a,b)=>new Date(b.reviewed_at||b.submitted_at||0)-new Date(a.reviewed_at||a.submitted_at||0)).map(r=>[r.case_id+'|'+String(r.verification_type||'').toLowerCase().replace(/[^a-z0-9]+/g,''),r])).values()];
  const formatReportCaseNumber=(value)=>{const digits=String(value||'').replace(/\D/g,'');return digits?'PV-'+String(Number(digits)):'Not available'};
  const visible=useMemo(()=>cases.filter(c=>[c.case_number,c.customer_name,c.phone,c.type,c.status].join(' ').toLowerCase().includes(query.toLowerCase())&&(profile?.role==='admin'||(profile?.role==='company'&&(c.created_by===session?.user?.id||String(c.organization_name||'').trim().toLowerCase()===String(profile?.company_name||'').trim().toLowerCase()))||(profile?.role==='supervisor'&&c.supervisor_id===session?.user?.id)||(profile?.role==='verifier'&&((c.own_verification_assignments||[]).length>0||(c.assigned_verification_types||[]).length>0||c.verifier_id===session?.user?.id)))),[cases,query,profile,session]);
  const returnedSupervisorCases=useMemo(()=>profile?.role==='supervisor'?visible.filter(c=>caseReturnReasons[c.id]).sort((a,b)=>new Date(caseReturnReasons[b.id]?.created_at||b.created_at||0)-new Date(caseReturnReasons[a.id]?.created_at||a.created_at||0)):[],[visible,caseReturnReasons,profile]);
