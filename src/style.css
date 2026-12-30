@@ -5897,7 +5897,7 @@ tbody tr:nth-child(even),tbody tr:hover{background:#fafbfc!important}
 .main.page-salary{--page-a:#173b60;--page-b:#547b9e;--page-bg:#f3f6fa}
 .main.page-salary table thead th{background:#173b60!important}
 .salary-workspace{display:grid;gap:18px;min-width:0}
-.salary-hero{display:flex;align-items:center;gap:15px;padding:20px 22px;border:1px solid #dce5ee;border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(22,49,75,.055)}
+.salary-hero{display:flex;align-items:center;gap:15px;padding:20px 22px;border:0;border-radius:0;background:transparent;box-shadow:none}
 .salary-hero-mark,.salary-heading-icon,.salary-employee-avatar,.salary-slip-icon{display:grid;place-items:center;flex:0 0 auto;color:#244f76;background:#edf3f8;border-radius:12px}
 .salary-hero-mark{width:52px;height:52px}
 .salary-hero-copy{flex:1;min-width:0}
