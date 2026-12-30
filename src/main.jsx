@@ -768,6 +768,7 @@ function App(){
     if(typeof value==='object')return Array.isArray(value)?value.join(', '):JSON.stringify(value);
     return String(value);
    };
+   const caseRow=cases.find(x=>x.id===targetCaseId)||{};
    const supervisor=users.find(u=>u.id===caseRow.supervisor_id)||{};
    const companyName=String(caseRow.company_name||caseRow.organization_name||supervisor.company_name||supervisor.company||'').trim()||'Company';
    const pageHeader=()=>{
@@ -839,7 +840,6 @@ function App(){
     }finally{URL.revokeObjectURL(objectUrl)}
    };
    pageHeader();
-   const caseRow=cases.find(x=>x.id===targetCaseId)||{};
    section('Customer Details');
    const customerRows=[
     ['Customer Name',caseRow.customer_name||caseRow.employee_name||customerName],
