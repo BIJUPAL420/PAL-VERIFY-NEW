@@ -7313,3 +7313,139 @@ body{background:#f5f7f9!important;color:var(--pv-ink)!important}
     min-width:760px!important;
   }
 }
+
+
+/* PAL VERIFY theme switch — persistent dark mode palette */
+.theme-toggle{
+  display:inline-flex!important;align-items:center!important;gap:7px!important;
+  min-height:38px!important;padding:8px 12px!important;white-space:nowrap!important;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  color:#e5edf5!important;
+  background:#111a24!important;
+  --pv-ink:#e5edf5;
+  --pv-muted:#9aabba;
+  --pv-line:#344454;
+}
+:root[data-theme="dark"] body{
+  background:#111a24!important;color:#e5edf5!important;
+}
+:root[data-theme="dark"] .main{color:#e5edf5!important}
+:root[data-theme="dark"] header h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] .billing-history-title,
+:root[data-theme="dark"] .billing-section-heading h3{
+  color:#e5edf5!important;
+}
+:root[data-theme="dark"] .muted,
+:root[data-theme="dark"] header .muted{color:#9aabba!important}
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .stat,
+:root[data-theme="dark"] .billing-dashboard,
+:root[data-theme="dark"] .billing-kpis article,
+:root[data-theme="dark"] .billing-rate-card{
+  background:#1b2835!important;color:#e5edf5!important;
+  border-color:#344454!important;box-shadow:none!important;
+}
+:root[data-theme="dark"] .panel:hover{border-color:#465b6e!important}
+:root[data-theme="dark"] .stat span,
+:root[data-theme="dark"] .stat strong{color:#e5edf5!important}
+:root[data-theme="dark"] .search,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] .billing-dashboard input,
+:root[data-theme="dark"] .billing-dashboard select{
+  background:#14202b!important;color:#e5edf5!important;
+  border-color:#405365!important;
+}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder{color:#91a2b2!important}
+:root[data-theme="dark"] .secondary,
+:root[data-theme="dark"] .billing-dashboard button.secondary,
+:root[data-theme="dark"] .billing-dashboard .billing-refresh,
+:root[data-theme="dark"] .billing-history-table button{
+  background:#263747!important;color:#e5edf5!important;
+  border-color:#46596b!important;box-shadow:none!important;
+}
+:root[data-theme="dark"] .primary,
+:root[data-theme="dark"] .billing-dashboard button.primary{
+  background:#167f75!important;color:#fff!important;border-color:#167f75!important;
+}
+:root[data-theme="dark"] .table-wrap,
+:root[data-theme="dark"] .billing-table-wrap,
+:root[data-theme="dark"] .billing-history-table{
+  background:#1b2835!important;border-color:#344454!important;
+}
+:root[data-theme="dark"] table{background:#1b2835!important;color:#e5edf5!important}
+:root[data-theme="dark"] th,
+:root[data-theme="dark"] .billing-dashboard .billing-table-wrap thead th,
+:root[data-theme="dark"] .billing-dashboard .billing-history-table thead th{
+  background:#263b53!important;color:#fff!important;border-color:#40566b!important;
+}
+:root[data-theme="dark"] td,
+:root[data-theme="dark"] .billing-dashboard .billing-table-wrap tbody td,
+:root[data-theme="dark"] .billing-dashboard .billing-history-table tbody td{
+  color:#dce6ef!important;border-color:#344454!important;
+}
+:root[data-theme="dark"] tbody tr,
+:root[data-theme="dark"] .billing-dashboard .billing-table-wrap tbody tr,
+:root[data-theme="dark"] .billing-dashboard .billing-history-table tbody tr{
+  background:#1b2835!important;
+}
+:root[data-theme="dark"] tbody tr:nth-child(even),
+:root[data-theme="dark"] .billing-dashboard .billing-table-wrap tbody tr:nth-child(even),
+:root[data-theme="dark"] .billing-dashboard .billing-history-table tbody tr:nth-child(even){
+  background:#202f3d!important;
+}
+:root[data-theme="dark"] tbody tr:hover,
+:root[data-theme="dark"] .billing-dashboard .billing-table-wrap tbody tr:hover,
+:root[data-theme="dark"] .billing-dashboard .billing-history-table tbody tr:hover{
+  background:#2a3d4e!important;
+}
+:root[data-theme="dark"] .billing-dashboard .billing-history-table td:nth-child(8){color:#e5edf5!important}
+:root[data-theme="dark"] .status.paid{background:#1d4939!important;color:#a8e4c3!important}
+:root[data-theme="dark"] .status.unpaid{background:#554329!important;color:#f0d29a!important}
+:root[data-theme="dark"] .status.completed{background:#1d4939!important;color:#a8e4c3!important}
+:root[data-theme="dark"] .status.in-progress{background:#243e60!important;color:#b9d3ff!important}
+:root[data-theme="dark"] .status.rejected{background:#542f35!important;color:#ffc0c0!important}
+:root[data-theme="dark"] .modal,
+:root[data-theme="dark"] .notification-menu,
+:root[data-theme="dark"] .auth-card,
+:root[data-theme="dark"] .setup{
+  background:#1b2835!important;color:#e5edf5!important;border-color:#344454!important;
+}
+:root[data-theme="dark"] .notification-item{
+  background:#1b2835!important;color:#e5edf5!important;border-color:#344454!important;
+}
+:root[data-theme="dark"] .notification-item:hover{background:#263747!important}
+:root[data-theme="dark"] .form-grid>div,
+:root[data-theme="dark"] .modal .form-grid>div,
+:root[data-theme="dark"] .profile-detail{
+  background:#202f3d!important;color:#e5edf5!important;border-color:#3a4d5e!important;
+}
+:root[data-theme="dark"] .profile-section-title,
+:root[data-theme="dark"] .profile-detail strong,
+:root[data-theme="dark"] .profile-detail label{color:#dce6ef!important}
+:root[data-theme="dark"] .empty{
+  background:#1b2835!important;color:#aebdca!important;border-color:#405365!important;
+}
+:root[data-theme="dark"] .billing-dashboard .billing-heading,
+:root[data-theme="dark"] .billing-dashboard .billing-heading h2,
+:root[data-theme="dark"] .billing-dashboard .billing-heading .muted{
+  background:transparent!important;color:#e5edf5!important;border-color:#344454!important;
+}
+:root[data-theme="dark"] .billing-dashboard .billing-history-title,
+:root[data-theme="dark"] .billing-dashboard .billing-section-heading{
+  color:#e5edf5!important;border-color:#344454!important;
+}
+:root[data-theme="dark"] .billing-dashboard .billing-table-wrap,
+:root[data-theme="dark"] .billing-dashboard .billing-history-table{
+  border-color:#344454!important;
+}
+:root[data-theme="dark"] .theme-toggle{background:#263747!important;color:#f4d58d!important;border-color:#46596b!important}
+@media(max-width:560px){
+  .theme-toggle{min-height:36px!important;padding:7px 9px!important;font-size:11px!important}
+}
