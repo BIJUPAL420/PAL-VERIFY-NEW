@@ -7217,3 +7217,99 @@ body{background:#f5f7f9!important;color:var(--pv-ink)!important}
     padding:14px 12px 24px!important;
   }
 }
+
+
+/* PAL VERIFY Billing Desk — professional corporate table theme */
+.billing-dashboard .billing-table-wrap,
+.billing-dashboard .billing-history-table{
+  overflow-x:auto!important;
+  border:1px solid #d7e0e8!important;
+  border-radius:7px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+.billing-dashboard .billing-table-wrap table,
+.billing-dashboard .billing-history-table table{
+  border-collapse:separate!important;
+  border-spacing:0!important;
+  background:#fff!important;
+  color:#303b49!important;
+}
+.billing-dashboard .billing-table-wrap thead th,
+.billing-dashboard .billing-history-table thead th{
+  background:#263b53!important;
+  color:#fff!important;
+  border:0!important;
+  border-bottom:1px solid #1d3045!important;
+  padding:12px 11px!important;
+  font-size:11px!important;
+  font-weight:650!important;
+  letter-spacing:.12px!important;
+  white-space:nowrap!important;
+}
+.billing-dashboard .billing-table-wrap tbody tr,
+.billing-dashboard .billing-history-table tbody tr{
+  background:#fff!important;
+}
+.billing-dashboard .billing-table-wrap tbody tr:nth-child(even),
+.billing-dashboard .billing-history-table tbody tr:nth-child(even){
+  background:#f5f7fa!important;
+}
+.billing-dashboard .billing-table-wrap tbody td,
+.billing-dashboard .billing-history-table tbody td{
+  background:transparent!important;
+  color:#303b49!important;
+  border:0!important;
+  border-bottom:1px solid #e1e6ed!important;
+  padding:11px!important;
+  font-size:12px!important;
+  line-height:1.5!important;
+  vertical-align:middle!important;
+}
+.billing-dashboard .billing-table-wrap tbody tr:hover,
+.billing-dashboard .billing-history-table tbody tr:hover{
+  background:#edf2f6!important;
+}
+.billing-dashboard .billing-table-wrap input[type=checkbox]{
+  accent-color:#263b53!important;
+}
+.billing-dashboard .billing-table-wrap select{
+  border:1px solid #cbd5df!important;
+  border-radius:5px!important;
+  background:#fff!important;
+  color:#303b49!important;
+}
+.billing-dashboard .billing-history-table td:nth-child(8){
+  color:#263b53!important;
+  font-weight:700!important;
+  white-space:nowrap!important;
+}
+.billing-dashboard .billing-history-table .status.paid{
+  background:#edf5ef!important;
+  color:#356347!important;
+  border:1px solid #d7e8db!important;
+}
+.billing-dashboard .billing-history-table .status.unpaid{
+  background:#fbf4e8!important;
+  color:#80602b!important;
+  border:1px solid #eee0c5!important;
+}
+.billing-dashboard .billing-history-table .table-actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:6px!important;
+}
+.billing-dashboard .billing-history-table .table-actions button{
+  border-radius:5px!important;
+  box-shadow:none!important;
+}
+@media(max-width:600px){
+  .billing-dashboard .billing-table-wrap,
+  .billing-dashboard .billing-history-table{
+    border-radius:6px!important;
+  }
+  .billing-dashboard .billing-table-wrap table,
+  .billing-dashboard .billing-history-table table{
+    min-width:760px!important;
+  }
+}
