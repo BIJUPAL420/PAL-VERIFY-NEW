@@ -1055,14 +1055,17 @@ function CompanyCaseCards({rows,users=[],onView,onAssignSupervisor,onDelete}){
 function VerificationCaseCards({rows,role,users=[],onView,onAssign,onAssignSupervisor,onDelete,onReturn,onReturnToAdminCompany,returnReasons={}}){
  const r=String(role||'').toLowerCase();
  return <div className="verification-case-cards">{rows.map(c=>{
-  const supervisor=users.find(u=>u.id===c.supervisor_id),verifier=users.find(u=>u.id===c.verifier_id);
+  const supervisor=users.find(u=>u.id===c.supervisor_id),legacyVerifier=users.find(u=>u.id===c.verifier_id);
+  const assignedVerifierIds=[...new Set((c.verification_assignments||[]).map(a=>a.verifier_id).filter(Boolean))];
+  const assignedVerifierNames=assignedVerifierIds.map(id=>{const u=users.find(item=>item.id===id);return u?.full_name||u?.email||''}).filter(Boolean);
+  const verifierLabel=assignedVerifierNames.join(', ')||legacyVerifier?.full_name||legacyVerifier?.email||(assignedVerifierIds.length?'Assigned':'Not assigned');
   return <article className="verification-case-card" key={c.id}>
    <div className="verification-case-card-head"><b>{c.case_number||'Case'}</b><span className={'status '+String(c.status||'Pending').toLowerCase().replace(' ','-')}>{c.status||'Pending'}</span></div>
    <strong className="verification-case-card-customer">{getGroupName(c)||c.customer_name||c.employee_name||'Customer'}</strong>
    <div className="verification-case-card-meta">{c.phone?<a href={'tel:'+String(c.phone).replace(/[^+0-9]/g,'')} onClick={e=>e.stopPropagation()}>{c.phone}</a>:'No phone number'}</div>
    <div className="verification-case-card-meta"><b>Type:</b> {(c.verification_types?.length?c.verification_types:[c.type]).filter(Boolean).join(', ')||'—'}</div>
    <div className="verification-case-card-meta"><b>Company:</b> {c.organization_name||c.product_name||'—'}</div>
-   {r==='supervisor'?<div className="verification-case-card-meta"><b>Verifier:</b> {verifier?.full_name||verifier?.email||'Not assigned'}</div>:<div className="verification-case-card-meta"><b>Supervisor:</b> {supervisor?.full_name||supervisor?.email||'Not assigned'}</div>}
+   {r==='supervisor'?<div className="verification-case-card-meta"><b>Verifier:</b> {verifierLabel}</div>:<div className="verification-case-card-meta"><b>Supervisor:</b> {supervisor?.full_name||supervisor?.email||'Not assigned'}</div>}
    <div className="verification-case-card-meta"><b>Created:</b> {c.created_at?new Date(c.created_at).toLocaleDateString():'—'}</div>
    {['admin','company'].includes(r)&&returnReasons[c.id]&&<div className="verification-case-card-meta"><b>Supervisor Return Reason:</b> {returnReasons[c.id].reason||'No reason provided'}</div>}
    <div className="verification-case-card-actions">
