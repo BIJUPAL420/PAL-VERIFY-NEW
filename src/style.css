@@ -7169,3 +7169,18 @@ body{background:#f5f7f9!important;color:var(--pv-ink)!important}
   .billing-dashboard .billing-kpis article{padding:9px 8px!important}
   .billing-dashboard .billing-rate-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+
+/* Billing rate inputs: remove the enclosing outline/border completely */
+.billing-dashboard .billing-rate-card,
+.billing-dashboard form.billing-rate-card,
+.billing-dashboard .billing-rate-card::before,
+.billing-dashboard .billing-rate-card::after{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.billing-dashboard .billing-rate-card{
+  padding:8px 0!important;
+}
