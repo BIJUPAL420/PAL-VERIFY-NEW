@@ -7934,3 +7934,29 @@ form select,form textarea,
     background:#fff!important;
   }
 }
+
+
+/* Mobile app-style bottom navigation: no slide-out menu on phones */
+.mobile-bottom-nav{display:none}
+@media(hover:none) and (pointer:coarse){
+  .sidebar,.mobile-sidebar-backdrop,.mobile-menu{display:none!important}
+  .main{margin-left:0!important;padding-bottom:142px!important;width:100%!important;max-width:none!important}
+  .mobile-bottom-nav{
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));
+    grid-auto-rows:54px;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    padding:7px 5px calc(7px + env(safe-area-inset-bottom));
+    background:#fff;border-top:1px solid #dfe6ed;
+    box-shadow:0 -5px 22px #102a4312;
+  }
+  .mobile-bottom-nav button{
+    min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:4px;background:transparent;color:#637487;border-radius:9px;
+    padding:5px 2px;font-size:9px;font-weight:650;line-height:1.1;
+  }
+  .mobile-bottom-nav button svg{flex:0 0 auto}
+  .mobile-bottom-nav button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mobile-bottom-nav button.active{color:#176f79;background:#eaf5f4}
+  :root[data-theme="dark"] .mobile-bottom-nav{background:#1b2835;border-color:#344454}
+  :root[data-theme="dark"] .mobile-bottom-nav button{color:#a9b8c6}
+  :root[data-theme="dark"] .mobile-bottom-nav button.active{background:#263e49;color:#8fe0d2}
+}
