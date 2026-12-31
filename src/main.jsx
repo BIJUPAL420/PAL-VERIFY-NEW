@@ -792,7 +792,9 @@ function App(){
    };
    const caseRow=cases.find(x=>x.id===targetCaseId)||{};
    const supervisor=users.find(u=>u.id===caseRow.supervisor_id)||{};
-   const companyName=String(supervisor.company_name||supervisor.company||caseRow.company_name||caseRow.organization_name||'').trim()||'PAL VERIFY';
+   const verifier=users.find(u=>u.id===caseRow.verifier_id)||{};
+   // Report issuer is the verification agency, never the client company on the case.
+   const companyName=String(supervisor.company_name||supervisor.company||verifier.company_name||verifier.company||'PAL VERIFICATION PRIVATE LIMITED').trim()||'PAL VERIFICATION PRIVATE LIMITED';
    const pageHeader=()=>{
     pdf.setFillColor(255,255,255);pdf.rect(0,0,pageW,pageH,'F');
     pdf.setTextColor(25,35,45);pdf.setFont('helvetica','bold');pdf.setFontSize(12);
