@@ -7494,3 +7494,188 @@ body{background:#f5f7f9!important;color:var(--pv-ink)!important}
 :root[data-theme="dark"] .company-summary-counts>div{background:#263747!important;color:#e5edf5!important;border-color:#46596b!important}
 :root[data-theme="dark"] .empty,
 :root[data-theme="dark"] .notice{background:#202f3d!important;color:#e5edf5!important;border-color:#405365!important}
+
+
+/* Attendance — refined professional workforce workspace */
+.main.page-attendance{background:#f3f6f9!important;color:#263746!important}
+.main.page-attendance .attendance-dashboard{
+  display:flex!important;flex-direction:column!important;gap:18px!important;
+  padding:0!important;border:0!important;background:transparent!important;
+  box-shadow:none!important;
+}
+.main.page-attendance .attendance-action-card{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:18px!important;padding:20px 22px!important;
+  background:linear-gradient(112deg,#203b55 0%,#285d70 100%)!important;
+  border:1px solid #244c64!important;border-radius:12px!important;
+  color:#fff!important;box-shadow:0 5px 16px rgba(24,54,77,.12)!important;
+}
+.main.page-attendance .attendance-action-card>div:first-child{display:flex!important;flex-direction:column!important;gap:6px!important}
+.main.page-attendance .attendance-action-card b{font-size:16px!important;font-weight:700!important;color:#fff!important}
+.main.page-attendance .attendance-action-card small{font-size:12px!important;color:#d9e7ee!important;line-height:1.5!important}
+.main.page-attendance .attendance-action-buttons{display:flex!important;gap:9px!important;flex-wrap:wrap!important}
+.main.page-attendance .attendance-action-buttons button{
+  min-width:118px!important;min-height:40px!important;padding:9px 17px!important;
+  border-radius:6px!important;font-size:13px!important;font-weight:700!important;
+  box-shadow:none!important;transform:none!important;
+}
+.main.page-attendance .attendance-checkin{background:#fff!important;color:#205b57!important;border:1px solid #fff!important}
+.main.page-attendance .attendance-checkout{background:#dce9ef!important;color:#24465c!important;border:1px solid #dce9ef!important}
+.main.page-attendance .attendance-stats{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;
+  margin:0!important;
+}
+.main.page-attendance .attendance-stats article{
+  min-height:100px!important;padding:16px 18px 14px 20px!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;gap:5px!important;
+  background:#fff!important;border:1px solid #dce4ea!important;border-radius:9px!important;
+  box-shadow:none!important;
+}
+.main.page-attendance .attendance-stats article:before{width:4px!important;background:#55758b!important}
+.main.page-attendance .attendance-stats article:nth-child(1):before{background:#398263!important}
+.main.page-attendance .attendance-stats article:nth-child(2):before{background:#c28a35!important}
+.main.page-attendance .attendance-stats article:nth-child(3):before{background:#b65a5a!important}
+.main.page-attendance .attendance-stats article span{font-size:12px!important;font-weight:650!important;color:#697b89!important}
+.main.page-attendance .attendance-stats article strong{font-size:27px!important;line-height:1.15!important;color:#263d50!important}
+.main.page-attendance .attendance-stats article small{font-size:11px!important;color:#8795a0!important}
+.main.page-attendance .attendance-calendar-card,
+.main.page-attendance .live-map-card{
+  padding:19px!important;background:#fff!important;border:1px solid #dce4ea!important;
+  border-radius:10px!important;box-shadow:none!important;
+}
+.main.page-attendance .attendance-calendar-heading,
+.main.page-attendance .attendance-list-heading,
+.main.page-attendance .live-map-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+  margin-bottom:15px!important;padding-bottom:12px!important;border-bottom:1px solid #e7edf1!important;
+}
+.main.page-attendance .attendance-eyebrow{
+  color:#718392!important;font-size:10px!important;font-weight:750!important;
+  letter-spacing:1px!important;text-transform:uppercase!important;
+}
+.main.page-attendance .attendance-calendar-heading h3,
+.main.page-attendance .attendance-list-heading h3,
+.main.page-attendance .live-map-heading h3{
+  margin:4px 0 0!important;color:#263e52!important;font-size:17px!important;font-weight:750!important;
+}
+.main.page-attendance .attendance-month-controls{display:flex!important;gap:6px!important}
+.main.page-attendance .attendance-month-controls button{
+  width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;
+  background:#f5f8fa!important;color:#405a6d!important;border:1px solid #dce4ea!important;
+  border-radius:6px!important;font-size:20px!important;box-shadow:none!important;
+}
+.main.page-attendance .attendance-calendar-grid{
+  display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:7px!important;
+}
+.main.page-attendance .attendance-weekday{
+  padding:7px 0!important;text-align:center!important;color:#7b8b98!important;
+  font-size:10px!important;font-weight:750!important;text-transform:uppercase!important;
+}
+.main.page-attendance .attendance-day{
+  display:grid!important;place-items:center!important;min-height:43px!important;
+  border:1px solid #e4eaf0!important;border-radius:6px!important;
+  background:#f8fafb!important;color:#405465!important;font-size:12px!important;font-weight:650!important;
+}
+.main.page-attendance .attendance-day.today{outline:2px solid #557d96!important;outline-offset:1px!important}
+.main.page-attendance .attendance-day.approved{background:#e8f3ed!important;border-color:#c8e1d2!important;color:#286346!important}
+.main.page-attendance .attendance-day.pending{background:#fbf3e4!important;border-color:#ecdcb9!important;color:#89611f!important}
+.main.page-attendance .attendance-day.rejected{background:#f8eaea!important;border-color:#e9cccc!important;color:#9a4141!important}
+.main.page-attendance .attendance-legend{display:flex!important;flex-wrap:wrap!important;gap:16px!important;margin-top:15px!important}
+.main.page-attendance .attendance-legend span{display:flex!important;align-items:center!important;gap:6px!important;color:#687b89!important;font-size:11px!important}
+.main.page-attendance .attendance-legend i{width:9px!important;height:9px!important;border-radius:2px!important;background:#d8e0e6!important}
+.main.page-attendance .attendance-legend i.approved{background:#6da889!important}
+.main.page-attendance .attendance-legend i.pending{background:#d5a54e!important}
+.main.page-attendance .attendance-legend i.rejected{background:#c87979!important}
+.main.page-attendance .attendance-list-heading{margin:2px 0 0!important}
+.main.page-attendance .attendance-list-heading>span{font-size:11px!important;color:#748694!important}
+.main.page-attendance .attendance-record-list{display:flex!important;flex-direction:column!important;gap:8px!important}
+.main.page-attendance .attendance-row{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;
+  padding:12px 14px!important;background:#fff!important;border:1px solid #e1e8ed!important;
+  border-radius:8px!important;box-shadow:none!important;
+}
+.main.page-attendance .attendance-record-main{display:flex!important;align-items:center!important;gap:11px!important;min-width:0!important}
+.main.page-attendance .attendance-record-icon{
+  width:36px!important;height:36px!important;flex:0 0 36px!important;display:grid!important;place-items:center!important;
+  border-radius:8px!important;background:#eaf2f6!important;color:#365d75!important;
+}
+.main.page-attendance .attendance-record-icon.in{background:#e8f3ed!important;color:#347553!important}
+.main.page-attendance .attendance-record-icon.out{background:#eef1f7!important;color:#536987!important}
+.main.page-attendance .attendance-record-copy{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
+.main.page-attendance .attendance-record-copy b{font-size:13px!important;color:#30485a!important}
+.main.page-attendance .attendance-record-copy small{font-size:11px!important;color:#7a8b98!important;overflow-wrap:anywhere!important}
+.main.page-attendance .attendance-record-side{display:flex!important;align-items:flex-end!important;flex-direction:column!important;gap:8px!important}
+.main.page-attendance .attendance-status{
+  display:inline-flex!important;align-items:center!important;padding:5px 9px!important;
+  border-radius:5px!important;font-size:10px!important;font-weight:750!important;border:1px solid transparent!important;
+}
+.main.page-attendance .attendance-status.approved{background:#e8f3ed!important;color:#286346!important;border-color:#c8e1d2!important}
+.main.page-attendance .attendance-status.pending{background:#fbf3e4!important;color:#89611f!important;border-color:#ecdcb9!important}
+.main.page-attendance .attendance-status.rejected{background:#f8eaea!important;color:#9a4141!important;border-color:#e9cccc!important}
+.main.page-attendance .attendance-record-side .table-actions{display:flex!important;gap:6px!important}
+.main.page-attendance .attendance-record-side .table-actions button{
+  min-height:30px!important;padding:5px 10px!important;border-radius:5px!important;
+  background:#edf4f0!important;color:#326b4c!important;border:1px solid #d2e5d9!important;
+  font-size:11px!important;box-shadow:none!important;
+}
+.main.page-attendance .attendance-record-side .table-actions button.danger{
+  background:#fbefef!important;color:#9c4848!important;border-color:#efd6d6!important;
+}
+.main.page-attendance .live-map-layout{display:grid!important;grid-template-columns:minmax(190px,.34fr) minmax(0,1fr)!important;gap:14px!important}
+.main.page-attendance .live-map-person{
+  padding:11px!important;text-align:left!important;background:#f7f9fb!important;
+  border:1px solid #e1e8ed!important;border-radius:7px!important;color:#30485a!important;
+}
+.main.page-attendance .live-map-person.active{background:#edf3f7!important;border-color:#9db3c2!important}
+.main.page-attendance .live-map-view{border:1px solid #dce4ea!important;border-radius:8px!important;overflow:hidden!important}
+.main.page-attendance .live-map-meta{padding:10px 12px!important;background:#f7f9fb!important;color:#40586a!important}
+.main.page-attendance .live-map-empty{padding:20px!important;background:#f7f9fb!important;border:1px dashed #cbd7df!important;border-radius:7px!important;color:#718392!important;text-align:center!important}
+@media(max-width:650px){
+ .main.page-attendance .attendance-dashboard{gap:12px!important}
+ .main.page-attendance .attendance-action-card{align-items:flex-start!important;flex-direction:column!important;padding:15px!important;gap:12px!important}
+ .main.page-attendance .attendance-action-buttons{width:100%!important}
+ .main.page-attendance .attendance-action-buttons button{flex:1 1 0!important}
+ .main.page-attendance .attendance-stats{gap:7px!important}
+ .main.page-attendance .attendance-stats article{min-height:82px!important;padding:11px 9px 10px 13px!important}
+ .main.page-attendance .attendance-stats article strong{font-size:22px!important}
+ .main.page-attendance .attendance-calendar-card,.main.page-attendance .live-map-card{padding:12px!important}
+ .main.page-attendance .attendance-calendar-grid{gap:4px!important}
+ .main.page-attendance .attendance-day{min-height:37px!important;font-size:11px!important}
+ .main.page-attendance .attendance-row{align-items:flex-start!important;padding:10px!important}
+ .main.page-attendance .attendance-record-side{flex-shrink:0!important}
+ .main.page-attendance .live-map-layout{grid-template-columns:1fr!important}
+ .main.page-attendance .live-map-people{display:flex!important;overflow-x:auto!important;gap:7px!important}
+ .main.page-attendance .live-map-person{min-width:150px!important}
+}
+@media(max-width:370px){
+ .main.page-attendance .attendance-stats article span{font-size:10px!important}
+ .main.page-attendance .attendance-stats article small{font-size:9px!important}
+ .main.page-attendance .attendance-day{min-height:33px!important}
+}
+
+/* Attendance palette in dark mode */
+:root[data-theme="dark"] .main.page-attendance{background:#111a24!important;color:#e5edf5!important}
+:root[data-theme="dark"] .main.page-attendance .attendance-calendar-card,
+:root[data-theme="dark"] .main.page-attendance .live-map-card,
+:root[data-theme="dark"] .main.page-attendance .attendance-stats article,
+:root[data-theme="dark"] .main.page-attendance .attendance-row{
+ background:#1b2835!important;color:#e5edf5!important;border-color:#344454!important;
+}
+:root[data-theme="dark"] .main.page-attendance .attendance-calendar-heading h3,
+:root[data-theme="dark"] .main.page-attendance .attendance-list-heading h3,
+:root[data-theme="dark"] .main.page-attendance .attendance-record-copy b,
+:root[data-theme="dark"] .main.page-attendance .attendance-stats article strong{color:#e5edf5!important}
+:root[data-theme="dark"] .main.page-attendance .attendance-eyebrow,
+:root[data-theme="dark"] .main.page-attendance .attendance-record-copy small,
+:root[data-theme="dark"] .main.page-attendance .attendance-stats article span,
+:root[data-theme="dark"] .main.page-attendance .attendance-stats article small{color:#a9b8c6!important}
+:root[data-theme="dark"] .main.page-attendance .attendance-day{background:#202f3d!important;color:#dce6ef!important;border-color:#405365!important}
+:root[data-theme="dark"] .main.page-attendance .attendance-day.approved{background:#1d4939!important;color:#a8e4c3!important;border-color:#32644f!important}
+:root[data-theme="dark"] .main.page-attendance .attendance-day.pending{background:#554329!important;color:#f0d29a!important;border-color:#765d36!important}
+:root[data-theme="dark"] .main.page-attendance .attendance-day.rejected{background:#542f35!important;color:#ffc0c0!important;border-color:#75434a!important}
+:root[data-theme="dark"] .main.page-attendance .attendance-month-controls button,
+:root[data-theme="dark"] .main.page-attendance .live-map-person,
+:root[data-theme="dark"] .main.page-attendance .live-map-meta{background:#263747!important;color:#e5edf5!important;border-color:#46596b!important}
+:root[data-theme="dark"] .main.page-attendance .attendance-calendar-heading,
+:root[data-theme="dark"] .main.page-attendance .attendance-list-heading,
+:root[data-theme="dark"] .main.page-attendance .live-map-heading{border-color:#344454!important}
