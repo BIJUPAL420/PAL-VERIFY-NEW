@@ -792,7 +792,7 @@ function App(){
    };
    const caseRow=cases.find(x=>x.id===targetCaseId)||{};
    const supervisor=users.find(u=>u.id===caseRow.supervisor_id)||{};
-   const companyName=String(caseRow.company_name||caseRow.organization_name||supervisor.company_name||supervisor.company||'').trim()||'Company';
+   const companyName=String(supervisor.company_name||supervisor.company||caseRow.company_name||caseRow.organization_name||'').trim()||'PAL VERIFY';
    const pageHeader=()=>{
     pdf.setFillColor(255,255,255);pdf.rect(0,0,pageW,pageH,'F');
     pdf.setTextColor(25,35,45);pdf.setFont('helvetica','bold');pdf.setFontSize(12);
