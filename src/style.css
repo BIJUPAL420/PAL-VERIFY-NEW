@@ -6743,3 +6743,83 @@ body{background:#f5f7f9!important;color:var(--pv-ink)!important}
  .case-details-modal .case-identity-card>p{padding:6px 5px!important;font-size:10px!important}
  .case-details-modal .case-requested-fields p{font-size:13px!important}
 }
+
+
+/* Company-first Bill Desk selector */
+.billing-company-tabs{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;
+  margin:22px 0 18px;
+  align-items:stretch;
+}
+.billing-company-tabs>button{
+  width:100%;
+  min-height:104px;
+  display:grid;
+  grid-template-columns:46px minmax(0,1fr);
+  grid-template-rows:auto auto;
+  align-content:center;
+  align-items:center;
+  column-gap:13px;
+  row-gap:5px;
+  padding:17px 18px;
+  text-align:left;
+  border:1px solid #dbe5ee;
+  border-radius:15px;
+  background:linear-gradient(145deg,#fff 0%,#f6f9fc 100%);
+  color:#20354b;
+  box-shadow:0 4px 14px rgba(21,45,72,.055);
+  cursor:pointer;
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease,background .18s ease;
+}
+.billing-company-tabs>button:hover{
+  border-color:#168477;
+  box-shadow:0 9px 22px rgba(21,80,82,.12);
+  transform:translateY(-2px);
+}
+.billing-company-tabs>button:focus-visible{
+  outline:3px solid rgba(22,132,119,.25);
+  outline-offset:3px;
+}
+.billing-tab-mark{
+  grid-column:1;
+  grid-row:1 / span 2;
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:#e3f2ef;
+  color:#137d70;
+  font-size:20px;
+  font-weight:800;
+}
+.billing-tab-name{
+  grid-column:2;
+  min-width:0;
+  overflow-wrap:anywhere;
+  font-size:15px;
+  line-height:1.35;
+  font-weight:750;
+  color:#1d344b;
+}
+.billing-company-tabs>button small{
+  grid-column:2;
+  color:#718196;
+  font-size:12px;
+  font-weight:600;
+}
+.billing-company-prompt{
+  margin-top:8px;
+  padding:18px 20px;
+  border:1px dashed #c8d6e2;
+  border-radius:13px;
+  background:#f8fafc;
+  color:#5b6d80;
+  text-align:center;
+}
+@media(max-width:600px){
+  .billing-company-tabs{grid-template-columns:1fr;gap:10px;margin-top:16px}
+  .billing-company-tabs>button{min-height:82px;padding:13px 15px}
+}
