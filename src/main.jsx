@@ -1,5 +1,6 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import{createPortal,createRoot}from'react-dom/client';
+import{createRoot}from'react-dom/client';
+import{createPortal}from'react-dom';
 import{createClient}from'@supabase/supabase-js';
 import{ShieldCheck,LayoutDashboard,ClipboardList,Users,MapPin,LogOut,Plus,Search,FileDown,Eye,FileText,CheckCircle,Clock,Menu,X,Building2,UserRound,KeyRound,Camera,RefreshCw,Wallet}from'lucide-react';
 import{jsPDF}from'jspdf';
