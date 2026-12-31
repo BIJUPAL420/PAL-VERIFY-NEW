@@ -942,11 +942,11 @@ function App(){
  return <section className="full case-type-detail-card" key={type}>
   <div className="case-type-detail-heading"><span className="case-type-detail-icon"><Building2 size={18}/></span><div><small>VERIFICATION {String(index+1).padStart(2,'0')}</small><h3>{type}</h3></div></div>
   <div className="form-grid case-requested-fields">
-   <div><label>Applicant Name</label><p>{applicant}</p></div>
+   {type!=='SLI / Group Verification'&&<><div><label>Applicant Name</label><p>{applicant}</p></div>
    <div><label>Father's/Spouse Name</label><p>{fatherName}</p></div>
    <div><label>Phone Number</label><p>{phone!=='—'?<a href={'tel:'+String(phone).replace(/[^+0-9]/g,'')}>{phone}</a>:'—'}</p></div>
    <div className="full"><label>Full Address</label><p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{address}</p></div>
-   <div className="full"><label>Trigger</label><p style={{whiteSpace:'pre-wrap'}}>{trigger}</p></div>
+   <div className="full"><label>Trigger</label><p style={{whiteSpace:'pre-wrap'}}>{trigger}</p></div></>}
    {type==='SLI / Group Verification'&&<div className="full"><div className="case-details-plain-list"><h3>All Group Members Details</h3><p><strong>Group Name</strong> - {details.group_name||'—'}</p>{(Array.isArray(details.group_people)?details.group_people:[]).length?(details.group_people||[]).map((person,memberIndex)=><div key={memberIndex} style={{padding:'12px 0',borderBottom:'1px solid var(--border,#dce3ec)'}}><p><strong>Member {memberIndex+1}</strong></p><p><strong>Member Name</strong> - {person.customer_name||'—'}</p><p><strong>Father Name</strong> - {person.father_name||'—'}</p><p><strong>Phone Number</strong> - {person.mobile||'—'}</p><p style={{whiteSpace:'pre-wrap'}}><strong>Address</strong> - {person.address||'—'}</p></div>):<p className="muted">No group member details were entered for this case.</p>}</div></div>}
    <div className="full case-type-photos"><label>Photo</label>{photos.length?<CasePhotoPreview db={db} paths={photos}/>:<p className="muted">No photo uploaded.</p>}</div>
   </div>
