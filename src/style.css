@@ -6745,94 +6745,75 @@ body{background:#f5f7f9!important;color:var(--pv-ink)!important}
 }
 
 
-/* Company-first Bill Desk: long full-width cards */
+/* Bill Desk company picker: simple, normal list without cards */
 .billing-company-tabs{
   display:flex;
   flex-direction:column;
-  gap:13px;
+  gap:0;
   width:100%;
-  margin:22px 0 18px;
+  margin:16px 0;
   align-items:stretch;
+  border-top:1px solid #e5e9ed;
 }
 .billing-company-tabs>button{
   width:100%;
-  min-height:92px;
-  display:grid;
-  grid-template-columns:52px minmax(0,1fr) auto;
-  grid-template-rows:auto auto;
-  align-content:center;
+  min-height:54px;
+  display:flex;
   align-items:center;
-  column-gap:15px;
-  row-gap:5px;
-  padding:17px 20px;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 4px;
   text-align:left;
-  border:1px solid #dbe5ee;
-  border-radius:15px;
-  background:linear-gradient(110deg,#fff 0%,#f5f9fc 100%);
-  color:#20354b;
-  box-shadow:0 4px 14px rgba(21,45,72,.055);
+  border:0;
+  border-bottom:1px solid #e5e9ed;
+  border-radius:0;
+  background:transparent;
+  color:#263746;
+  box-shadow:none;
   cursor:pointer;
-  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease,background .18s ease;
+  transition:background .15s ease,color .15s ease;
 }
-.billing-company-tabs>button:hover{
-  border-color:#168477;
-  box-shadow:0 9px 22px rgba(21,80,82,.12);
-  transform:translateY(-1px);
-}
+.billing-company-tabs>button:hover,
 .billing-company-tabs>button:focus-visible{
-  outline:3px solid rgba(22,132,119,.25);
-  outline-offset:3px;
+  background:#f6f8fa;
+  color:#126b61;
+  outline:none;
 }
-.billing-tab-mark{
-  grid-column:1;
-  grid-row:1 / span 2;
-  width:50px;
-  height:50px;
-  display:grid;
-  place-items:center;
-  border-radius:13px;
-  background:#e3f2ef;
-  color:#137d70;
-  font-size:20px;
-  font-weight:800;
-}
+.billing-tab-mark{display:none!important}
 .billing-tab-name{
-  grid-column:2;
+  flex:1;
   min-width:0;
   overflow-wrap:anywhere;
-  font-size:16px;
-  line-height:1.35;
-  font-weight:750;
-  color:#1d344b;
+  font-size:15px;
+  line-height:1.45;
+  font-weight:600;
+  color:inherit;
 }
 .billing-company-tabs>button small{
-  grid-column:2;
-  color:#718196;
+  margin-left:auto;
+  color:#788692;
   font-size:12px;
-  font-weight:600;
+  font-weight:400;
+  white-space:nowrap;
 }
 .billing-company-tabs>button::after{
   content:"›";
-  grid-column:3;
-  grid-row:1 / span 2;
-  color:#168477;
-  font-size:28px;
-  font-weight:500;
+  color:#7b8994;
+  font-size:21px;
+  font-weight:400;
   line-height:1;
-  padding-left:8px;
 }
 .billing-company-prompt{
   margin-top:8px;
-  padding:18px 20px;
-  border:1px dashed #c8d6e2;
-  border-radius:13px;
-  background:#f8fafc;
-  color:#5b6d80;
-  text-align:center;
+  padding:12px 0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#697783;
+  text-align:left;
 }
 @media(max-width:600px){
-  .billing-company-tabs{gap:10px;margin-top:16px}
-  .billing-company-tabs>button{min-height:84px;padding:14px 15px;grid-template-columns:46px minmax(0,1fr) auto;column-gap:12px}
-  .billing-tab-mark{width:44px;height:44px}
-  .billing-tab-name{font-size:15px}
+  .billing-company-tabs{gap:0;margin-top:12px}
+  .billing-company-tabs>button{min-height:50px;padding:12px 2px}
+  .billing-tab-name{font-size:14px}
 }
