@@ -968,10 +968,12 @@ function App(){
  return <section className="full verifier-report-section case-type-detail-card" key={sectionKey}>
   <div className="case-type-detail-heading"><span className="case-type-detail-icon"><Building2 size={18}/></span><div><small>VERIFICATION {String(index+1).padStart(2,'0')}</small><h3>{type}</h3></div></div>
   <div className="form-grid case-requested-fields">
-   <div><label>Applicant Name</label><p>{applicant}</p></div>
-   <div><label>Father's/Spouse Name</label><p>{fatherName}</p></div>
-   <div><label>Phone Number</label><p>{phone!=='—'?<a href={'tel:'+String(phone).replace(/[^+0-9]/g,'')}>{phone}</a>:'—'}</p></div>
-   <div className="full"><label>Full Address</label><p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{address}</p></div>
+   {type!=='SLI / Group Verification'&&<>
+    <div><label>Applicant Name</label><p>{applicant}</p></div>
+    <div><label>Father's/Spouse Name</label><p>{fatherName}</p></div>
+    <div><label>Phone Number</label><p>{phone!=='—'?<a href={'tel:'+String(phone).replace(/[^+0-9]/g,'')}>{phone}</a>:'—'}</p></div>
+    <div className="full"><label>Full Address</label><p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{address}</p></div>
+   </>}
    <div className="full"><label>Trigger</label><p style={{whiteSpace:'pre-wrap'}}>{trigger}</p></div>
    <div className="full case-type-photos"><label>Photo</label>{photos.length?<CasePhotoPreview db={db} paths={photos}/>:<p className="muted">No photo uploaded.</p>}</div>
   </div>
