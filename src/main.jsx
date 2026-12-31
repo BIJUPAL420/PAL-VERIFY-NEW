@@ -7,7 +7,7 @@ import{Capacitor}from'@capacitor/core';
 import{PushNotifications}from'@capacitor/push-notifications';
 import{Directory,Filesystem}from'@capacitor/filesystem';
 import{Share}from'@capacitor/share';
-import './style.css?v=casedetailsdesktop20261231';
+import './style.css?v=casedetailsfullwidth20261231';
 import Billing from './Billing.jsx';
 import Salary from './Salary.jsx';
 const url=import.meta.env.VITE_SUPABASE_URL,key=import.meta.env.VITE_SUPABASE_ANON_KEY;
