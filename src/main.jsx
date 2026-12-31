@@ -913,7 +913,7 @@ function App(){
     if(isGroupType){
      drawGroupMemberRow(groupPeople);
      section('Verification Information');
-     drawGrid([['Verification ID',caseRow.case_number||r.case_number],['Company Name',supervisor.company_name||supervisor.company||caseRow.company_name||'PAL VERIFY'],['Product - Code',[caseRow.product_name,caseRow.product_code||caseRow.product_short_code].filter(Boolean).join(' - ')||caseRow.product_name||'—']].filter(([,value])=>value!==undefined&&value!==null&&String(value).trim()!==''));
+     drawGrid([['Verification ID',caseRow.case_number||r.case_number],['Client Company',caseRow.company_name||caseRow.organization_name||'—'],['Product - Code',[caseRow.product_name,caseRow.product_code||caseRow.product_short_code].filter(Boolean).join(' - ')||caseRow.product_name||'—']].filter(([,value])=>value!==undefined&&value!==null&&String(value).trim()!==''));
     }else drawGrid(customerRows);
     const key=String(type).toLowerCase().replace(/[^a-z0-9]+/g,'_');
     const findings=r.findings&&typeof r.findings==='object'?r.findings:{};
