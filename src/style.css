@@ -7449,3 +7449,48 @@ body{background:#f5f7f9!important;color:var(--pv-ink)!important}
 @media(max-width:560px){
   .theme-toggle{min-height:36px!important;padding:7px 9px!important;font-size:11px!important}
 }
+
+
+/* Theme switch functional palette — app shell and all primary surfaces */
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="light"] body,
+:root[data-theme="light"] .app,
+:root[data-theme="light"] .main{background:#f4f7fa!important;color:#263746!important}
+:root[data-theme="light"] .panel,
+:root[data-theme="light"] .stat,
+:root[data-theme="light"] .modal,
+:root[data-theme="light"] .auth-card,
+:root[data-theme="light"] .setup{background:#fff!important;color:#263746!important}
+:root[data-theme="light"] header h1,
+:root[data-theme="light"] h2,
+:root[data-theme="light"] h3{color:#263b53!important}
+:root[data-theme="light"] .muted{color:#718092!important}
+:root[data-theme="light"] .theme-toggle{background:#fff!important;color:#34495e!important;border:1px solid #cbd5df!important}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .app,
+:root[data-theme="dark"] .main{background:#111a24!important;color:#e5edf5!important}
+:root[data-theme="dark"] header{background:transparent!important;color:#e5edf5!important}
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .stat,
+:root[data-theme="dark"] .modal,
+:root[data-theme="dark"] .auth-card,
+:root[data-theme="dark"] .setup,
+:root[data-theme="dark"] .profile-detail,
+:root[data-theme="dark"] .company-summary-card,
+:root[data-theme="dark"] .returned-case-card,
+:root[data-theme="dark"] .notification-menu{background:#1b2835!important;color:#e5edf5!important;border-color:#344454!important;box-shadow:none!important}
+:root[data-theme="dark"] header h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] strong,
+:root[data-theme="dark"] label{color:#e5edf5!important}
+:root[data-theme="dark"] p,
+:root[data-theme="dark"] small,
+:root[data-theme="dark"] .muted{color:#a9b8c6!important}
+:root[data-theme="dark"] .theme-toggle{background:#263747!important;color:#f4d58d!important;border:1px solid #46596b!important}
+:root[data-theme="dark"] .dashboard-status-tab,
+:root[data-theme="dark"] .profile-toolbar button,
+:root[data-theme="dark"] .company-summary-counts>div{background:#263747!important;color:#e5edf5!important;border-color:#46596b!important}
+:root[data-theme="dark"] .empty,
+:root[data-theme="dark"] .notice{background:#202f3d!important;color:#e5edf5!important;border-color:#405365!important}
