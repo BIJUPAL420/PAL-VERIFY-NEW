@@ -1073,7 +1073,7 @@ function VerificationCaseCards({rows,role,users=[],onView,onAssign,onAssignSuper
     <button type="button" className="secondary" onClick={()=>onView(c)}>{r==='verifier'?'Open Case':'View Details'}</button>
     {r==='admin'&&!c.supervisor_id&&<button type="button" onClick={()=>onAssignSupervisor?.(c)}>{returnReasons[c.id]?'Reassign Supervisor':'Assign Supervisor'}</button>}
     {r==='company'&&!c.supervisor_id&&<button type="button" onClick={()=>onAssignSupervisor?.(c)}>{returnReasons[c.id]?'Reassign Supervisor':'Assign Supervisor'}</button>}
-    {r==='supervisor'&&!['Completed','Returned to Admin/Company'].includes(c.status)&&<>{getAssignableVerificationTypes(c).length>0&&<button type="button" onClick={()=>onAssign?.(c)}>{(c.verification_assignments||[]).length?'Assign Returned / Unassigned Type':'Assign Verifier'}</button>}<button type="button" className="secondary" onClick={()=>onReturnToAdminCompany?.(c)}>Return to Admin / Company</button></>}
+    {r==='supervisor'&&!['Completed','Returned to Admin/Company'].includes(c.status)&&<>{((!assignedVerifierIds.length&&!c.verifier_id)||getAssignableVerificationTypes(c).length>0)&&<button type="button" onClick={()=>onAssign?.(c)}>{(c.verification_assignments||[]).length?'Assign Returned / Unassigned Type':'Assign Verifier'}</button>}<button type="button" className="secondary" onClick={()=>onReturnToAdminCompany?.(c)}>Return to Admin / Company</button></>}
     {r==='admin'&&<button type="button" className="danger" onClick={()=>onDelete?.(c.id)}>Delete</button>}
     {r==='verifier'&&!['Completed','Examin Complete'].includes(c.status)&&<button type="button" onClick={()=>onReturn?.(c)}>Back to Supervisor</button>}
    </div>
