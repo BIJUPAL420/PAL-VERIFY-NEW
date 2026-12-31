@@ -7806,3 +7806,54 @@ body{background:#f5f7f9!important;color:var(--pv-ink)!important}
     box-sizing:border-box!important;
   }
 }
+
+
+/* Unified light-shade form appearance for Admin, Company, Supervisor and Verifier. */
+:root{
+  --pv-form-surface:#f5f9f7;
+  --pv-form-field:#fbfdfc;
+  --pv-form-border:#dce9e2;
+  --pv-form-ink:#294456;
+}
+.auth form,
+form.modal,
+.modal form,
+.panel form,
+form:not(.search){
+  background:var(--pv-form-surface)!important;
+  border:1px solid var(--pv-form-border)!important;
+  border-radius:12px!important;
+}
+.auth form{padding:18px!important}
+form.modal{padding:clamp(16px,2vw,24px)!important}
+.modal form,.panel form{padding:14px!important}
+.auth form input,.auth form select,
+form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+form select,form textarea,
+.panel input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.panel select,.panel textarea{
+  background:var(--pv-form-field)!important;
+  border:1px solid #d8e5dd!important;
+  color:var(--pv-form-ink)!important;
+}
+.form-grid>div{
+  background:#f7faf8!important;
+  border:1px solid #e5eee8!important;
+  border-radius:9px!important;
+}
+.form-grid input,.form-grid select,.form-grid textarea{
+  background:#fff!important;
+}
+.verifier-fill-form{
+  background:#f5faf6!important;
+  border-color:#dceade!important;
+}
+.verifier-fill-form .form-grid>div,
+.verifier-fill-form .verifier-report-section{
+  background:#f8fcf8!important;
+  border-color:#e1eee3!important;
+}
+@media(max-width:600px){
+  form.modal{padding:14px!important}
+  .modal form,.panel form{padding:11px!important}
+}
