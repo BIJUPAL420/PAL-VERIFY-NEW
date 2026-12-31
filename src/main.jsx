@@ -1003,7 +1003,7 @@ function VerificationCaseCards({rows,role,users=[],onView,onAssign,onAssignSuper
   const supervisor=users.find(u=>u.id===c.supervisor_id),verifier=users.find(u=>u.id===c.verifier_id);
   return <article className="verification-case-card" key={c.id}>
    <div className="verification-case-card-head"><b>{c.case_number||'Case'}</b><span className={'status '+String(c.status||'Pending').toLowerCase().replace(' ','-')}>{c.status||'Pending'}</span></div>
-   <strong className="verification-case-card-customer">{c.customer_name||c.employee_name||'Customer'}</strong>
+   <strong className="verification-case-card-customer">{getGroupName(c)||c.customer_name||c.employee_name||'Customer'}</strong>
    <div className="verification-case-card-meta">{c.phone?<a href={'tel:'+String(c.phone).replace(/[^+0-9]/g,'')} onClick={e=>e.stopPropagation()}>{c.phone}</a>:'No phone number'}</div>
    <div className="verification-case-card-meta"><b>Type:</b> {(c.verification_types?.length?c.verification_types:[c.type]).filter(Boolean).join(', ')||'—'}</div>
    <div className="verification-case-card-meta"><b>Company:</b> {c.organization_name||c.product_name||'—'}</div>
