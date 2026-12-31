@@ -75,16 +75,35 @@ function generateFieldVisitNarrative(type,values){
  return intro+' '+sentences.join(' ')+' The above report is based on the details entered and observations recorded during the field visit.';
 }
 function generateSupervisorReviewNarrative(type,entries){
- const clean=(entries||[]).filter(x=>String(x.value??'').trim()).map(x=>({label:String(x.label||'').replace(/[?:]+$/,'').trim(),value:String(x.value).trim().replace(/\\s+/g,' ')})).filter(x=>x.value);
+ const clean=(entries||[]).filter(x=>String(x.value??'').trim()).map(x=>({label:String(x.label||'').replace(/[?:]+$/,'').trim(),value:String(x.value).trim().replace(/\\s+/g,' ').replace(/[.]+$/,'')})).filter(x=>x.value);
  if(!clean.length)return '';
- const verification=String(type||'verification').toLowerCase();
+ const verification=String(type||'Field').replace(/\\s+/g,' ').trim();
  const isGroup=/sli|group/i.test(verification);
- const details=clean.map(x=>x.value).filter(Boolean);
- const detailText=details.length?(' The information collected during the visit includes '+details.join('; ')+'.'):'';
- if(isGroup){
-  return 'Our team has conducted the SLI / Group Verification field visit and collected the relevant details of the group and its members. During the visit, the team reviewed the members’ availability, recorded details of any absent members and the reasons provided, and gathered the information required for the group verification. All observations and details obtained at the location have been documented carefully for assessment.'+detailText+' Our team is currently reviewing the complete information collected and proceeding with the verification work. The final assessment will be made after the collected details and supporting observations have been examined.';
- }
- return 'Our team has visited the concerned location to carry out the '+verification+' field verification. During the visit, the team met the relevant persons, inspected the location and related premises where applicable, and collected the complete details required for the verification. All information and observations obtained during the field visit have been documented carefully for assessment.'+detailText+' Our team is currently reviewing the complete information collected and proceeding with the verification work. The final assessment will be made after the collected details and supporting observations have been examined.';
+ const groups=[
+  {title:'Visit and persons contacted',test:/meet person|who did you meet|relationship|designation|person contacted/i},
+  {title:'Address and location',test:/address|pin.?code|location|residence|visit address/i},
+  {title:'Premises and physical observations',test:/building|house|office setup|premises|structure|sign.?board|stock|staff/i},
+  {title:'Family, group and member details',test:/member|family|earning|blood relation|group|absen|present|identity|id proof/i},
+  {title:'Business and financial details',test:/business|nature of|turnover|profit|income|workplace|employment/i},
+  {title:'Neighbour feedback and verification observations',test:/neighbou?r|feedback|negative|suspicious|observation|verification result|report mark|document/i}
+ ];
+ const used=new Set();
+ const paragraphs=[];
+ const intro=isGroup
+  ?'Our field team carried out the SLI / Group Verification visit and collected information relating to the group, its members and the verification requirements. The details gathered during the visit have been recorded for review.'
+  :'Our field team conducted the '+verification+' visit at the concerned location. The relevant persons were contacted and the information required for verification was collected and documented for review.';
+ paragraphs.push(intro);
+ groups.forEach(group=>{
+  const items=clean.filter(x=>!used.has(x)&&group.test.test(x.label));
+  if(!items.length)return;
+  items.forEach(x=>used.add(x));
+  const details=items.map(x=>x.label.replace(/[.]+$/,'')+': '+x.value);
+  paragraphs.push(group.title+': '+details.join('. ')+'.');
+ });
+ const remaining=clean.filter(x=>!used.has(x));
+ if(remaining.length)paragraphs.push('Other information recorded during the field visit: '+remaining.map(x=>x.label+': '+x.value).join('. ')+'.');
+ paragraphs.push('The information above reflects the details recorded by the field team during the visit. The complete findings are being reviewed, and the verification assessment will be determined on the basis of the collected information and supporting observations.');
+ return paragraphs.join('\\n\\n');
 }
 function getVerificationFields(type){
  const fields={
