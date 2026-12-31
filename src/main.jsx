@@ -832,6 +832,30 @@ function App(){
      y+=rowH;
     }
    };
+   const drawGroupMemberRow=(people)=>{
+    if(!people.length)return;
+    const count=people.length,cellW=contentW/count,pad=2.2;
+    const cells=people.map((person,index)=>{
+     const lines=[];
+     const addLine=(label,value)=>{if(value!==undefined&&value!==null&&String(value).trim())lines.push(...pdf.splitTextToSize(label+': '+String(value),cellW-pad*2));};
+     addLine('MEMBER '+(index+1),'');
+     addLine('Name',person.customer_name||person.member_name);
+     addLine('Father',person.father_name||person.father_spouse_name);
+     addLine('Phone',person.mobile||person.phone_number||person.phone);
+     addLine('Address',person.address||person.full_address);
+     return lines.length?lines:['Member details not available'];
+    });
+    const rowH=Math.max(20,...cells.map(lines=>8+lines.length*3.5));
+    ensureSpace(rowH);
+    pdf.setDrawColor(...line);pdf.setLineWidth(.35);pdf.rect(left,y,contentW,rowH,'S');
+    for(let index=1;index<count;index++)pdf.line(left+index*cellW,y,left+index*cellW,y+rowH);
+    cells.forEach((lines,index)=>{
+     const x=left+index*cellW+pad;
+     pdf.setFont('helvetica','normal');pdf.setFontSize(6.2);pdf.setTextColor(...ink);
+     pdf.text(lines,x,y+5,{maxWidth:cellW-pad*2});
+    });
+    y+=rowH;
+   };
    const imageToDataUrl=async(path)=>{
     // Prefer the authenticated Storage download; fall back to a short-lived signed URL.
     let blob=null;
@@ -874,18 +898,23 @@ function App(){
     const groupNames=groupPeople.map(person=>person.customer_name).filter(Boolean).join(', ');
     const groupPhones=groupPeople.map(person=>person.mobile||person.phone_number).filter(Boolean).join(', ');
     const groupAddresses=groupPeople.map(person=>person.address).filter(Boolean).join(' | ');
+    const isGroupType=normalizeType(type)==='sligroupverification';
     const customerRows=[
-     ['Customer Name',groupNames||typeDetail.customer_name||typeDetail.applicant_name||typeDetail.employee_name||caseRow.customer_name||caseRow.employee_name||customerName],
+     ['Customer Name',typeDetail.customer_name||typeDetail.applicant_name||typeDetail.employee_name||caseRow.customer_name||caseRow.employee_name||customerName],
      ['Father/Spouse Name',typeDetail.father_name||typeDetail.father_spouse_name],
-     ['Phone Number',groupPhones||typeDetail.phone_number||typeDetail.mobile||caseRow.phone||caseRow.phone_number],
+     ['Phone Number',typeDetail.phone_number||typeDetail.mobile||caseRow.phone||caseRow.phone_number],
      ['Case Number',caseRow.case_number],
-     ['Customer Address',groupAddresses||typeDetail.address||typeDetail.full_address||typeDetail.customer_address||caseRow.full_address||caseRow.customer_full_address||caseRow.address||caseRow.customer_address]
+     ['Customer Address',typeDetail.address||typeDetail.full_address||typeDetail.customer_address||caseRow.full_address||caseRow.customer_full_address||caseRow.address||caseRow.customer_address]
     ].filter(([,value])=>value!==undefined&&value!==null&&String(value).trim()!=='');
     // Each verification type starts on its own report page, with its own details repeated.
     if(index>0)pdf.addPage();
     pageHeader();
-    section('Customer Details');
-    drawGrid(customerRows);
+    section(isGroupType?'Group Member Details':'Customer Details');
+    if(isGroupType){
+     drawGroupMemberRow(groupPeople);
+     section('Verification Information');
+     drawGrid([['Verification ID',caseRow.case_number||r.case_number],['Company Name',supervisor.company_name||supervisor.company||caseRow.company_name||'PAL VERIFY'],['Product - Code',[caseRow.product_name,caseRow.product_code||caseRow.product_short_code].filter(Boolean).join(' - ')||caseRow.product_name||'—']].filter(([,value])=>value!==undefined&&value!==null&&String(value).trim()!==''));
+    }else drawGrid(customerRows);
     const key=String(type).toLowerCase().replace(/[^a-z0-9]+/g,'_');
     const findings=r.findings&&typeof r.findings==='object'?r.findings:{};
     const review=findings._supervisor_reviews?.[key]||{};
