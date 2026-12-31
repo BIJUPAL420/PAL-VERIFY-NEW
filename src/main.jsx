@@ -75,59 +75,69 @@ function generateFieldVisitNarrative(type,values){
  return intro+' '+sentences.join(' ')+' The above report is based on the details entered and observations recorded during the field visit.';
 }
 function generateSupervisorReviewNarrative(type,entries,verifierRemark){
- const clean=(entries||[]).filter(x=>String(x.value??'').trim()).map(x=>({label:String(x.label||'').replace(/[?:]+$/,'').trim(),value:String(x.value).trim().replace(/\\s+/g,' ')}));
- const remark=String(verifierRemark||'').trim().replace(/\\s+/g,' ').replace(/[.\\s]+$/,'');
+ const clean=(entries||[]).filter(x=>String(x.value??'').trim()).map(x=>({label:String(x.label||'').replace(/[?:]+$/,'').trim(),value:String(x.value).trim().replace(/\\s+/g,' ').replace(/[?？]+/g,'')})).filter(x=>x.value);
+ const remark=String(verifierRemark||'').trim().replace(/\\s+/g,' ').replace(/[?？]+/g,'').replace(/[.\\s]+$/,'');
  if(!clean.length&&!remark)return '';
  const norm=s=>String(s||'').toLowerCase();
- const find=(re)=>clean.filter(x=>re.test(norm(x.label)));
- const value=(re)=>find(re).map(x=>x.value);
+ const take=(re)=>clean.filter(x=>re.test(norm(x.label))).map(x=>x.value);
  const sentences=[];
- const people=value(/who did you meet|meet person/);
- const relationships=value(/relationship/);
- const designation=value(/designation/);
- if(people.length){
-  let line='During the field visit, our team met '+people.join(' and ');
-  if(relationships.length)line+='; the relationship with the applicant was recorded as '+relationships.join(', ');
-  if(designation.length)line+=', and the designation was noted as '+designation.join(', ');
-  sentences.push(line+'.');
+ const isGroup=String(type||'').toLowerCase().includes('sli')||String(type||'').toLowerCase().includes('group');
+ if(isGroup){
+  const present=take(/physically present|members were present|present during/);
+  const absent=take(/members absent|how many.*absent/);
+  const presentNames=take(/names.*present|present members/);
+  const absentNames=take(/names.*absent|absent members/);
+  const absentReason=take(/reason.*absence|absent.*reason/);
+  if(present.length||absent.length){
+   let line='During the group verification visit, '+(present[0]||'the recorded number of')+' group members were present and '+(absent[0]||'the remaining recorded members')+' were absent';
+   if(presentNames.length)line+='. The members present were '+presentNames.join(', ');
+   if(absentNames.length)line+=(presentNames.length?'. ':'; ')+'the members who were absent were '+absentNames.join(', ');
+   sentences.push(line.replace(/[.\\s]+$/,'')+'.');
+  }
+  if(absentReason.length)sentences.push('The reason provided for the absence of the group members was '+absentReason.join('; ')+'.');
+  const addressCheck=take(/address provided.*correct|address.*correct/);
+  const actualAddress=take(/correct full address|actual address/);
+  if(addressCheck.length)sentences.push('The group address was checked during the visit and was found '+(addressCheck[0].toLowerCase()==='yes'?'to be correct.':'to require correction.'));
+  if(actualAddress.length)sentences.push('The address identified during the field visit was '+actualAddress.join('; ')+'.');
+  const idCheck=take(/identity proofs.*check|id proof.*checked|personally check/);
+  const idDetails=take(/which members.*id|id proof.*details|discrepancies/);
+  if(idCheck.length)sentences.push('Identity documents of the group members were '+(idCheck[0].toLowerCase()==='yes'?'checked during the visit.':'not checked during the visit.'));
+  if(idDetails.length)sentences.push('The identity-document observations were as follows: '+idDetails.join('; ')+'.');
+  const relation=take(/blood relationship/);
+  const relationDetails=take(/blood relation.*details|relationships.*described/);
+  if(relation.length)sentences.push(relation[0].toLowerCase()==='yes'?'A blood relationship among group members was reported or identified during the verification.':'No blood relationship among group members was reported or identified during the verification.');
+  if(relationDetails.length)sentences.push('The relationship details recorded during the visit were '+relationDetails.join('; ')+'.');
+  const negative=take(/negative.*suspicious|suspicious.*observation/);
+  const negativeDetails=take(/negative observation.*recorded|suspicious.*details|inconsistent.*details/);
+  if(negative.length)sentences.push(negative[0].toLowerCase()==='yes'?'A negative, suspicious or inconsistent observation was reported during the visit.':'No negative, suspicious or inconsistent observation was reported during the visit.');
+  if(negativeDetails.length)sentences.push('The observation was described as '+negativeDetails.join('; ')+'.');
+ }else{
+  const people=take(/who did you meet|meet person/);
+  const relation=take(/relationship/);
+  const designation=take(/designation/);
+  if(people.length){let line='During the field visit, the verifier met '+people.join(' and ');if(relation.length)line+=' and recorded the person’s relationship with the applicant as '+relation.join(', ');if(designation.length)line+='; the designation was '+designation.join(', ');sentences.push(line+'.');}
+  const business=take(/business name|nature of business|type of business|stock available|what stock|staff|annual turnover|profit margin|signboard/);
+  if(business.length)sentences.push('The business and workplace observations recorded during the visit were '+business.join('; ')+'.');
+  const family=take(/family member|earning member|household|member details/);
+  if(family.length)sentences.push('The household and family information gathered during the visit was '+family.join('; ')+'.');
+  const address=take(/address|pin code|pincode|location visited/);
+  if(address.length)sentences.push('The address details verified or recorded at the site were '+address.join('; ')+'.');
+  const premises=take(/building|house details|office setup|premises|structure/);
+  if(premises.length)sentences.push('The building and premises were described as follows: '+premises.join('; ')+'.');
+  const tenure=take(/stay from|since when|age of business|operating for/);
+  if(tenure.length)sentences.push('The period of residence or business operation was recorded as '+tenure.join('; ')+'.');
+  const neighbour=take(/neighbou?r feedback/);
+  if(neighbour.length)sentences.push('Local enquiries were made, and the feedback received from neighbours was '+neighbour.join('; ')+'.');
+  const result=take(/verification result|verification mark|report mark/);
+  if(result.length)sentences.push('The document or verification outcome was recorded as '+result.join('; ')+'.');
+  const used=/who did you meet|meet person|relationship|designation|business name|nature of business|type of business|stock available|what stock|staff|annual turnover|profit margin|signboard|family member|earning member|household|member details|address|pin code|pincode|location visited|building|house details|office setup|premises|structure|stay from|since when|age of business|operating for|neighbou?r feedback|verification result|verification mark|report mark/;
+  const other=clean.filter(x=>!used.test(norm(x.label)));
+  if(other.length)sentences.push('Additional observations from the field visit included '+other.map(x=>x.value).join('; ')+'.');
  }
- const residence=value(/family members|earning members|member/);
- if(residence.length)sentences.push('The household and family details provided during the visit were recorded as '+residence.join('; ')+'.');
- const address=value(/complete .* address|address with pin|full address|visit address/);
- if(address.length)sentences.push('The address visited and recorded by our field team was '+address.join('; ')+'.');
- const premises=value(/structure of the building|building details|structure of the building|house|office setup|premises/);
- if(premises.length)sentences.push('The condition and structure of the premises were noted as follows: '+premises.join('; ')+'.');
- const tenure=value(/since when|how long.*operating|living at this address/);
- if(tenure.length)sentences.push('The period of residence or operation at the stated premises was reported as '+tenure.join('; ')+'.');
- const businessName=value(/name of the business/);
- const businessNature=value(/type of business/);
- const stock=value(/what stock/);
- const staff=value(/how many staff/);
- const turnover=value(/annual turnover/);
- const profit=value(/profit margin/);
- const sign=value(/signboard/);
- if(businessName.length||businessNature.length||stock.length||staff.length||turnover.length||profit.length||sign.length){
-  let line='With regard to the business/workplace';
-  if(businessName.length)line+=', the business name was recorded as '+businessName.join(', ');
-  if(businessNature.length)line+=', and its activity was described as '+businessNature.join(', ');
-  if(stock.length)line+='; available stock was reported as '+stock.join(', ');
-  if(staff.length)line+='; staffing was reported as '+staff.join(', ');
-  if(turnover.length)line+='; annual turnover was stated as '+turnover.join(', ');
-  if(profit.length)line+='; the approximate profit margin was stated as '+profit.join(', ');
-  if(sign.length)line+='; signboard observations were recorded as '+sign.join(', ');
-  sentences.push(line+'.');
- }
- const neighbour=value(/neighbou?r feedback/);
- if(neighbour.length)sentences.push('As part of the local enquiry, the feedback received from neighbours was recorded as '+neighbour.join('; ')+'.');
- const result=value(/verification result|verification mark/);
- if(result.length)sentences.push('The document/verification outcome was recorded as '+result.join(', ')+'.');
- const known=[/who did you meet|meet person/,/relationship/,/designation/,/family members|earning members|member/,/complete .* address|address with pin|full address|visit address/,/structure of the building|building details|house|office setup|premises/,/since when|how long.*operating|living at this address/,/name of the business|type of business|what stock|how many staff|annual turnover|profit margin|signboard/,/neighbou?r feedback/,/verification result|verification mark/];
- const other=clean.filter(x=>!known.some(re=>re.test(norm(x.label))));
- if(other.length)sentences.push('Other relevant details recorded during the verification included '+other.map(x=>x.value).join('; ')+'.');
- let paragraph='We have carefully reviewed the '+String(type||'field verification').toLowerCase()+' report submitted by our field team.';
+ let paragraph='The '+String(type||'field verification').toLowerCase()+' was reviewed on the basis of the field visit information and observations submitted by the verifier.';
  if(sentences.length)paragraph+=' '+sentences.join(' ');
- if(remark)paragraph+=' Our field team further noted that '+remark+(/[.!?]$/.test(remark)?'':'.');
- paragraph+=' This review has been prepared from the information, responses and observations documented during the visit.';
+ if(remark)paragraph+=' The verifier’s additional remarks state that '+remark+(/[.!]$/.test(remark)?'':'.');
+ paragraph+=' The above account presents the recorded findings in a continuous report format.';
  return paragraph;
 }
 function getVerificationFields(type){
