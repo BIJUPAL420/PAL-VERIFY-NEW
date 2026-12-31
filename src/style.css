@@ -6422,3 +6422,75 @@ body{background:#f5f7f9!important;color:var(--pv-ink)!important}
  }
  .case-details-modal .case-identity-card>p strong,.case-identity-card>p strong{font-size:8px!important}
 }
+
+
+/* PAL VERIFY — desktop-first layout refinement (mobile styling preserved) */
+@media(min-width:901px){
+  html,body,#root{min-height:100%;width:100%}
+  body{overflow-x:hidden!important}
+  .app{min-height:100vh;width:100%;display:block}
+  .sidebar{
+    width:252px!important;padding:28px 18px!important;
+    box-shadow:3px 0 18px rgba(20,45,68,.07)!important;
+  }
+  .sidebar .brand{font-size:18px!important;gap:11px!important}
+  .sidebar nav{gap:6px!important;margin-top:2px}
+  .sidebar nav button{min-height:43px!important;padding:11px 13px!important;font-size:12px!important}
+  .main{
+    margin-left:252px!important;
+    width:calc(100% - 252px)!important;
+    max-width:none!important;
+    min-width:0!important;
+    padding:30px clamp(28px,3.2vw,54px) 46px!important;
+  }
+  .main>header{
+    max-width:1540px!important;width:100%!important;
+    margin:0 auto 25px!important;min-height:56px!important;
+    gap:20px!important;
+  }
+  .main>header h1{font-size:25px!important;line-height:1.25!important}
+  .main>header .muted{font-size:12px!important}
+  .main>.stats,.main>.panel,.main>section,.main>.profile-panel,
+  .main>.billing-dashboard,.main>.salary-workspace{
+    max-width:1540px!important;margin-left:auto!important;margin-right:auto!important;
+  }
+  .main>.stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;margin-bottom:22px!important}
+  .main .stat{min-width:0!important;min-height:112px!important;padding:18px!important}
+  .main .stat strong{font-size:27px!important}
+  .main .panel{padding:22px!important;margin-bottom:20px!important}
+  .main .panel-head{align-items:center!important;flex-direction:row!important}
+  .main .table-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important}
+  .main table{width:100%!important;min-width:760px!important}
+  .main td,.main th{padding:13px 14px!important;font-size:12px!important}
+  .main .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+  .main .form-grid .full{grid-column:1/-1!important}
+  .main .profile-details{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .overlay{padding:30px!important}
+  .modal,.case-details-modal{
+    width:min(920px,calc(100vw - 340px))!important;
+    max-width:920px!important;max-height:88vh!important;
+    padding:26px!important;
+  }
+  .case-details-modal .case-identity-card{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+  .case-details-modal .case-requested-fields{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:12px!important;
+  }
+  .case-details-modal .case-requested-fields>.full,
+  .case-details-modal .case-requested-fields>div.full{grid-column:1/-1!important}
+  .salary-workspace{max-width:1540px!important;margin:0 auto!important;gap:20px!important}
+  .salary-workspace .salary-panel{padding:22px!important}
+}
+@media(min-width:901px) and (max-width:1200px){
+  .sidebar{width:224px!important}
+  .main{margin-left:224px!important;width:calc(100% - 224px)!important;padding:25px 24px 38px!important}
+  .main>.stats{gap:10px!important}
+  .main .stat{padding:13px!important}
+  .main .stat strong{font-size:23px!important}
+  .modal,.case-details-modal{width:min(820px,calc(100vw - 280px))!important}
+}
+@media(min-width:901px) and (max-width:1050px){
+  .main>.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
