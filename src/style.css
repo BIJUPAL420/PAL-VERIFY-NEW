@@ -7935,3 +7935,94 @@ form select,form textarea,
   }
 }
 
+
+
+/* PAL VERIFY — Corporate Blue & White dashboard theme */
+:root{
+  color:#24364b!important;background:#f3f6fb!important;
+  --pv-blue:#1769c2;--pv-blue-dark:#124b8a;--pv-navy:#102b49;
+  --pv-ink:#23384f;--pv-muted:#718198;--pv-border:#e1e8f0;
+  --pv-surface:#fff;--pv-soft:#f4f8fd;
+}
+body{background:#f3f6fb!important;color:#24364b!important}
+.sidebar{
+  background:linear-gradient(180deg,#102b49 0%,#153d67 100%)!important;
+  box-shadow:5px 0 22px #102b491c!important;
+}
+.sidebar .brand{color:#fff!important}
+.sidebar .brand svg{color:#83c2ff!important}
+.sidebar .role-chip{background:#1c466f!important;color:#d8eaff!important;border:1px solid #315b82!important}
+.sidebar nav button{color:#d2dfed!important;border:1px solid transparent!important;border-radius:9px!important;transition:background .18s,color .18s!important}
+.sidebar nav button.active{
+  color:#fff!important;background:#1769c2!important;
+  box-shadow:inset 3px 0 #9bcfff,0 5px 14px #071d3540!important;
+}
+.sidebar nav button:hover{background:#214c76!important;color:#fff!important;transform:none!important}
+.sidebar .user{border-color:#31506e!important}
+.sidebar .user small{color:#b6c8dc!important}
+.avatar{background:#dceeff!important;color:#14549a!important}
+.main{max-width:none!important;padding:30px clamp(18px,2.5vw,40px)!important}
+header{
+  min-height:78px!important;padding:17px 22px!important;margin:0 0 23px!important;
+  border-radius:13px!important;background:linear-gradient(105deg,#1559a5,#1976d2)!important;
+  box-shadow:0 7px 20px #1559a51c!important;
+}
+header h1{color:#fff!important;font-size:25px!important;font-weight:800!important;letter-spacing:-.45px!important}
+header .muted{color:#e1efff!important}
+header button,header .secondary{background:#ffffff!important;color:#1559a5!important;border-color:#d9e9fb!important}
+.stats{gap:15px!important;margin-bottom:20px!important}
+.stat,.panel{
+  background:#fff!important;border:1px solid #e3eaf2!important;border-radius:13px!important;
+  box-shadow:0 4px 15px #1b3d5d0b!important;
+}
+.stat{padding:19px!important}
+.stat:after{display:none!important}
+.stat span{color:#74849a!important;font-weight:650!important}
+.stat strong{color:#173b61!important;font-size:28px!important}
+.stat svg{color:#1769c2!important;background:#eaf3ff!important;box-shadow:none!important;border-radius:10px!important}
+.panel{margin-bottom:18px!important}
+.panel:hover{border-color:#cbdced!important;box-shadow:0 7px 20px #1b3d5d12!important}
+h2,h3{color:#1d3c5d!important;letter-spacing:-.2px!important}
+.primary{
+  background:#1769c2!important;color:#fff!important;border:1px solid #1769c2!important;
+  border-radius:8px!important;box-shadow:0 3px 8px #1769c226!important;
+}
+.primary:hover{background:#1258a6!important;transform:translateY(-1px)!important}
+.secondary{background:#edf4fc!important;color:#245783!important;border:1px solid #dce8f5!important}
+.secondary:hover{background:#e2effd!important}
+.search{background:#fff!important;border:1px solid #dce5ef!important;box-shadow:none!important}
+.search:focus-within{border-color:#4b91d8!important;box-shadow:0 0 0 3px #1769c21a!important}
+table{border-spacing:0!important}
+th{background:#edf4fb!important;color:#526b84!important;font-weight:800!important}
+td,th{border-bottom:1px solid #e9eef4!important}
+tbody tr:nth-child(even){background:#f9fbfe!important}
+tbody tr:hover{background:#eef6ff!important}
+td{color:#344b62!important}
+.status.in-progress{background:#e7f1ff!important;color:#2865a8!important}
+.status.completed{background:#e5f5ed!important;color:#18734f!important}
+.form-grid>div,.modal .form-grid>div{
+  background:#f7faff!important;border:1px solid #e5edf6!important;border-radius:9px!important;
+}
+.form-grid label,.modal label{color:#526b84!important}
+.auth{background:radial-gradient(circle at 15% 15%,#3d85d0 0,transparent 34%),linear-gradient(135deg,#102b49,#1769c2)!important}
+.auth-card,.setup{border:1px solid #e3ebf4!important;box-shadow:0 22px 60px #071d3540!important}
+.auth-card .brand{color:#173b61!important}
+.auth .primary{background:#1769c2!important}
+.modal{border:1px solid #dce6f0!important;box-shadow:0 20px 60px #102b4933!important}
+.notice{background:#fff7e9!important;border:1px solid #f4dfb9!important}
+.empty{background:#f7faff!important;border:1px dashed #d5e2ef!important}
+.profile-hero{background:linear-gradient(110deg,#123e6a,#1976d2)!important}
+.profile-detail{background:#fff!important;border:1px solid #e3eaf2!important;border-top:1px solid #e3eaf2!important}
+.notification-menu{border-color:#dce6f0!important;box-shadow:0 12px 32px #102b4926!important}
+@media(max-width:900px){
+ .main{padding:18px!important}
+ header{padding:14px 16px!important;min-height:68px!important}
+ header h1{font-size:21px!important}
+}
+@media(max-width:560px){
+ .main{padding:12px!important}
+ header{border-radius:10px!important;margin-bottom:15px!important}
+ .panel,.stat{border-radius:11px!important}
+ .stat{padding:13px!important}
+ .stat strong{font-size:23px!important}
+}
