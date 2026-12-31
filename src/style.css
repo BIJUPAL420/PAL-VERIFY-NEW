@@ -7905,3 +7905,32 @@ form select,form textarea,
  .document-verification-form>.verification-type-summary{padding:10px!important}
  .document-verification-form .collapse-hint{font-size:9px}
 }
+
+
+/* Final high-specificity desktop fix: override the legacy 252px sidebar offset. */
+@media (min-width:701px){
+  body:has(.case-details-overlay){overflow:hidden!important}
+  .overlay.case-details-overlay{
+    position:fixed!important;inset:0!important;
+    top:0!important;right:0!important;bottom:0!important;left:0!important;
+    width:auto!important;min-width:0!important;max-width:none!important;
+    height:100vh!important;height:100dvh!important;
+    margin:0!important;padding:0!important;
+    display:block!important;transform:none!important;
+    z-index:2147483647!important;box-sizing:border-box!important;
+    background:#f4f7fa!important;overflow:hidden!important;
+  }
+  .overlay.case-details-overlay>.modal.case-details-modal{
+    position:fixed!important;inset:0!important;
+    top:0!important;right:0!important;bottom:0!important;left:0!important;
+    width:auto!important;min-width:0!important;max-width:none!important;
+    height:100vh!important;height:100dvh!important;
+    min-height:100vh!important;min-height:100dvh!important;
+    max-height:none!important;
+    margin:0!important;padding:28px clamp(24px,3vw,52px) 34px!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;
+    transform:none!important;box-sizing:border-box!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    background:#fff!important;
+  }
+}
