@@ -7753,3 +7753,12 @@ body{background:#f5f7f9!important;color:var(--pv-ink)!important}
   .case-details-overlay .case-requested-fields{grid-template-columns:1fr!important}
   .case-details-overlay .case-requested-fields>.full{grid-column:1!important}
 }
+
+/* Desktop View Details fills the complete desktop viewport edge-to-edge. */
+@media(min-width:701px){
+ .case-details-overlay{position:fixed!important;inset:0!important;display:block!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#f4f7fa!important}
+ .case-details-overlay>.case-details-modal{display:block!important;position:absolute!important;inset:0!important;width:100vw!important;min-width:100vw!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;max-height:none!important;margin:0!important;padding:28px clamp(24px,3vw,52px) 34px!important;border:0!important;border-radius:0!important;box-shadow:none!important;box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;transform:none!important;left:0!important;right:0!important;top:0!important;background:#fff!important}
+ .case-details-overlay .case-details-plain-list,.case-details-overlay .case-type-detail-card,.case-details-overlay .case-requested-fields,.case-details-overlay .case-identity-card{width:100%!important;max-width:none!important;min-width:0!important}
+ .case-details-overlay .case-type-detail-card{padding:24px!important}
+ .case-details-overlay .case-view-bottom-actions{bottom:0!important}
+}
