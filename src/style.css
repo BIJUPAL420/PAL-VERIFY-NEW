@@ -7087,3 +7087,85 @@ body{background:#f5f7f9!important;color:var(--pv-ink)!important}
   background:#fff!important;
   color:#344655!important;
 }
+
+
+/* Bill Desk: remove decorative card styling; use a flat, standard office layout */
+.billing-dashboard{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.billing-dashboard .billing-kpis{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:0!important;
+  margin:16px 0 22px!important;
+  padding:10px 0!important;
+  border-top:1px solid #dfe4e8!important;
+  border-bottom:1px solid #dfe4e8!important;
+  background:#fff!important;
+}
+.billing-dashboard .billing-kpis article{
+  min-height:0!important;
+  padding:9px 14px!important;
+  border:0!important;
+  border-right:1px solid #e2e6e9!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.billing-dashboard .billing-kpis article:last-child{border-right:0!important}
+.billing-dashboard .billing-rate-card{
+  display:block!important;
+  padding:14px 0!important;
+  margin:14px 0 20px!important;
+  border:0!important;
+  border-top:1px solid #dfe4e8!important;
+  border-bottom:1px solid #dfe4e8!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.billing-dashboard .billing-rate-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:12px 16px!important;
+}
+.billing-dashboard .billing-rate-card>div:last-child{
+  display:flex!important;
+  justify-content:flex-start!important;
+  margin-top:14px!important;
+}
+.billing-dashboard .billing-section-heading{
+  margin:18px 0 8px!important;
+  padding:10px 0!important;
+  border:0!important;
+  border-bottom:1px solid #dfe4e8!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.billing-dashboard .billing-table-wrap,
+.billing-dashboard .billing-history-table{
+  border:0!important;
+  border-top:1px solid #dfe4e8!important;
+  border-bottom:1px solid #dfe4e8!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.billing-dashboard .billing-history-title{
+  border-top:1px solid #dfe4e8!important;
+  border-radius:0!important;
+}
+@media(max-width:900px){
+  .billing-dashboard .billing-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .billing-dashboard .billing-kpis article:nth-child(2){border-right:0!important}
+  .billing-dashboard .billing-kpis article:nth-child(n+3){border-top:1px solid #e2e6e9!important}
+  .billing-dashboard .billing-rate-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+  .billing-dashboard .billing-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .billing-dashboard .billing-kpis article{padding:9px 8px!important}
+  .billing-dashboard .billing-rate-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
