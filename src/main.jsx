@@ -77,33 +77,52 @@ function generateFieldVisitNarrative(type,values){
 function generateSupervisorReviewNarrative(type,entries){
  const clean=(entries||[]).filter(x=>String(x.value??'').trim()).map(x=>({label:String(x.label||'').replace(/[?:]+$/,'').trim(),value:String(x.value).trim().replace(/\\s+/g,' ').replace(/[.]+$/,'')})).filter(x=>x.value);
  if(!clean.length)return '';
- const verification=String(type||'Field').replace(/\\s+/g,' ').trim();
- const isGroup=/sli|group/i.test(verification);
- const groups=[
-  {title:'Visit and persons contacted',test:/meet person|who did you meet|relationship|designation|person contacted/i},
-  {title:'Address and location',test:/address|pin.?code|location|residence|visit address/i},
-  {title:'Premises and physical observations',test:/building|house|office setup|premises|structure|sign.?board|stock|staff/i},
-  {title:'Family, group and member details',test:/member|family|earning|blood relation|group|absen|present|identity|id proof/i},
-  {title:'Business and financial details',test:/business|nature of|turnover|profit|income|workplace|employment/i},
-  {title:'Neighbour feedback and verification observations',test:/neighbou?r|feedback|negative|suspicious|observation|verification result|report mark|document/i}
- ];
- const used=new Set();
- const paragraphs=[];
- const intro=isGroup
-  ?'Our field team carried out the SLI / Group Verification visit and collected information relating to the group, its members and the verification requirements. The details gathered during the visit have been recorded for review.'
-  :'Our field team conducted the '+verification+' visit at the concerned location. The relevant persons were contacted and the information required for verification was collected and documented for review.';
- paragraphs.push(intro);
- groups.forEach(group=>{
-  const items=clean.filter(x=>!used.has(x)&&group.test.test(x.label));
-  if(!items.length)return;
-  items.forEach(x=>used.add(x));
-  const details=items.map(x=>x.label.replace(/[.]+$/,'')+': '+x.value);
-  paragraphs.push(group.title+': '+details.join('. ')+'.');
- });
- const remaining=clean.filter(x=>!used.has(x));
- if(remaining.length)paragraphs.push('Other information recorded during the field visit: '+remaining.map(x=>x.label+': '+x.value).join('. ')+'.');
- paragraphs.push('The information above reflects the details recorded by the field team during the visit. The complete findings are being reviewed, and the verification assessment will be determined on the basis of the collected information and supporting observations.');
- return paragraphs.join('\\n\\n');
+ const get=re=>clean.find(x=>re.test(x.label.toLowerCase()))?.value||'';
+ const all=re=>clean.filter(x=>re.test(x.label.toLowerCase())).map(x=>x.value);
+ const yes=v=>/^yes|correct|available|checked|present|true$/i.test(String(v||'').trim());
+ const no=v=>/^no|incorrect|not available|not checked|absent|false$/i.test(String(v||'').trim());
+ const verification=String(type||'Field Verification').replace(/\\s+/g,' ').trim();
+ if(/sli|group/i.test(verification)){
+  const present=get(/how many.*present|members.*present/);
+  const absent=get(/how many.*absent|members.*absent/);
+  const presentNames=get(/names.*present|present members/);
+  const absentNames=get(/names.*absent|absent members/);
+  const reason=get(/reason.*absen|absen.*reason/);
+  const presentN=Number(String(present).match(/\\d+/)?.[0]);
+  const absentN=Number(String(absent).match(/\\d+/)?.[0]);
+  const hasCounts=present!==''||absent!=='';
+  const total=hasCounts&&Number.isFinite(presentN)&&Number.isFinite(absentN)?presentN+absentN:null;
+  const sentences=['Our field team visited the given location to conduct the SLI / Group Verification.'];
+  if(hasCounts){
+   if(total!==null&&total>0)sentences.push('The group consisted of '+total+' members. During our visit, '+(present||'an unspecified number of')+' members were present and '+(absent||'an unspecified number of')+' member(s) were absent.');
+   else sentences.push('During our visit, '+(present||'an unspecified number of')+' group members were present and '+(absent||'an unspecified number of')+' member(s) were absent.');
+  }
+  if(presentNames)sentences.push('The members present at the time of the visit were '+presentNames+'.');
+  if(absentNames)sentences.push('The member(s) who could not be present were '+absentNames+'.');
+  if(reason)sentences.push('The reason recorded for the absence was that '+reason.charAt(0).toLowerCase()+reason.slice(1)+'.');
+  const address=get(/is the address.*correct|address.*provided.*correct/);
+  const corrected=get(/correct full address|actual address/);
+  if(address&&yes(address))sentences.push('The address provided for the group was verified and found to be correct.');
+  else if(address&&no(address))sentences.push('The address provided for the group did not match the location details, and the corrected address recorded during the visit is '+(corrected||'not specified')+'.');
+  else if(corrected)sentences.push('The address confirmed during the visit was '+corrected+'.');
+  const idCheck=get(/identity proofs.*personally|id proof.*checked/);
+  const idDetails=get(/which members.*id|id proof.*details|discrepancies/);
+  if(idCheck&&yes(idCheck))sentences.push('The identity documents of the group members were checked during the visit.'+(idDetails?' The document details recorded were '+idDetails+'.':''));
+  else if(idCheck&&no(idCheck))sentences.push('The identity documents of the group members could not be verified during the visit.'+(idDetails?' '+idDetails+'.':''));
+  const blood=get(/blood relationship/),bloodDetails=get(/blood relation.*details|relationships.*described/);
+  if(blood&&yes(blood))sentences.push('A blood relationship was reported among the group members.'+(bloodDetails?' The relationship details recorded were '+bloodDetails+'.':''));
+  else if(blood&&no(blood))sentences.push('No blood relationship was reported among the group members.');
+  const negative=get(/negative.*suspicious|suspicious.*observation/),negativeDetails=get(/negative observation.*recorded|suspicious.*details|inconsistent.*details/);
+  if(negative&&yes(negative))sentences.push('Certain negative, suspicious or inconsistent observations were reported during the verification.'+(negativeDetails?' The observations were recorded as follows: '+negativeDetails+'.':''));
+  else if(negative&&no(negative))sentences.push('No negative, suspicious or inconsistent observations were reported during the verification.');
+  const used=/how many.*present|members.*present|how many.*absent|members.*absent|names.*present|present members|names.*absent|absent members|reason.*absen|absen.*reason|address.*provided.*correct|is the address.*correct|correct full address|actual address|identity proofs.*personally|id proof.*checked|which members.*id|id proof.*details|discrepancies|blood relationship|blood relation.*details|relationships.*described|negative.*suspicious|suspicious.*observation|negative observation.*recorded|suspicious.*details|inconsistent.*details/;
+  const other=clean.filter(x=>!used.test(x.label.toLowerCase()));
+  if(other.length)sentences.push('Additional information collected during the group visit: '+other.map(x=>x.value).join('; ')+'.');
+  sentences.push('All information gathered during the visit has been documented and submitted for further review and assessment.');
+  return sentences.join(' ');
+ }
+ const details=clean.map(x=>x.value);
+ return 'Our field team conducted the '+verification+' visit at the concerned location. The relevant persons were contacted, the location and applicable premises were inspected, and the information required for verification was collected. '+(details.length?'During the visit, the team collected the following relevant details: '+details.join('; ')+'. ':'')+'All observations and information gathered have been documented for further review and assessment.';
 }
 function getVerificationFields(type){
  const fields={
