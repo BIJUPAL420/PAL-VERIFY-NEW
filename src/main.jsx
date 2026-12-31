@@ -966,7 +966,6 @@ function App(){
  const trigger=details.trigger||selectedReportCase.document_trigger||'—';
  const photos=Array.isArray(details.photo_paths)&&details.photo_paths.length?details.photo_paths:(selectedReportCase.case_photo_paths||[]);
  return <section className="full verifier-report-section case-type-detail-card" key={sectionKey}>
-  <div className="case-type-detail-heading"><span className="case-type-detail-icon"><Building2 size={18}/></span><div><small>VERIFICATION {String(index+1).padStart(2,'0')}</small><h3>{type}</h3></div></div>
   <div className="form-grid case-requested-fields">
    {type!=='SLI / Group Verification'&&<>
     <div><label>Applicant Name</label><p>{applicant}</p></div>
