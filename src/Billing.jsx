@@ -106,6 +106,16 @@ export default function Billing({db,profile}){
   if(error)setError('Payment status update failed: '+error.message);else{setMessage('Invoice marked '+status+'.');await load()}
   setBusy(false);
  }
+ async function deleteInvoice(invoice){
+  if(!isAdmin)return;
+  const invoiceLabel=invoice.invoice_number??invoice.id;
+  if(!window.confirm('Delete invoice '+invoiceLabel+'? This will permanently remove this bill from Invoice History.'))return;
+  setBusy(true);setError('');setMessage('');
+  const {error}=await db.from('company_invoices').delete().eq('id',invoice.id);
+  if(error)setError('Bill deletion failed: '+error.message);
+  else{setMessage('Invoice '+invoiceLabel+' was deleted. Its cases are available for billing again.');await load()}
+  setBusy(false);
+ }
  async function downloadInvoice(invoice){
   const pdf=new jsPDF({unit:'mm',format:'a4'});
   const W=210, navy=[16,39,66], teal=[17,126,119], ink=[35,49,66], muted=[105,119,135], line=[224,231,238], pale=[242,247,250];
@@ -207,7 +217,7 @@ export default function Billing({db,profile}){
   {!isAdmin&&<div className="panel-head billing-section-heading"><div><h3>Issued bills</h3><p className="muted">Only bills belonging to your signed-in Company account are shown.</p></div><input aria-label="Billing month" type="month" value={month} onChange={e=>setMonth(e.target.value)}/></div>}
   {(!isAdmin||Boolean(selectedCompany))&&<><h3 className="billing-history-title" style={{marginTop:24}}>{isAdmin?'Invoice history':'My Monthly Bills'}</h3>
   <div className="table-wrap billing-history-table"><table><thead><tr><th>Invoice No.</th><th>Bill Date</th><th>Company</th><th>Billing Month</th><th>Completed Cases</th><th>Verification Count</th><th>Rate</th><th>Total</th><th>Payment</th><th>Actions</th></tr></thead><tbody>
-   {visibleInvoices.map(invoice=><tr key={invoice.id}><td>{invoice.invoice_number??'—'}</td><td>{dateTimeLabel(invoice.issued_at||invoice.created_at)}</td><td>{invoice.company_name}</td><td>{monthLabel(invoice.billing_month)}</td><td>{invoice.completed_case_count||0}</td><td>{invoice.verification_count??invoice.completed_case_count??0}</td><td>{Array.isArray(invoice.rate_breakdown)&&invoice.rate_breakdown.length?'Type-wise rates':'—'}</td><td>{money(invoice.total_amount)}</td><td><span className={'status '+invoice.payment_status.toLowerCase()}>{invoice.payment_status}</span></td><td><div className="table-actions"><button type="button" className="secondary" onClick={()=>downloadInvoice(invoice)}>Download PDF</button>{isAdmin&&<button type="button" disabled={busy} onClick={()=>setPaid(invoice,invoice.payment_status==='Paid'?'Unpaid':'Paid')}>{invoice.payment_status==='Paid'?'Mark Unpaid':'Mark Paid'}</button>}</div></td></tr>)}
+   {visibleInvoices.map(invoice=><tr key={invoice.id}><td>{invoice.invoice_number??'—'}</td><td>{dateTimeLabel(invoice.issued_at||invoice.created_at)}</td><td>{invoice.company_name}</td><td>{monthLabel(invoice.billing_month)}</td><td>{invoice.completed_case_count||0}</td><td>{invoice.verification_count??invoice.completed_case_count??0}</td><td>{Array.isArray(invoice.rate_breakdown)&&invoice.rate_breakdown.length?'Type-wise rates':'—'}</td><td>{money(invoice.total_amount)}</td><td><span className={'status '+invoice.payment_status.toLowerCase()}>{invoice.payment_status}</span></td><td><div className="table-actions"><button type="button" className="secondary" onClick={()=>downloadInvoice(invoice)}>Download PDF</button>{isAdmin&&<><button type="button" disabled={busy} onClick={()=>setPaid(invoice,invoice.payment_status==='Paid'?'Unpaid':'Paid')}>{invoice.payment_status==='Paid'?'Mark Unpaid':'Mark Paid'}</button><button type="button" className="danger" disabled={busy} onClick={()=>deleteInvoice(invoice)}>Delete Bill</button></>}</div></td></tr>)}
   </tbody></table>{!visibleInvoices.length&&<div className="empty">No invoices have been issued for this Company yet.</div>}</div></>}
  </section>;
 }
