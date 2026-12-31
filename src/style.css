@@ -6322,3 +6322,103 @@ tbody tr:nth-child(even),tbody tr:hover{background:#fafbfc!important}
 .case-identity-card>p strong{min-width:0;color:#718494;font-size:10px;line-height:1.25;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
 .case-identity-card>p{color:#17364b;font-size:13px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
 @media(max-width:600px){.case-identity-card{grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 4px}.case-identity-card>p{display:flex;padding:5px 6px!important;font-size:11px}.case-identity-card>p strong{font-size:9px}}
+
+
+/* PAL VERIFY — unified clean blue layout across dashboards, forms and reports */
+:root{
+  --pv-navy:#193b53!important;
+  --pv-blue:#1676b8!important;
+  --pv-ink:#263d50!important;
+  --pv-muted:#788997!important;
+  --pv-line:#e2e9ef!important;
+  --pv-soft:#f4f8fc!important;
+}
+body{background:#f5f7f9!important;color:var(--pv-ink)!important}
+.main{color:var(--pv-ink)!important}
+.main header h1,.main h1,.main h2,.main h3,.main h4{color:var(--pv-navy)!important;letter-spacing:-.25px}
+.main .panel,.main .stat,.modal,.case-details-modal,.profile-detail,.salary-workspace .salary-panel{
+  border:1px solid var(--pv-line)!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  box-shadow:0 3px 14px rgba(25,59,83,.045)!important;
+}
+.main .panel{padding:18px!important}
+.main .panel-head,.main .section-heading,.modal .panel-head{
+  padding-bottom:12px!important;
+  margin-bottom:15px!important;
+  border-bottom:1px solid #eaf0f4!important;
+}
+.main .stat{border-radius:11px!important;padding:16px!important}
+.main .stat:after{display:none!important}
+.main .stat svg{background:#eaf3f9!important;color:#2876a5!important;box-shadow:none!important}
+.main .stat strong{color:var(--pv-navy)!important}
+.main .stat span,.muted{color:var(--pv-muted)!important}
+.main input:not([type=checkbox]):not([type=radio]),.main select,.main textarea,
+.modal input,.modal select,.modal textarea{
+  border:1px solid #dce5ec!important;border-radius:7px!important;
+  background:#fff!important;color:var(--pv-ink)!important;
+  box-shadow:none!important;
+}
+.main input:focus,.main select:focus,.main textarea:focus,
+.modal input:focus,.modal select:focus,.modal textarea:focus{
+  outline:none!important;border-color:#76a9c8!important;
+  box-shadow:0 0 0 3px rgba(22,118,184,.09)!important;
+}
+.primary,.main .primary,.salary-workspace .salary-generate-button{
+  background:#244e68!important;color:#fff!important;border:0!important;
+  border-radius:7px!important;box-shadow:none!important;
+}
+.primary:hover,.main .primary:hover{background:#193f59!important;transform:none!important}
+.secondary,.main .secondary{
+  background:#edf3f7!important;color:#31566f!important;
+  border:1px solid #e0e8ee!important;border-radius:7px!important;box-shadow:none!important;
+}
+.main .table-wrap{border:1px solid #e7edf1!important;border-radius:9px!important;background:#fff!important}
+.main table{border-collapse:separate!important;border-spacing:0!important}
+.main th{background:#f1f6fa!important;color:#647b8c!important;font-weight:800!important}
+.main td,.main th{border-bottom:1px solid #eaf0f4!important}
+.main tr:last-child td{border-bottom:0!important}
+.main .status{border-radius:5px!important}
+.main .user-row,.main .attendance-row{border-color:#e8eef2!important}
+.main .profile-detail,.salary-workspace .salary-employee-list article,
+.salary-workspace .salary-slip-row{background:#f7f9fb!important;border:1px solid #e7edf1!important;box-shadow:none!important;border-radius:9px!important}
+.main .profile-detail label,.main .salary-workspace label{color:#788997!important}
+.case-details-modal .case-identity-card,.case-identity-card{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:0!important;padding:8px 9px!important;
+  background:#f2f7fb!important;border:1px solid #dce7ef!important;
+  border-radius:10px!important;box-shadow:none!important;
+}
+.case-details-modal .case-identity-card>p,.case-identity-card>p{
+  min-width:0!important;display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:center!important;gap:4px!important;
+  margin:0!important;padding:7px 9px!important;
+  border:0!important;border-right:1px solid #d8e3eb!important;
+  color:#1e4058!important;font-size:12px!important;font-weight:800!important;
+  line-height:1.4!important;overflow-wrap:anywhere!important;white-space:normal!important;
+}
+.case-details-modal .case-identity-card>p:last-child,.case-identity-card>p:last-child{border-right:0!important}
+.case-details-modal .case-identity-card>p strong,.case-identity-card>p strong{
+  display:block!important;margin:0!important;color:#718696!important;
+  font-size:9px!important;font-weight:800!important;letter-spacing:.35px!important;
+  line-height:1.25!important;text-transform:uppercase!important;
+}
+.case-details-modal .case-type-detail-card{
+  border:1px solid #e1e9ef!important;border-radius:10px!important;
+  background:#fff!important;box-shadow:none!important;
+}
+.case-details-modal .case-type-detail-heading,
+.case-details-modal .case-view-bottom-actions{border-color:#e7edf1!important}
+.case-details-modal .case-requested-fields>div:not(.full){
+  background:#f7f9fb!important;border:1px solid #e7edf1!important;border-radius:8px!important;
+}
+@media(max-width:600px){
+ .main .panel{padding:13px!important}
+ .case-details-modal .case-identity-card,.case-identity-card{
+   grid-template-columns:repeat(3,minmax(0,1fr))!important;padding:6px 3px!important
+ }
+ .case-details-modal .case-identity-card>p,.case-identity-card>p{
+   padding:5px 5px!important;font-size:10px!important;gap:3px!important
+ }
+ .case-details-modal .case-identity-card>p strong,.case-identity-card>p strong{font-size:8px!important}
+}
