@@ -6550,3 +6550,47 @@ body{background:#f5f7f9!important;color:var(--pv-ink)!important}
   width:100%!important;max-width:100%!important;margin-right:0!important;
  }
 }
+
+
+/* Responsive correction: desktop-site mode on phones/tablets must not inherit
+   the fixed desktop sidebar offset or leave a blank left gutter. */
+@media(max-width:1100px){
+  html,body,#root{width:100%!important;min-width:0!important;overflow-x:hidden!important}
+  .app{width:100%!important;min-width:0!important;display:block!important}
+  .sidebar{width:250px!important}
+  .main{
+    display:block!important;
+    margin-left:0!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    padding:18px clamp(14px,2.5vw,26px) 34px!important;
+    box-sizing:border-box!important;
+  }
+  .main>header,.main>.stats,.main>.panel,.main>section,
+  .main>.profile-panel,.main>.billing-dashboard,.main>.salary-workspace{
+    width:100%!important;max-width:none!important;
+    margin-left:0!important;margin-right:0!important;
+  }
+  .main>header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+  .main>.stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+  .main .stat{min-width:0!important;padding:12px!important}
+  .main .stat span{font-size:11px!important;white-space:normal!important}
+  .main .stat strong{font-size:22px!important}
+  .main .panel{min-width:0!important;padding:16px!important}
+  .main .table-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important}
+  .main table{min-width:680px!important}
+}
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)!important}
+  .sidebar.open{transform:translateX(0)!important}
+  .main{margin-left:0!important;width:100%!important}
+  .mobile-menu{display:block!important;flex:0 0 auto!important}
+  .main>header .page-title{flex:1!important;min-width:0!important}
+}
+@media(max-width:600px){
+  .main{padding:14px!important}
+  .main>.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .main .stat{padding:11px!important}
+  .main .panel{padding:13px!important}
+}
