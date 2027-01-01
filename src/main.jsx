@@ -505,7 +505,9 @@ function App(){
   const sectionFields=Object.fromEntries(Object.entries(reportFields).filter(([key])=>key.startsWith(prefix)));
   const conditionalGroupDetails={group_correct_address:'group_address_correct',group_id_proof_details:'group_id_proof_checked',group_blood_relation_details:'group_blood_relation',group_negative_details:'group_negative_observation'};
   const expected=getVerificationFields(type).filter(([key])=>key!=='phone_number'&&(!conditionalGroupDetails[key]||(key==='group_correct_address'?reportFields[prefix+conditionalGroupDetails[key]]==='No':reportFields[prefix+conditionalGroupDetails[key]]==='Yes'))).map(([key])=>prefix+key);
+  const documentNames=type==='Document Verification'?(selectedReportCase.verification_details?.[type]?.document_types?.length?selectedReportCase.verification_details[type].document_types:String(selectedReportCase.verification_details?.[type]?.document_name||selectedReportCase.document_name||'').split(',').map(name=>name.trim()).filter(Boolean)):[];
   const missing=expected.filter(key=>!String(sectionFields[key]||'').trim());
+  if(type==='Document Verification'){const missingDocuments=documentNames.filter((name,index)=>!String(sectionFields[sectionKey+'_document_status_'+index]||'').trim());if(missingDocuments.length){setFieldReportMessage('Please select Verified / Non Verified for every document: '+missingDocuments.join(', '));return;}}
   if(missing.length){setFieldReportMessage('Please complete all required fields in '+type+' before saving.');return;}
   setLoading(true);setFieldReportMessage('Saving '+type+'...');
   try{
