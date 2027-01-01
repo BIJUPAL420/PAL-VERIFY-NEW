@@ -8368,3 +8368,21 @@ tbody tr:hover{background:#f0f5ff}
   .verification-type-form select,
   .verification-type-form textarea{font-size:16px;min-height:46px}
 }
+
+
+/* Card-based multi-select for Add Case verification types */
+.verification-type-selector{width:100%;padding:15px;border:1px solid #dfe7f3;border-radius:15px;background:linear-gradient(145deg,#fff,#f7f9ff);box-shadow:0 6px 20px #1d376b0a}
+.verification-type-selector-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.verification-type-selector-head>div{display:grid;gap:4px}.verification-type-selector-head strong{font-size:14px;color:#1c3157}.verification-type-selector-head small{font-size:11px;color:#71809a;line-height:1.45}
+.verification-type-count{flex:0 0 auto;padding:7px 10px;border-radius:20px;background:#eaf0ff;color:#315fe8;font-size:11px;font-weight:800}
+.verification-type-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.verification-type-choice{position:relative;display:flex!important;align-items:center;gap:9px;min-width:0;min-height:58px;margin:0!important;padding:10px!important;border:1px solid #e0e7f1;border-radius:12px;background:#fff;cursor:pointer;transition:border-color .16s,background .16s,box-shadow .16s}
+.verification-type-choice:hover{border-color:#9db5ef;background:#f8faff}.verification-type-choice input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.verification-type-card-mark{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;border-radius:9px;background:#f0f3f9;color:#71809a;font-size:10px;font-weight:850}
+.verification-type-card-name{flex:1;min-width:0;color:#304563;font-size:11px;font-weight:750;line-height:1.35}
+.verification-type-card-check{display:none;font-size:9px;font-weight:800;color:#315fe8}
+.verification-type-choice.selected{border-color:#6d8fe9;background:linear-gradient(130deg,#f1f5ff,#fff);box-shadow:0 0 0 2px #315fe811}
+.verification-type-choice.selected .verification-type-card-mark{background:#315fe8;color:#fff;font-size:15px}.verification-type-choice.selected .verification-type-card-check{display:block}
+.verification-type-choice:focus-within{outline:3px solid #315fe822;outline-offset:2px}
+@media(max-width:760px){.verification-type-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.verification-type-selector{padding:12px}.verification-type-choice{min-height:56px;padding:9px!important;gap:7px}}
+@media(max-width:380px){.verification-type-card-grid{grid-template-columns:1fr}.verification-type-selector-head{align-items:flex-start}}
