@@ -8261,3 +8261,110 @@ tbody tr:hover{background:#f0f5ff}
 @media(min-width:601px) and (max-width:900px){
   .dashboard-status-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+
+
+/* PAL VERIFY — professional Add Case form */
+.verification-type-form{
+  border:1px solid #d9e2ef!important;
+  border-radius:16px!important;
+  padding:0 15px 15px!important;
+  background:linear-gradient(180deg,#fff 0%,#fbfcff 100%)!important;
+  box-shadow:0 8px 24px rgba(25,45,78,.055)!important;
+  overflow:hidden;
+}
+.verification-type-form>.verification-type-summary{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:58px;
+  margin:0 -15px 14px!important;
+  padding:13px 16px!important;
+  color:#193454!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  letter-spacing:.1px;
+  background:linear-gradient(110deg,#eef4ff 0%,#f8faff 72%,#fff 100%);
+  border-bottom:1px solid #dce6f5;
+}
+.verification-type-form>.verification-type-summary:before{
+  content:"";
+  width:5px;
+  align-self:stretch;
+  min-height:28px;
+  margin-left:-16px;
+  border-radius:0 5px 5px 0;
+  background:linear-gradient(180deg,#2859c5,#4f86ed);
+}
+.verification-type-form .form-grid,
+.verification-type-form>div[style*="display:grid"]{
+  gap:14px!important;
+}
+.verification-type-form label{
+  display:block;
+  margin:0 0 6px;
+  color:#34465f;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:.12px;
+}
+.verification-type-form input:not([type="checkbox"]):not([type="file"]),
+.verification-type-form select,
+.verification-type-form textarea{
+  width:100%;
+  min-height:44px;
+  padding:11px 12px;
+  border:1px solid #d5deeb;
+  border-radius:10px;
+  background:#fff;
+  color:#1d2e45;
+  font-size:14px;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.verification-type-form textarea{min-height:88px;resize:vertical}
+.verification-type-form input:focus,
+.verification-type-form select:focus,
+.verification-type-form textarea:focus{
+  outline:none;
+  border-color:#4777d5;
+  box-shadow:0 0 0 3px rgba(71,119,213,.13);
+}
+.verification-type-form input[type="file"]{
+  display:block;
+  width:100%;
+  padding:12px;
+  border:1px dashed #b8c8df;
+  border-radius:11px;
+  background:#f7f9fd;
+  color:#52647b;
+}
+.verification-type-form .document-picker-details{
+  border-color:#d5deeb!important;
+  border-radius:12px!important;
+  box-shadow:0 3px 12px rgba(30,55,90,.04);
+}
+.verification-type-form .document-picker-details>summary{
+  color:#24436b;
+  background:#f4f7fc;
+}
+.verification-type-form .gps-camera-button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:46px;
+  margin-top:10px;
+  padding:10px 14px;
+  border:1px solid #c8d7ee;
+  border-radius:11px;
+  background:#edf4ff;
+  color:#234f9e;
+  font-weight:750;
+}
+@media(max-width:600px){
+  .verification-type-form{padding:0 11px 12px!important;border-radius:13px!important}
+  .verification-type-form>.verification-type-summary{margin:0 -11px 12px!important;padding:12px 13px!important}
+  .verification-type-form>div[style*="display:grid"]{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .verification-type-form input:not([type="checkbox"]):not([type="file"]),
+  .verification-type-form select,
+  .verification-type-form textarea{font-size:16px;min-height:46px}
+}
