@@ -8468,3 +8468,31 @@ tbody tr:hover{background:#f0f5ff}
  .verification-type-group{padding:7px!important}
 }
 @media(max-width:350px){.verification-type-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+
+/* Distinct visual identity for each verification form — PAL VERIFY */
+.verification-type-form{--verify-accent:#315fe8;--verify-soft:#eef4ff;--verify-border:#d9e4f5;border-color:var(--verify-border)!important;background:linear-gradient(145deg,#fff 0%,var(--verify-soft) 160%)!important}
+.verification-type-form>.verification-type-summary{background:linear-gradient(105deg,var(--verify-soft),#fff 82%)!important;border-bottom-color:var(--verify-border)!important}
+.verification-type-form>.verification-type-summary:before{background:var(--verify-accent)!important}
+.verification-type-form .gps-camera-button{border-color:var(--verify-border)!important;background:var(--verify-soft)!important;color:var(--verify-accent)!important}
+.verification-type-form input:focus,.verification-type-form select:focus,.verification-type-form textarea:focus{border-color:var(--verify-accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--verify-accent) 15%,transparent)!important}
+/* Personal and identity checks */
+.verification-form-address-verification{--verify-accent:#2563eb;--verify-soft:#eff6ff;--verify-border:#cfe0ff;border-radius:18px 10px 18px 10px!important}
+.verification-form-residence-verification{--verify-accent:#0f766e;--verify-soft:#ecfdf8;--verify-border:#bce9dd;border-radius:18px!important}
+.verification-form-identity-kyc-verification{--verify-accent:#6d4bc3;--verify-soft:#f5f0ff;--verify-border:#dfd2ff;border-radius:12px 22px 12px 22px!important}
+.verification-form-reference-verification{--verify-accent:#0e7490;--verify-soft:#ecfeff;--verify-border:#bceaf1;border-left:4px solid var(--verify-accent)!important}
+.verification-form-guarantor-verification{--verify-accent:#a16207;--verify-soft:#fffbeb;--verify-border:#f3dfaa;border-right:4px solid var(--verify-accent)!important}
+/* Workplace, business and education checks */
+.verification-form-business-verification{--verify-accent:#047857;--verify-soft:#ecfdf5;--verify-border:#bcebd4;border-radius:20px 10px 10px 10px!important}
+.verification-form-office-verification{--verify-accent:#1d4ed8;--verify-soft:#eff6ff;--verify-border:#c8d9ff;border-top:4px solid var(--verify-accent)!important}
+.verification-form-employee-verification{--verify-accent:#7c3aed;--verify-soft:#f5f3ff;--verify-border:#ddd0ff;border-radius:10px 10px 20px 10px!important}
+.verification-form-education-verification{--verify-accent:#a21caf;--verify-soft:#fdf4ff;--verify-border:#f0c9f3;border-left:4px solid var(--verify-accent)!important}
+/* Financial, group and document checks */
+.verification-form-document-verification{--verify-accent:#475569;--verify-soft:#f1f5f9;--verify-border:#cbd5e1;border-top:4px solid var(--verify-accent)!important}
+.verification-form-income-verification{--verify-accent:#15803d;--verify-soft:#f0fdf4;--verify-border:#c8edce;border-radius:16px!important}
+.verification-form-sli-group-verification{--verify-accent:#0f766e;--verify-soft:#f0fdfa;--verify-border:#b9e9df;border-style:dashed!important}
+.verification-form-tele-verification{--verify-accent:#c2410c;--verify-soft:#fff7ed;--verify-border:#fed7aa;border-radius:22px 10px 22px 10px!important}
+/* Property and asset checks */
+.verification-form-property-verification{--verify-accent:#92400e;--verify-soft:#fffbeb;--verify-border:#f0dfb7;border-top:4px double var(--verify-accent)!important}
+.verification-form-vehicle-verification{--verify-accent:#334155;--verify-soft:#f1f5f9;--verify-border:#cbd5e1;border-radius:10px 18px 10px 18px!important}
+.verification-form-loan-asset-verification{--verify-accent:#9333ea;--verify-soft:#faf5ff;--verify-border:#e6d0ff;border-bottom:4px solid var(--verify-accent)!important}
