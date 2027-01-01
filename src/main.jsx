@@ -1002,6 +1002,8 @@ function App(){
     const decision=String(review.decision||'').trim();
     typeDecisions.push({type,decision});
     section(type);
+    const autoNarrative=String(findings[key+'_auto_narrative']||'').trim();
+    if(autoNarrative){section('Automatically Generated Field Report');const narrativeLines=pdf.splitTextToSize(autoNarrative,contentW-8);const narrativeHeight=Math.max(14,narrativeLines.length*4.4+8);ensureSpace(narrativeHeight);pdf.setDrawColor(...line);pdf.setLineWidth(.3);pdf.rect(left,y,contentW,narrativeHeight,'S');pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(...ink);pdf.text(narrativeLines,left+4,y+6);y+=narrativeHeight;}
     const fieldPrefix=key+'_';
     const knownFields=getVerificationFields(type).map(([field,label])=>({key:fieldPrefix+field,label}));
     const usedFieldKeys=new Set();
