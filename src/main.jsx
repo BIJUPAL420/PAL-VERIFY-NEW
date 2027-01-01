@@ -31,7 +31,7 @@ function generateFieldVisitNarrative(type,values){
   for(const i of indexes){
    const get=field=>clean(values['document_'+i+'_'+field]);
    const name=clean(names[i])||('Document '+(i+1));
-   const lines=['Document: '+name+'.'];
+   const lines=[];
    const add=(label,value)=>{if(clean(value))lines.push(label+': '+clean(value)+'.');};
    add('Document number',get('document_number'));
    add('Issuing authority',get('issuing_authority'));
@@ -56,7 +56,7 @@ function generateFieldVisitNarrative(type,values){
     add('Person remarks',get('person_remarks'));
    }else if(coop.toLowerCase()==='no') add('Reason for non-cooperation',get('non_cooperation_reason'));
    add('Verification result',get('result'));
-   parts.push(lines.join(' '));
+   parts.push('Document '+(i+1)+' - '+name+'\n'+lines.join(' '));
   }
   const remarks=clean(values._remarks);if(remarks)parts.push('Verifier remarks: '+remarks+'.');
   return parts.join('\n\n').trim();
