@@ -14,7 +14,7 @@ const url=import.meta.env.VITE_SUPABASE_URL,key=import.meta.env.VITE_SUPABASE_AN
 const appUrl=import.meta.env.VITE_APP_URL||window.location.origin+import.meta.env.BASE_URL;
 const db=url&&key&&!url.includes('YOUR_PROJECT')?createClient(url,key):null;
 const roles=['admin','company','supervisor','verifier'];
-const types=['Address Verification','Residence Verification','Business Verification','Office Verification','Employee Verification','Document Verification','SLI / Group Verification'];
+const types=['Address Verification','Residence Verification','Business Verification','Office Verification','Employee Verification','Document Verification','SLI / Group Verification','Identity / KYC Verification','Income Verification','Education Verification','Tele Verification','Reference Verification','Guarantor Verification','Property Verification','Vehicle Verification','Loan / Asset Verification'];
 function getAssignableVerificationTypes(c){const types=(c?.verification_types?.length?c.verification_types:[c?.type]).filter(Boolean);const active=c?.verification_assignments||[];return types.filter(type=>!active.some(a=>a.verification_type===type));}
 function getGroupName(c){const details=c?.verification_details||{};const types=c?.verification_types?.length?c.verification_types:[c?.type];for(const type of types){if(type==='SLI / Group Verification'&&details[type]?.group_name)return details[type].group_name;}return '';}
 function getCaseAddress(c){if(!c)return '';const candidates=[];const add=v=>{if(typeof v==='string'&&v.trim())candidates.push(v.trim());};const addressKeys=/^(address|full_address|customer_address|visit_address|address_line|customer_full_address|customeraddress|location_address|fulladdress|permanent_address|current_address|residence_address|business_address|office_address|visitaddress|customeraddress)$/i;const walk=(value,depth=0)=>{if(!value||typeof value!=='object'||depth>5)return;if(Array.isArray(value)){value.forEach(item=>walk(item,depth+1));return;}for(const [key,v] of Object.entries(value)){if(addressKeys.test(key.replace(/[- ]/g,''))||/address|location/i.test(key))add(v);if(v&&typeof v==='object')walk(v,depth+1);}};for(const v of [c.address,c.full_address,c.customer_address,c.visit_address,c.address_line,c.customer_full_address,c.customerAddress,c.location_address,c.fullAddress])add(v);walk(c.verification_details);walk(c);return candidates.find(v=>v.length>5)||candidates[0]||'';}
@@ -158,13 +158,27 @@ function getCaseAddFields(type){
   'Business Verification':[['business_name','Business / Trade Name','Enter business name','text',true],['nature_of_business','Nature of Business','Describe products or services','textarea',true],['business_owner','Owner / Proprietor Name','Enter owner name','text',false]],
   'Office Verification':[['office_name','Office / Organization Name','Enter office name','text',true],['office_designation','Employee Designation','Enter designation','text',true],['office_contact_person','Office Contact Person','Enter contact person name','text',false]],
   'Employee Verification':[['father_name','Father Name','Enter father name','text',false],['organization_name','Employer / Organization Name','Enter organization name','text',true],['employee_designation','Employee Designation','Enter designation','text',true]],
-  'Document Verification':[['father_name','Father / Spouse Name','Enter father or spouse name','text',false],['document_reference','Document Reference / Number','Enter document reference if available','text',false]]
+  'Document Verification':[['father_name','Father / Spouse Name','Enter father or spouse name','text',false],['document_reference','Document Reference / Number','Enter document reference if available','text',false]],
+  'Identity / KYC Verification':[['father_name','Father / Spouse Name','Enter father or spouse name','text',false],['date_of_birth','Date of Birth','Select date of birth','date',false],['identity_document_type','Identity Document Type','Aadhaar / PAN / Voter ID / Passport / Driving Licence','text',true],['identity_document_number','Document Number (masked where possible)','Enter document number','text',false]],
+  'Income Verification':[['income_source','Income Source','Salary / Business / Pension / Agriculture / Other','text',true],['employer_or_business','Employer / Business Name','Enter source name','text',false],['monthly_income_claimed','Declared Monthly Income','Enter amount in INR','number',true],['income_period','Income Period','Monthly / Annual','text',true],['income_documents','Income Documents Submitted','Salary Slip / Bank Statement / ITR / Form 16','textarea',false]],
+  'Education Verification':[['institution_name','School / College / University','Enter institution name','text',true],['qualification','Qualification / Course','Enter degree, diploma or certificate','text',true],['roll_registration_number','Roll / Registration Number','Enter roll or registration number','text',false],['passing_year','Year of Passing','YYYY','number',true],['course_duration','Course Duration','Enter start and end year','text',false]],
+  'Tele Verification':[['alternate_phone','Alternate Contact Number','Enter alternate number if available','tel',false],['best_call_time','Preferred Call Time','Enter suitable time','text',false],['call_purpose','Purpose of Tele Verification','Enter the points to confirm','textarea',true],['reference_contact','Reference Person / Relationship','Enter reference name and relation','text',false]],
+  'Reference Verification':[['reference_name','Reference Person Name','Enter full name','text',true],['reference_relationship','Relationship with Applicant','Manager / Colleague / Neighbour / Relative / Other','text',true],['reference_organization','Reference Organization','Enter organization if applicable','text',false],['reference_phone','Reference Contact Number','Enter reference phone','tel',true],['reference_address','Reference Address','Enter reference address','textarea',false]],
+  'Guarantor Verification':[['guarantor_name','Guarantor Full Name','Enter guarantor name','text',true],['guarantor_relationship','Relationship with Applicant','Enter relationship','text',true],['guarantor_occupation','Guarantor Occupation','Enter occupation','text',false],['guarantor_income','Guarantor Declared Income','Enter amount in INR','number',false],['guarantor_id_type','Guarantor ID Proof Type','Enter ID type','text',false]],
+  'Property Verification':[['property_type','Property Type','Residential / Commercial / Land / Flat / Other','text',true],['property_owner','Owner Name','Enter owner name','text',true],['property_area','Property Area / Size','Enter area and unit','text',false],['property_document','Property Document Details','Sale deed / Tax receipt / Mutation / Other','textarea',false],['property_value','Declared Property Value','Enter amount in INR','number',false]],
+  'Vehicle Verification':[['vehicle_type','Vehicle Type','Two-wheeler / Car / Commercial / Other','text',true],['vehicle_registration','Registration Number','Enter vehicle registration number','text',true],['vehicle_make_model','Make and Model','Enter make and model','text',true],['vehicle_owner','Registered Owner Name','Enter registered owner','text',false],['vehicle_chassis_last4','Chassis Number (last 4 digits only)','Enter last 4 digits','text',false],['vehicle_engine_last4','Engine Number (last 4 digits only)','Enter last 4 digits','text',false]],
+  'Loan / Asset Verification':[['loan_type','Loan Type','Personal / Home / Vehicle / Business / Education / Other','text',true],['loan_account_reference','Loan / Application Reference','Enter reference number','text',false],['asset_type','Asset / End-use Type','Enter asset or purpose','text',true],['seller_or_supplier','Seller / Supplier Name','Enter seller or supplier','text',false],['invoice_reference','Invoice / Purchase Reference','Enter invoice reference','text',false],['loan_amount','Proposed Loan Amount','Enter amount in INR','number',false]]
  };
  if(type==='SLI / Group Verification')return [];
  return [...common,...(specific[type]||[])];
 }
 function getVerificationFields(type){
- const common=[
+ const common=type==='Tele Verification'?[
+  ['call_number_dialled','Which phone number did you call?'],
+  ['person_met','Whom did you speak with? Enter full name.'],
+  ['cooperation','Did the person cooperate during the call?'],
+  ['verification_result','What is your final result for this verification type?']
+ ]:[
   ['visit_address','Which exact location / address did you visit?'],
   ['person_met','Whom did you meet at the location? Enter the full name.'],
   ['cooperation','Did the person / group cooperate with the verification?'],
@@ -280,7 +294,96 @@ function getVerificationFields(type){
    ['employee_workplace_address','Confirm the complete workplace address with PIN code.'],
    ['employee_colleague_feedback','What did HR / supervisor / colleagues confirm about the employee?']
   ],
-  'Document Verification':[]
+  'Document Verification':[],
+  'Identity / KYC Verification':[
+   ['identity_person_match','Does the person physically match the submitted identity document photograph?'],
+   ['identity_name_match','Does the name match the case details and supporting documents?'],
+   ['identity_dob_match','Does the date of birth match the submitted proof?'],
+   ['identity_document_original','Was the original identity document seen?'],
+   ['identity_document_condition','Describe document condition, visible alterations or discrepancies.'],
+   ['identity_address_match','Does the identity document address match the address stated in the case?'],
+   ['identity_other_proof','Was any second identity proof cross-checked? Mention type only; do not record full sensitive numbers.']
+  ],
+  'Income Verification':[
+   ['income_employer_confirmed','Was the income source confirmed by an authorized person / record?'],
+   ['income_person_designation','Enter the name and designation of the person who confirmed income.'],
+   ['income_period_confirmed','Which income period was verified?'],
+   ['income_amount_confirmed','What income amount was confirmed and on what basis?'],
+   ['income_documents_checked','Which supporting income documents were checked?'],
+   ['income_bank_credits','Were corresponding bank credits / payment entries seen? Record only relevant dates and amounts.'],
+   ['income_consistency','Were the income details consistent across the documents and statements?'],
+   ['income_discrepancy','Describe any mismatch or discrepancy.']
+  ],
+  'Education Verification':[
+   ['institution_exists','Does the institution exist at the stated address?'],
+   ['institution_recognized','Was the institution / board / university authority identified?'],
+   ['student_record_found','Could the student record be confirmed by an authorized source?'],
+   ['qualification_confirmed','Was the stated qualification / course confirmed?'],
+   ['education_enrolment_period','Confirm admission and completion period.'],
+   ['education_result','Was the result / certificate status confirmed?'],
+   ['education_authority_name','Name and designation of the person / office providing confirmation.'],
+   ['education_discrepancy','Describe any discrepancy or inability to verify.']
+  ],
+  'Tele Verification':[
+   ['call_date_time','Record date and time of call.'],
+   ['call_answered','Was the call answered by the intended person?'],
+   ['caller_identity_confirmed','How was the respondent identity confirmed?'],
+   ['call_questions_confirmed','Which case details were confirmed during the call?'],
+   ['call_response_summary','Summarize the respondent answers accurately.'],
+   ['call_callback_status','Was a callback / alternate number check required and completed?'],
+   ['call_discrepancy','Record any mismatch, refusal or call-related issue.']
+  ],
+  'Reference Verification':[
+   ['reference_identity_confirmed','How was the reference person identity confirmed?'],
+   ['reference_relationship_confirmed','Did the reference confirm their relationship with the applicant?'],
+   ['reference_acquaintance_duration','How long has the reference known the applicant?'],
+   ['reference_details_confirmed','Which applicant details did the reference independently confirm?'],
+   ['reference_reputation','What factual feedback did the reference provide?'],
+   ['reference_contact_method','Was the reference met in person or contacted by phone?'],
+   ['reference_discrepancy','Record any inconsistency or concern without assumptions.']
+  ],
+  'Guarantor Verification':[
+   ['guarantor_identity_match','Does the guarantor match the submitted identity proof?'],
+   ['guarantor_relationship_confirmed','Was the relationship with the applicant confirmed?'],
+   ['guarantor_address_confirmed','Does the guarantor reside at the stated address?'],
+   ['guarantor_occupation_confirmed','Was the guarantor occupation / business confirmed?'],
+   ['guarantor_income_confirmed','Was the declared income supported by evidence?'],
+   ['guarantor_consent','Did the guarantor understand and consent to the guarantee?'],
+   ['guarantor_document_checked','Which relevant guarantor documents were checked?']
+  ],
+  'Property Verification':[
+   ['property_location_match','Does the property location match the supplied address and description?'],
+   ['property_exists','Was the property physically located and identified?'],
+   ['property_occupancy','Who occupies or uses the property?'],
+   ['property_boundary_area','Describe visible boundaries, area and access.'],
+   ['property_owner_confirmed','Was ownership / possession supported by documents or authorized confirmation?'],
+   ['property_neighbour_feedback','What did neighbours / local sources confirm about the property?'],
+   ['property_condition','Describe the visible condition and construction status.'],
+   ['property_dispute_observation','Were any visible disputes, encroachments or adverse observations reported?'],
+   ['property_photos_taken','Were permitted property photographs captured?']
+  ],
+  'Vehicle Verification':[
+   ['vehicle_registration_match','Does the registration plate match the submitted registration details?'],
+   ['vehicle_make_model_match','Do the make, model and colour match the case details?'],
+   ['vehicle_chassis_match','Were the permitted chassis details checked and found matching?'],
+   ['vehicle_engine_match','Were the permitted engine details checked and found matching?'],
+   ['vehicle_physical_condition','Describe the visible vehicle condition.'],
+   ['vehicle_location_confirmed','Where was the vehicle physically inspected?'],
+   ['vehicle_rc_seen','Was the original / authorized RC record seen?'],
+   ['vehicle_owner_confirmed','Was the registered owner identity confirmed?'],
+   ['vehicle_discrepancy','Describe any mismatch or issue observed.']
+  ],
+  'Loan / Asset Verification':[
+   ['asset_physically_seen','Was the financed asset physically seen?'],
+   ['asset_location_confirmed','Where was the asset located at the time of visit?'],
+   ['asset_identity_match','Do make, model, serial / registration details match the invoice or application?'],
+   ['asset_supplier_confirmed','Was the seller / supplier independently contacted or met?'],
+   ['asset_invoice_checked','Was the original invoice / quotation checked?'],
+   ['asset_delivery_status','Was the asset delivered, installed or in use?'],
+   ['asset_end_use_confirmed','Does the observed end-use match the stated loan purpose?'],
+   ['asset_photos_taken','Were permitted asset photographs captured?'],
+   ['asset_discrepancy','Describe any mismatch or adverse observation.']
+  ]
  };
  if(type==='Document Verification')return [];
  return [...common,...(fields[type]||[['observations','Describe the observations specific to this verification.']])];
