@@ -646,7 +646,7 @@ function App(){
    for(const type of requiredTypes){
     const key=type.toLowerCase().replace(/[^a-z0-9]+/g,'_');
     const prefix=key+'_';
-    const typeFindings=Object.fromEntries(Object.entries(findingsWithSectionPhotos).filter(([field])=>field.startsWith(prefix)||field===key+'_visit_photo_paths'||field===key+'_section_remarks'));
+    const typeFindings=Object.fromEntries(Object.entries(findingsWithSectionPhotos).filter(([field])=>field.startsWith(prefix)||field===key+'_auto_narrative'||field===key+'_visit_photo_paths'||field===key+'_section_remarks'));
     const typePhotos=[...(savedReportSectionData[key]?.photoPaths||[]),...(type===requiredTypes[0]?photoPaths.filter(path=>!Object.values(savedReportSectionData).some(v=>(v.photoPaths||[]).includes(path))):[])];
     const assignmentId=selectedReportCase.assignment_ids?.[type];
     if(!assignmentId)throw new Error('No saved assignment found for '+type+'. Please ask Supervisor to assign this type again.');
