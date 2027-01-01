@@ -152,16 +152,109 @@ function generateSupervisorReviewNarrative(type,entries,caseDetails={}){
  return clauses.join(' ').replace(/\\s+/g,' ').trim()+' All information entered in the verification form has been incorporated into this report and documented for further review and assessment.';
 }
 function getVerificationFields(type){
+ const common=[
+  ['visit_address','Which exact address did you visit for this verification?'],
+  ['person_met','Whom did you meet during the visit? Enter the full name.'],
+  ['person_designation','What is the designation / role of the person you met?'],
+  ['person_relationship','What is this person’s relationship to the customer / applicant?'],
+  ['cooperation','Did the person cooperate and provide information?'],
+  ['customer_met','Did you meet the customer / applicant personally?'],
+  ['information_confirmed','Did the person confirm the information provided in the case?'],
+  ['records_checked','Did you check relevant registers, records, or systems?'],
+  ['adverse_observation','Did you notice any adverse, suspicious, or inconsistent information?'],
+  ['adverse_details','Describe the adverse observation or discrepancy.']
+ ];
  const fields={
-  'SLI / Group Verification':[['group_present_count','During the group visit, how many members were physically present?'],['group_absent_count','How many group members were absent during the visit?'],['group_present_names','Please provide the names of all members who were present during the verification.'],['group_absent_names','Please provide the names of all members who were absent during the verification.'],['group_absent_reason','If any group member was absent, what was the reason for their absence? Please provide the details.'],['group_address_correct','Is the address provided by the group correct?'],['group_correct_address','If No, enter the correct full address found during the visit.'],['group_id_proof_checked','Did you personally check the identity proofs of the group members?'],['group_id_proof_details','Please mention which members’ ID proofs were checked and any details or discrepancies observed.'],['group_blood_relation','Is there any blood relationship among the group members?'],['group_blood_relation_details','If yes, please specify which member is related by blood to which other member and state the relationship.'],['group_negative_observation','Did you notice any negative, suspicious or inconsistent matter during the group verification?'],['group_negative_details','If yes, please describe the negative observation in detail.']],
-  'Business Verification':[['business_name','What is the name of the business?'],['nature_of_business','What type of business is carried out here?'],['meet_person','Who did you meet?'],['relationship_with_application','What is this person’s relationship to the applicant?'],['stock','What stock is available at the business?'],['staff','How many staff members work here?'],['building_details','What are the details of the building?'],['sign_board','Is a business signboard displayed?'],['business_age','How long has this business been operating?'],['annual_turnover','What is the annual turnover of the business?'],['profit_margin','What is the approximate profit margin?'],['address_pincode','What is the complete business address with PIN code?'],['neighbor_feedback','What feedback did you receive from the neighbours?']],
-  'Residence Verification':[['meet_person','Who did you meet?'],['relationship_with_meet_person','What is this person’s relationship to the customer?'],['member','Who are the family members living here?'],['earning_member','Who are the earning members of the family?'],['stay_from','Since when has the customer been living at this address?'],['house_details','What are the details of the house?'],['address_pin_code','What is the complete residential address with PIN code?'],['neighbor_feedback','What feedback did you receive from the neighbours?']],
-  'Office Verification':[['meet_person','Who did you meet?'],['relationship_with_meet_person','What is this person’s relationship to the customer?'],['designation','What is this person’s designation?'],['office_setup','What is the office setup like?'],['sign_board','Is an office signboard displayed?'],['sign_in_years','Since when has the office been operating here?'],['office_staff','How many staff members work in the office?'],['building','What is the structure of the building?'],['address_pin','What is the complete office address with PIN code?'],['neighbor_feedback','What feedback did you receive from the neighbours?']],
-  'Employee Verification':[['employee_meet_person','Who did you meet?'],['employee_relationship','What is this person’s relationship to the customer?'],['employee_family_member','Who are the family members living here?'],['employee_earning_member','Who are the earning members of the family?'],['employee_stay_from','Since when have you been living at this address?'],['employee_building_structure','What is the structure of the building?'],['employee_visit_address','What is the full address with PIN code?'],['employee_neighbor_feedback','What feedback did you receive from the neighbours?']],
-  'Document Verification':[],
-  'Address Verification':[['address_meet_person','Who did you meet?'],['address_relationship_with_applicant','What is this person’s relationship to the applicant?'],['address_family_member','Who are the family members living here?'],['address_earning_member','Who are the earning members of the family?'],['address_building_office_structure','What is the structure of the building or office?'],['address_neighbour_feedback','What feedback did you receive from the neighbours?']]
+  'SLI / Group Verification':[
+   ['group_name_confirmed','What is the name of the group / SLI?'],
+   ['group_present_count','How many group members were physically present?'],
+   ['group_absent_count','How many group members were absent?'],
+   ['group_present_names','Enter the names of the members who were present.'],
+   ['group_absent_names','Enter the names of the members who were absent.'],
+   ['group_absent_reason','Why were any group members absent?'],
+   ['group_address_correct','Is the group meeting / residence address correct?'],
+   ['group_correct_address','If the address is incorrect, enter the correct full address.'],
+   ['group_id_proof_checked','Did you check the identity proof of each available member?'],
+   ['group_id_proof_details','Mention the members whose ID proofs were checked and any mismatch.'],
+   ['group_blood_relation','Are any group members related by blood?'],
+   ['group_blood_relation_details','Specify the members and their relationship.'],
+   ['group_meeting_regular','Does the group meet regularly as stated?'],
+   ['group_meeting_details','Mention the meeting frequency, date, and place.'],
+   ['group_savings_activity','Are group savings / financial activities being carried out?'],
+   ['group_savings_details','Describe the savings / financial activities, if any.'],
+   ['group_negative_observation','Was any other negative or suspicious matter noticed?'],
+   ['group_negative_details','Describe the negative observation.']
+  ],
+  'Business Verification':[
+   ['business_name','What is the full name of the business?'],
+   ['nature_of_business','What goods or services does the business provide?'],
+   ['business_operational','Was the business open and operational during the visit?'],
+   ['business_ownership','Is the premises owned, rented, or leased?'],
+   ['business_age','How long has the business been operating at this address?'],
+   ['stock','Describe the type and approximate quantity of stock observed.'],
+   ['staff','How many staff members were present / employed?'],
+   ['building_details','Describe the building, premises, and business setup.'],
+   ['sign_board','Was the business signboard displayed at the premises?'],
+   ['annual_turnover','What annual turnover was stated by the business?'],
+   ['profit_margin','What approximate profit margin was stated?'],
+   ['business_address_pincode','Confirm the complete business address with PIN code.'],
+   ['neighbor_feedback','What feedback did nearby shopkeepers / neighbours provide?']
+  ],
+  'Residence Verification':[
+   ['residence_type','Is the residence owned, rented, or provided by the employer?'],
+   ['stay_from','Since when has the customer been residing at this address?'],
+   ['house_details','Describe the house type, condition, and structure.'],
+   ['family_members','Who are the family members currently residing here?'],
+   ['earning_member','Who are the earning members and what are their occupations?'],
+   ['customer_presence','Was the customer available at the residence during the visit?'],
+   ['residence_address_confirmed','Does the customer actually reside at the given address?'],
+   ['address_pin_code','Confirm the complete residential address with PIN code.'],
+   ['neighbour_feedback','What did neighbours / local persons say about the customer’s residence?'],
+   ['residence_landmark','Mention a nearby landmark for identifying the residence.']
+  ],
+  'Address Verification':[
+   ['address_type','Which address was verified: current, permanent, office, or other?'],
+   ['address_occupancy','Who currently occupies / uses this address?'],
+   ['address_residence_type','Is the property owned, rented, or otherwise occupied?'],
+   ['address_stay_duration','How long has the customer been associated with this address?'],
+   ['address_structure','Describe the building / premises and surrounding area.'],
+   ['address_correct','Does the visited address match the address provided in the case?'],
+   ['address_correct_details','If it does not match, provide the correct address and explain the difference.'],
+   ['address_neighbour_feedback','What feedback did neighbours / security / local persons provide?'],
+   ['address_landmark','Mention a nearby landmark and how the location was identified.']
+  ],
+  'Office Verification':[
+   ['office_name','What is the full name of the office / organization?'],
+   ['office_operational','Was the office open and operational during the visit?'],
+   ['office_setup','Describe the office setup, workstations, and business activity.'],
+   ['office_sign_board','Was the organization’s signboard displayed?'],
+   ['office_since','Since when has the office been operating at this location?'],
+   ['office_staff','How many staff members were present / employed?'],
+   ['office_building','Describe the building, floor, and office structure.'],
+   ['office_employee_role','What work / duties does the customer perform at this office?'],
+   ['office_address_pin','Confirm the complete office address with PIN code.'],
+   ['office_hr_confirmation','Did an authorized person / HR confirm the customer’s association?'],
+   ['office_hr_details','Provide the name, designation, and confirmation received from HR / management.'],
+   ['office_neighbour_feedback','What feedback did nearby offices / security / neighbours provide?']
+  ],
+  'Employee Verification':[
+   ['organization_name','What is the full name and address of the employer / organization?'],
+   ['employee_name_confirmed','What is the employee’s full name as confirmed at the workplace?'],
+   ['employee_present','Was the employee present at the workplace during the visit?'],
+   ['employee_designation','What is the employee’s designation / job title?'],
+   ['employment_type','Is the employment permanent, contractual, temporary, or on probation?'],
+   ['joining_date','When did the employee join the organization?'],
+   ['salary_confirmed','Was the stated salary / income confirmed by an authorized person?'],
+   ['salary_details','Enter the salary / income details confirmed, if available.'],
+   ['employee_id_checked','Was the employee ID card / appointment proof checked?'],
+   ['employee_work_details','Describe the employee’s duties and work responsibilities.'],
+   ['employee_supervisor_details','Who confirmed the employment? Enter name and designation.'],
+   ['employee_address','Confirm the complete workplace address with PIN code.'],
+   ['employee_colleague_feedback','What feedback did colleagues / HR provide?']
+  ],
+  'Document Verification':[]
  };
- return fields[type]||[['observations','Field observations'],['verification_result','Verification result']];
+ return type==='Document Verification'?[]:[...common,...(fields[type]||[['observations','Describe the field observations.']])];
 }
 async function saveGeneratedPdf(pdf,fileName){
  if(Capacitor.isNativePlatform()){
@@ -505,7 +598,7 @@ function App(){
   const sectionFields=Object.fromEntries(Object.entries(reportFields).filter(([key])=>key.startsWith(prefix)));
   const conditionalGroupDetails={group_correct_address:'group_address_correct',group_id_proof_details:'group_id_proof_checked',group_blood_relation_details:'group_blood_relation',group_negative_details:'group_negative_observation'};
   const documentNames=type==='Document Verification'?(selectedReportCase.verification_details?.[type]?.document_types?.length?selectedReportCase.verification_details[type].document_types:String(selectedReportCase.verification_details?.[type]?.document_name||selectedReportCase.document_name||'').split(',').map(name=>name.trim()).filter(Boolean)):[];
-  const expected=type==='Document Verification'?documentNames.flatMap((name,index)=>{const p=prefix+'document_'+index+'_';const required=['visit_address','meet_person','designation','cooperation','result'];if(reportFields[p+'cooperation']==='Yes')required.push('original_seen','system_check','information_match','customer_name_match','address_match','genuineness');return required.map(field=>p+field);}):getVerificationFields(type).filter(([key])=>key!=='phone_number'&&(!conditionalGroupDetails[key]||(key==='group_correct_address'?reportFields[prefix+conditionalGroupDetails[key]]==='No':reportFields[prefix+conditionalGroupDetails[key]]==='Yes'))).map(([key])=>prefix+key);
+  const expected=type==='Document Verification'?documentNames.flatMap((name,index)=>{const p=prefix+'document_'+index+'_';const required=['visit_address','meet_person','designation','cooperation','result'];if(reportFields[p+'cooperation']==='Yes')required.push('original_seen','system_check','information_match','customer_name_match','address_match','genuineness');return required.map(field=>p+field);}):getVerificationFields(type).filter(([key])=>{if(key==='cooperation'||['visit_address','person_met','person_designation','person_relationship'].includes(key))return true;if(reportFields[prefix+'cooperation']!=='Yes')return false;if(conditionalGroupDetails[key])return key==='group_correct_address'?reportFields[prefix+conditionalGroupDetails[key]]==='No':reportFields[prefix+conditionalGroupDetails[key]]==='Yes';if(['adverse_details','group_absent_reason','group_correct_address','group_id_proof_details','group_blood_relation_details','group_negative_details','group_meeting_details','group_savings_details','address_correct_details','office_hr_details','salary_details'].includes(key))return false;return key!=='phone_number';}).map(([key])=>prefix+key);
   const missing=expected.filter(key=>!String(sectionFields[key]||'').trim());
   if(type==='Document Verification'){const missingDocuments=documentNames.filter((name,index)=>!String(sectionFields[sectionKey+'_document_'+index+'_result']||'').trim());if(missingDocuments.length){setFieldReportMessage('Please select a verification result for every document: '+missingDocuments.join(', '));return;}}
   if(missing.length){setFieldReportMessage('Please complete all required fields in '+type+' before saving.');return;}
@@ -1072,7 +1165,7 @@ function App(){
     </div>
    </div>;
   })}
-  {getVerificationFields(type).filter(([fieldKey])=>!(type==='Document Verification'&&fieldKey==='document_verification_mark')).map(([fieldKey,label])=>{const key=prefix+fieldKey;const groupConditional={group_correct_address:'group_address_correct',group_id_proof_details:'group_id_proof_checked',group_blood_relation_details:'group_blood_relation',group_negative_details:'group_negative_observation'};if(type==='SLI / Group Verification'&&fieldKey==='group_absent_reason'&&!(Number(reportFields[prefix+'group_absent_count'])>0))return null;if(type==='SLI / Group Verification'&&groupConditional[fieldKey]&&(fieldKey==='group_correct_address'?reportFields[prefix+groupConditional[fieldKey]]!=='No':reportFields[prefix+groupConditional[fieldKey]]!=='Yes'))return null;const onChange=e=>{setReportFields(prev=>({...prev,[key]:e.target.value}));setSavedReportSections(prev=>({...prev,[sectionKey]:false}));};return <div className="full" key={key}><label>{label}</label>{['group_address_correct','group_id_proof_checked','group_blood_relation','group_negative_observation'].includes(fieldKey)?<select required value={reportFields[key]||''} onChange={onChange}><option value="">Select Yes / No</option><option value="Yes">Yes</option><option value="No">No</option></select>:type==='SLI / Group Verification'?<textarea required value={reportFields[key]||''} onChange={onChange} rows={fieldKey.endsWith('_count')?2:3} placeholder={label}/>:key.endsWith('_document_verification_mark')?<select required value={reportFields[key]||''} onChange={onChange}><option value="">Select report mark</option><option>Verified</option><option>Not Verified</option><option>Unable to Verify</option></select>:<input required={fieldKey!=='phone_number'} type={fieldKey==='phone_number'?'tel':'text'} inputMode={fieldKey==='phone_number'?'numeric':undefined} maxLength={fieldKey==='phone_number'?10:undefined} pattern={fieldKey==='phone_number'?'[6-9][0-9]{9}':undefined} value={reportFields[key]||''} onChange={e=>{setReportFields(prev=>({...prev,[key]:fieldKey==='phone_number'?e.target.value.replace(/\\D/g,'').slice(0,10):e.target.value}));setSavedReportSections(prev=>({...prev,[sectionKey]:false}));}} placeholder={label}/>}</div>})}
+  {getVerificationFields(type).filter(([fieldKey])=>!(type==='Document Verification'&&fieldKey==='document_verification_mark')).map(([fieldKey,label])=>{const key=prefix+fieldKey;const groupConditional={group_correct_address:'group_address_correct',group_id_proof_details:'group_id_proof_checked',group_blood_relation_details:'group_blood_relation',group_negative_details:'group_negative_observation'};if(fieldKey!=='cooperation'&&!['visit_address','person_met','person_designation','person_relationship'].includes(fieldKey)&&reportFields[prefix+'cooperation']!=='Yes')return null;if(fieldKey==='adverse_details'&&reportFields[prefix+'adverse_observation']!=='Yes')return null;if(type==='SLI / Group Verification'&&fieldKey==='group_absent_reason'&&!(Number(reportFields[prefix+'group_absent_count'])>0))return null;if(type==='SLI / Group Verification'&&groupConditional[fieldKey]&&(fieldKey==='group_correct_address'?reportFields[prefix+groupConditional[fieldKey]]!=='No':reportFields[prefix+groupConditional[fieldKey]]!=='Yes'))return null;if(fieldKey==='group_absent_reason'&&!(Number(reportFields[prefix+'group_absent_count'])>0))return null;if(fieldKey==='group_correct_address'&&reportFields[prefix+'group_address_correct']!=='No')return null;if(fieldKey==='group_id_proof_details'&&reportFields[prefix+'group_id_proof_checked']!=='Yes')return null;if(fieldKey==='group_blood_relation_details'&&reportFields[prefix+'group_blood_relation']!=='Yes')return null;if(fieldKey==='group_negative_details'&&reportFields[prefix+'group_negative_observation']!=='Yes')return null;if(fieldKey==='address_correct_details'&&reportFields[prefix+'address_correct']!=='No')return null;if(fieldKey==='office_hr_details'&&reportFields[prefix+'office_hr_confirmation']!=='Yes')return null;if(fieldKey==='salary_details'&&reportFields[prefix+'salary_confirmed']!=='Yes')return null;if(fieldKey==='group_meeting_details'&&reportFields[prefix+'group_meeting_regular']!=='Yes')return null;if(fieldKey==='group_savings_details'&&reportFields[prefix+'group_savings_activity']!=='Yes')return null;const onChange=e=>{setReportFields(prev=>({...prev,[key]:e.target.value}));setSavedReportSections(prev=>({...prev,[sectionKey]:false}));};return <div className="full" key={key}><label>{label}</label>{['cooperation','customer_met','information_confirmed','records_checked','adverse_observation','business_operational','sign_board','customer_presence','residence_address_confirmed','address_correct','office_operational','office_sign_board','office_hr_confirmation','employee_present','salary_confirmed','employee_id_checked','group_address_correct','group_id_proof_checked','group_blood_relation','group_meeting_regular','group_savings_activity','group_negative_observation'].includes(fieldKey)?<select required={['cooperation','adverse_observation'].includes(fieldKey)} value={reportFields[key]||''} onChange={onChange}><option value="">Select</option>{(fieldKey==='cooperation'?['Yes','No']:fieldKey==='adverse_observation'?['Yes','No']:['Yes','No','Unable to Confirm']).map(option=><option key={option} value={option}>{option}</option>)}</select>:['adverse_details','group_present_names','group_absent_names','group_absent_reason','group_correct_address','group_id_proof_details','group_blood_relation_details','group_negative_details','group_meeting_details','group_savings_details','building_details','house_details','stock','neighbor_feedback','neighbour_feedback','address_neighbour_feedback','office_setup','office_building','office_hr_details','employee_work_details','employee_supervisor_details','employee_colleague_feedback','address_correct_details','business_address_pincode','address_pin_code','office_address_pin','employee_address'].includes(fieldKey)||type==='SLI / Group Verification'?<textarea required={!['adverse_details','group_absent_reason','group_correct_address','group_id_proof_details','group_blood_relation_details','group_negative_details','group_meeting_details','group_savings_details'].includes(fieldKey)} value={reportFields[key]||''} onChange={onChange} rows={fieldKey.endsWith('_count')?2:3} placeholder={label}/>:key.endsWith('_document_verification_mark')?<select required value={reportFields[key]||''} onChange={onChange}><option value="">Select report mark</option><option>Verified</option><option>Not Verified</option><option>Unable to Verify</option></select>:<input required={fieldKey!=='phone_number'} type={fieldKey==='phone_number'?'tel':'text'} inputMode={fieldKey==='phone_number'?'numeric':undefined} maxLength={fieldKey==='phone_number'?10:undefined} pattern={fieldKey==='phone_number'?'[6-9][0-9]{9}':undefined} value={reportFields[key]||''} onChange={e=>{setReportFields(prev=>({...prev,[key]:fieldKey==='phone_number'?e.target.value.replace(/\\D/g,'').slice(0,10):e.target.value}));setSavedReportSections(prev=>({...prev,[sectionKey]:false}));}} placeholder={label}/>}</div>})}
   <div className="full"><label>Visit Photo Upload</label><input type="file" accept="image/*" multiple onChange={e=>{setReportSectionPhotos(prev=>({...prev,[sectionKey]:[...(prev[sectionKey]||[]),...Array.from(e.target.files||[])]}));setSavedReportSections(prev=>({...prev,[sectionKey]:false}));}}/><label className="gps-camera-button"><Camera size={16}/> GPS Camera<input type="file" accept="image/*" capture="environment" onChange={async e=>{const file=e.target.files?.[0];e.target.value="";if(!file)return;try{const stamped=await addGpsWatermark(file);setReportSectionPhotos(prev=>({...prev,[sectionKey]:[...(prev[sectionKey]||[]),stamped]}));setSavedReportSections(prev=>({...prev,[sectionKey]:false}));}catch(err){alert(err.message||"Unable to capture GPS photo.");}}}/></label><small className="muted">Gallery upload remains available. GPS Camera stamps location, date and time on the photo.</small>{(reportSectionPhotos[sectionKey]||[]).length>0&&<p className="muted">{reportSectionPhotos[sectionKey].length} photo(s) selected.</p>}{(savedReportSectionData[sectionKey]?.photoPaths||[]).length>0&&<p className="muted">{savedReportSectionData[sectionKey].photoPaths.length} photo(s) saved.</p>}</div>
   <div className="full"><label>Remarks / Field Findings</label><textarea value={reportSectionRemarks[sectionKey]||''} onChange={e=>{setReportSectionRemarks(prev=>({...prev,[sectionKey]:e.target.value}));setSavedReportSections(prev=>({...prev,[sectionKey]:false}));}} placeholder={'Write '+type+' visit remarks'}/></div>
   <div className="verifier-section-save-row"><button type="button" className="verifier-section-save-button" disabled={loading} onClick={()=>saveReportSection(type)}>{loading?'Saving...':'✓ Save'}</button></div>
