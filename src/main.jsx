@@ -877,16 +877,12 @@ function App(){
    const{error}=await updateQuery;
    if(error)throw error;
    if(allReviewed){
-    const{data:allCaseReports,error:allReportsError}=await db.from('field_reports').select('id,reviewed_at').eq('case_id',selectedViewReport.case_id);
-    if(allReportsError)throw allReportsError;
-    const everyReportReviewed=(allCaseReports||[]).length>0&&(allCaseReports||[]).every(row=>Boolean(row.reviewed_at));
-    if(everyReportReviewed){
-     const{data:completedStatus,error:caseStatusError}=await db.rpc('complete_supervisor_reviewed_case',{p_case_id:selectedViewReport.case_id});
-     if(caseStatusError)throw new Error('All type reports reviewed, but Case Status could not be changed to Completed: '+caseStatusError.message);
-     if(completedStatus!=='Completed')throw new Error('Supervisor review saved, but the case did not confirm Completed status.');
+    const{data:completedStatus,error:caseStatusError}=await db.rpc('complete_supervisor_reviewed_case',{p_case_id:selectedViewReport.case_id});
+    if(caseStatusError)throw new Error('Supervisor review saved, but Case Status could not be updated: '+caseStatusError.message);
+    if(completedStatus==='Completed'){
      await sendAndroidPush('final_status',selectedViewReport.case_id);
-     setError('All verification type reports reviewed. Case Status is now Completed.');
-    }else setError(type+' review saved. Other verification reports are still awaiting Supervisor review.');
+     setError('All assigned verification reports reviewed. Case Status is now Completed.');
+    }else setError(type+' review saved. Other assigned verification reports are still awaiting Supervisor review.');
    }else setError(type+' review saved. Please complete this type review.');
    setSelectedViewReport(null);setSupervisorReviewDrafts({});
    await loadFieldReports();await loadData();
