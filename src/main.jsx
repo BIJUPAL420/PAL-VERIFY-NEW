@@ -281,7 +281,21 @@ async function saveGeneratedPdf(pdf,fileName){
   await Share.share({title:fileName,text:'PAL VERIFY PDF document',files:[saved.uri],dialogTitle:'Save or share PDF'});
   return;
  }
- pdf.save(fileName);
+ // Use a Blob URL and a real download link for mobile browsers (including Android Chrome).
+ const blob=pdf.output('blob');
+ if(!(blob instanceof Blob)||blob.size===0)throw new Error('The PDF was generated empty. Please try again.');
+ const objectUrl=URL.createObjectURL(blob);
+ const link=document.createElement('a');
+ link.href=objectUrl;
+ link.download=fileName;
+ link.style.display='none';
+ document.body.appendChild(link);
+ try{
+  link.click();
+ }finally{
+  link.remove();
+  window.setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+ }
 }
 function getFindingEntries(value){
  if(typeof value==='string'){try{value=JSON.parse(value)}catch{return [['Details',value]]}}
