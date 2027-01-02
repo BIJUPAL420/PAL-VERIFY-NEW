@@ -12300,3 +12300,48 @@ input[type=checkbox],input[type=radio]{min-height:auto!important;accent-color:#1
  .supervisor-review-modal .case-details-heading h2,
  .verifier-fill-form .case-details-heading h2{font-size:19px!important}
 }
+
+
+/* GLOBAL READABILITY FIX — dark text on every light surface */
+.panel,.stat,.modal,.auth-card,.setup,
+.company-case-card,.verification-case-card,.verifier-case-card,.returned-case-card,
+.dashboard-case-row,.team-user-profile-card,.team-user-card,.submitted-report-card,
+.customer-pdf-card,.salary-slip-row,.billing-rate-card,.attendance-stats article,
+.attendance-calendar-card,.attendance-action-card,.live-map-card,
+.case-identity-card,.case-type-detail-card,.document-verification-card,
+.profile-detail,.field-report-section,.verification-report-sheet {
+  color:#18344b!important;
+}
+.panel h1,.panel h2,.panel h3,.panel h4,.panel p,.panel span:not(.status):not(.badge),
+.panel strong,.panel b,.panel small,.stat h1,.stat h2,.stat h3,.stat p,
+.stat span,.stat strong,.modal h1,.modal h2,.modal h3,.modal p,.modal span,
+.modal strong,.modal b,.modal small,.auth-card h1,.auth-card h2,.auth-card p,
+.auth-card label,.setup h1,.setup p,
+.company-case-card h1,.company-case-card h2,.company-case-card h3,.company-case-card p,.company-case-card span:not(.status),
+.company-case-card strong,.verification-case-card h1,.verification-case-card h2,.verification-case-card h3,.verification-case-card p,.verification-case-card span:not(.status),.verification-case-card strong,
+.verifier-case-card h1,.verifier-case-card h2,.verifier-case-card h3,.verifier-case-card p,.verifier-case-card span:not(.status),.verifier-case-card strong,
+.returned-case-card h1,.returned-case-card h2,.returned-case-card h3,.returned-case-card p,.returned-case-card span:not(.status),.returned-case-card strong,
+.case-identity-card h1,.case-identity-card h2,.case-identity-card h3,.case-identity-card p,.case-identity-card span,.case-identity-card strong,
+.case-type-detail-card h1,.case-type-detail-card h2,.case-type-detail-card h3,.case-type-detail-card p,.case-type-detail-card span,.case-type-detail-card strong,
+.document-verification-card h1,.document-verification-card h2,.document-verification-card h3,.document-verification-card p,.document-verification-card span,.document-verification-card strong,
+.field-report-section h1,.field-report-section h2,.field-report-section h3,.field-report-section p,.field-report-section span,.field-report-section strong,
+.verification-report-sheet h1,.verification-report-sheet h2,.verification-report-sheet h3,.verification-report-sheet p,.verification-report-sheet span,.verification-report-sheet strong {
+  color:#18344b!important;
+  -webkit-text-fill-color:#18344b!important;
+}
+/* Keep intentional dark surfaces and action/status text contrasting */
+.sidebar,.sidebar *,.profile-hero,.profile-hero *,
+.salary-hero,.salary-hero *,
+.case-details-heading,.case-details-heading *,
+.primary,.primary *,.attendance-checkin,.attendance-checkin *,
+.verifier-section-save-button,.verifier-section-save-button * {
+  -webkit-text-fill-color:currentColor!important;
+}
+.sidebar,.sidebar *,.profile-hero,.profile-hero *,
+.salary-hero,.salary-hero *,
+.case-details-heading,.case-details-heading *,
+.primary,.primary *,.attendance-checkin,.attendance-checkin *,
+.verifier-section-save-button,.verifier-section-save-button * { color:#fff!important; }
+.status,.status *,.role-chip,.role-chip *,.assigned-chip,.assigned-chip * {
+  -webkit-text-fill-color:currentColor!important;
+}
