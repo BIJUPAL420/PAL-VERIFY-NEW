@@ -11219,3 +11219,53 @@ td{border-bottom:1px solid #edf1f5!important;color:#30485d!important}
     margin-right:0!important;
   }
 }
+
+
+/* Dashboard case cards: improve text readability */
+.company-case-customer,
+.verification-case-card-customer,
+.verifier-case-customer,
+.verifier-case-card .verifier-case-customer,
+.verifier-case-card .verifier-case-customer strong,
+.verifier-case-card .verifier-case-top h3,
+.returned-case-summary-line>strong{
+  font-size:12px!important;
+  line-height:1.3!important;
+}
+.company-case-card-meta,
+.verification-case-card-meta,
+.verifier-case-meta,
+.returned-case-summary-reason,
+.returned-case-details{
+  font-size:11px!important;
+  line-height:1.35!important;
+}
+.company-case-card-head,
+.verification-case-card-head,
+.verifier-case-card-top{
+  font-size:12px!important;
+  line-height:1.3!important;
+}
+.company-case-card-actions button,
+.verifier-case-card-actions button,
+.verifier-case-card-actions a{
+  font-size:11px!important;
+}
+@media(max-width:650px){
+  .company-case-customer,
+  .verification-case-card-customer,
+  .verifier-case-customer,
+  .verifier-case-card .verifier-case-customer,
+  .verifier-case-card .verifier-case-customer strong,
+  .verifier-case-card .verifier-case-top h3,
+  .returned-case-summary-line>strong{
+    font-size:12px!important;
+  }
+  .company-case-card-meta,
+  .verification-case-card-meta,
+  .verifier-case-meta,
+  .returned-case-summary-reason,
+  .returned-case-details{
+    font-size:11px!important;
+  }
+}
