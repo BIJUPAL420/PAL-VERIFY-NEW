@@ -13027,3 +13027,20 @@ html,body,#root{width:100%;min-width:0;overflow-x:hidden}
   }
   .add-case-modal .modal-actions button{flex:1!important;min-height:38px!important;padding:8px!important}
 }
+
+
+/* Unified PAL VERIFY theme for MIS and summary workspaces */
+.company-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+.company-summary-card{background:#fffefa!important;border:1px solid #dce8df!important;border-top:3px solid #176b55!important;border-radius:15px!important;padding:14px!important;box-shadow:0 6px 18px rgba(25,62,48,.07)!important}
+.company-summary-title{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}
+.company-summary-title b{display:block;color:#145943!important;font-size:14px;font-weight:850}
+.company-summary-title small{display:block;color:#687b73!important;font-size:10px;margin-top:4px;overflow-wrap:anywhere}
+.company-summary-title>span{flex-shrink:0;background:#e8f2ed!important;color:#145943!important;border:1px solid #c9dfd0!important;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:800}
+.company-summary-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:13px 0}
+.company-summary-counts>div{background:#f4f7f1!important;border:1px solid #dce8df!important;border-radius:10px;padding:9px 7px;text-align:center}
+.company-summary-counts small{display:block;color:#687b73!important;font-size:10px}
+.company-summary-counts b{display:block;color:#145943!important;font-size:19px;margin-top:3px}
+.company-summary-card>button{width:100%}
+.company-summary-card:nth-child(3n+2){border-top-color:#b88a42!important}
+.company-summary-card:nth-child(3n){border-top-color:#7da58a!important}
+@media(max-width:560px){.company-summary-grid{grid-template-columns:minmax(0,1fr)!important;gap:9px}.company-summary-card{padding:12px!important}.company-summary-counts{gap:5px}.company-summary-counts>div{padding:8px 4px}}
