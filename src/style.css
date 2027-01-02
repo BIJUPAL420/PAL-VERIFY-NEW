@@ -11058,3 +11058,41 @@ td{border-bottom:1px solid #edf1f5!important;color:#30485d!important}
     max-width:560px!important;
   }
 }
+
+
+/* Dashboard case cards: smaller customer names on a single line */
+.company-case-customer,
+.verification-case-card-customer,
+.verifier-case-customer,
+.verifier-case-card .verifier-case-customer,
+.verifier-case-card .verifier-case-customer strong,
+.verifier-case-card .verifier-case-top h3,
+.verifier-case-card .verifier-case-card-top,
+.returned-case-summary-line>strong{
+  font-size:11px!important;
+  line-height:1.25!important;
+  letter-spacing:-.2px!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+.company-case-card,
+.verification-case-card,
+.verifier-case-card,
+.returned-case-card{
+  min-width:0!important;
+}
+@media(max-width:650px){
+  .company-case-customer,
+  .verification-case-card-customer,
+  .verifier-case-customer,
+  .verifier-case-card .verifier-case-customer,
+  .verifier-case-card .verifier-case-customer strong,
+  .verifier-case-card .verifier-case-top h3,
+  .returned-case-summary-line>strong{
+    font-size:10px!important;
+    letter-spacing:-.25px!important;
+  }
+}
