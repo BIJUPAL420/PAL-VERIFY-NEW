@@ -148,8 +148,7 @@ function getVerificationFields(type){
  const common=type==='Tele Verification'?[
   ['call_number_dialled','Which phone number did you call?']
  ]:[
-  ['visit_address','Which exact location / address did you visit?'],
-  ['visit_date_time','What was the date and approximate time of the field visit?']
+  ['visit_address','Which exact location / address did you visit?']
  ];
  const fields={
   'SLI / Group Verification':[
