@@ -143,20 +143,13 @@ function getCaseAddFields(type){
  return [...common,...(specific[type]||[])];
 }
 function getVerificationFields(type){
+ // Keep only the visit/call context common to a case. The actual verification
+ // questions below are specific to each selected verification type.
  const common=type==='Tele Verification'?[
-  ['call_number_dialled','Which phone number did you call?'],
-  ['person_met','Whom did you speak with? Enter full name.'],
-  ['cooperation','Did the person cooperate during the call?'],
-  ['verification_result','What is your final result for this verification type?']
+  ['call_number_dialled','Which phone number did you call?']
  ]:[
   ['visit_address','Which exact location / address did you visit?'],
-  ['visit_date_time','What was the date and approximate time of the field visit?'],
-  ['person_met','Whom did you meet at the location? Enter the full name.'],
-  ['person_designation','What was the designation / role of the person met?'],
-  ['person_relationship','What is the person’s relationship with the applicant / customer?'],
-  ['cooperation','Did the person / group cooperate with the verification?'],
-  ['verification_evidence','What records, documents or physical evidence did you check? (Do not enter full sensitive ID or account numbers.)'],
-  ['verification_result','What is your final result for this verification type?']
+  ['visit_date_time','What was the date and approximate time of the field visit?']
  ];
  const fields={
   'SLI / Group Verification':[
