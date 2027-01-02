@@ -10111,3 +10111,77 @@ tbody tr:hover{background:#f0f5ff}
     font-size:11px!important;
   }
 }
+
+
+/* Mobile Verification Details — restore the original individual card layout */
+@media(max-width:650px){
+  .supervisor-review-fullscreen{
+    width:100vw!important;max-width:100vw!important;height:98dvh!important;
+    max-height:98dvh!important;border-radius:0!important;
+    background:#f3f6f9!important;
+  }
+  .supervisor-review-fullscreen>.case-details-heading{
+    padding:12px 14px!important;
+  }
+  .supervisor-review-fullscreen>.case-details-heading+*{
+    height:calc(98dvh - 105px)!important;max-height:calc(98dvh - 105px)!important;
+    overflow-y:auto!important;padding:12px 10px 28px!important;
+    background:#f3f6f9!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet{
+    max-width:none!important;margin:0!important;padding:0!important;
+    overflow:visible!important;background:transparent!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet>.case-details-plain-list,
+  .supervisor-review-fullscreen .verification-report-sheet>.supervisor-case-type-sections,
+  .supervisor-review-fullscreen .verification-report-sheet>.supervisor-verifier-review-area{
+    display:block!important;margin:0 0 12px!important;padding:14px!important;
+    background:#fff!important;border:1px solid #e0e7ee!important;
+    border-radius:11px!important;box-shadow:0 2px 7px rgba(30,50,70,.055)!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet>.case-details-plain-list+
+  .supervisor-case-type-sections,
+  .supervisor-review-fullscreen .verification-report-sheet>.supervisor-verifier-review-area{
+    border-top:1px solid #e0e7ee!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-identity-card{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-identity-card p,
+  .supervisor-review-fullscreen .verification-report-sheet .case-details-plain-list>p{
+    display:block!important;margin:0!important;padding:10px!important;
+    border:1px solid #e9eef3!important;border-radius:8px!important;
+    background:#f7f9fb!important;font-size:12px!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-type-detail-card,
+  .supervisor-review-fullscreen .verification-report-sheet .supervisor-type-review{
+    margin:0 0 10px!important;padding:12px!important;
+    background:#fbfcfd!important;border:1px solid #e4eaf0!important;
+    border-radius:9px!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-requested-fields>div:not(.case-extra-details),
+  .supervisor-review-fullscreen .verification-report-sheet .case-extra-detail-item,
+  .supervisor-review-fullscreen .verification-report-sheet .supervisor-review-field-list>p{
+    display:block!important;margin:0!important;padding:8px 2px!important;
+    border:0!important;border-bottom:1px solid #edf1f5!important;
+    background:transparent!important;font-size:12px!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-requested-fields>div>label,
+  .supervisor-review-fullscreen .verification-report-sheet .case-extra-detail-item label,
+  .supervisor-review-fullscreen .verification-report-sheet .supervisor-review-field-list>p strong{
+    display:block!important;margin:0 0 3px!important;padding:0!important;
+    color:#738294!important;font-size:10px!important;font-weight:700!important;
+    background:transparent!important;border:0!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-requested-fields>div>p,
+  .supervisor-review-fullscreen .verification-report-sheet .case-extra-detail-item p{
+    display:block!important;margin:0!important;padding:0!important;
+    color:#263b4d!important;font-size:12px!important;line-height:1.55!important;
+    background:transparent!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .supervisor-review-controls{
+    padding:12px!important;border-radius:9px!important;
+  }
+}
