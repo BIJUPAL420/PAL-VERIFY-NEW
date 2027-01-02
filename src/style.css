@@ -13637,3 +13637,51 @@ header>.mobile-menu,header>.role-chip,header>.notification-wrap{position:relativ
  header>.page-title h1{font-size:18px!important;letter-spacing:-.2px!important}
  header>.page-title .muted{font-size:10px!important}
 }
+
+
+/* Main app header now matches the Verification Details / View Form header. */
+#root .main>header{
+  position:relative!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;min-height:68px!important;
+  padding:13px 17px!important;margin:0 0 20px!important;
+  background:linear-gradient(110deg,#102a43 0%,#174d70 65%,#176b72 100%)!important;
+  border:1px solid #c49a52!important;border-bottom:3px solid #c49a52!important;
+  border-radius:11px!important;box-shadow:0 5px 16px rgba(16,42,67,.16)!important;
+  color:#fff!important;
+}
+#root .main>header>.page-title{
+  position:absolute!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;width:min(60%,700px)!important;
+  min-width:0!important;display:flex!important;justify-content:center!important;
+  text-align:center!important;pointer-events:none!important;
+}
+#root .main>header>.page-title>div{width:100%!important;min-width:0!important;text-align:center!important}
+#root .main>header .page-title h1,#root .main>header h1{
+  margin:0 0 4px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:22px!important;font-weight:850!important;line-height:1.3!important;
+  letter-spacing:.05px!important;text-shadow:0 1px 2px rgba(0,0,0,.2)!important;
+}
+#root .main>header .page-title .muted,#root .main>header>.muted{
+  margin:0!important;color:#e5eef4!important;-webkit-text-fill-color:#e5eef4!important;
+  font-size:11px!important;font-weight:650!important;
+}
+#root .main>header>.mobile-menu,#root .main>header>.notification-wrap,
+#root .main>header>.role-chip{position:relative!important;z-index:2!important;flex:0 0 auto!important}
+#root .main>header .mobile-menu,#root .main>header .notification-button{
+  color:#fff!important;background:#244d68!important;border:1px solid #66879a!important;
+  border-radius:8px!important;
+}
+#root .main>header .role-chip{background:#f5e8c9!important;color:#17384d!important;border:1px solid #c49a52!important}
+@media(max-width:900px){
+ #root .main>header{display:grid!important;grid-template-columns:40px minmax(0,1fr) 40px!important;gap:8px!important;padding:12px 10px!important;min-height:64px!important}
+ #root .main>header>.mobile-menu{grid-column:1!important;grid-row:1!important;margin:0!important}
+ #root .main>header>.page-title{position:static!important;grid-column:2!important;grid-row:1!important;transform:none!important;width:100%!important;max-width:100%!important;pointer-events:auto!important}
+ #root .main>header>.notification-wrap{grid-column:3!important;grid-row:1!important}
+ #root .main>header>.role-chip{display:none!important}
+ #root .main>header .page-title h1,#root .main>header h1{font-size:19px!important}
+}
+@media(max-width:420px){
+ #root .main>header{grid-template-columns:34px minmax(0,1fr) 36px!important;padding:10px 8px!important}
+ #root .main>header .page-title h1,#root .main>header h1{font-size:17px!important}
+ #root .main>header .page-title .muted{font-size:10px!important}
+}
