@@ -13470,3 +13470,25 @@ html body .overlay.verifier-fill-overlay .modal-actions .secondary{
     background:#f5f8fb!important;
   }
 }
+
+
+/* FINAL OVERRIDE — the exact Verification Details header element. */
+html body div.overlay.verifier-fill-overlay form.modal.verifier-fill-form > div.panel-head.case-details-heading.verifier-fill-form-heading{
+  display:flex!important;
+  background-color:#102a43!important;
+  background-image:linear-gradient(110deg,#102a43 0%,#174d70 65%,#176b72 100%)!important;
+  border:1px solid #c49a52!important;
+  border-bottom:3px solid #c49a52!important;
+  color:#ffffff!important;
+  opacity:1!important;
+}
+html body div.overlay.verifier-fill-overlay form.modal.verifier-fill-form > div.panel-head.case-details-heading.verifier-fill-form-heading h2,
+html body div.overlay.verifier-fill-overlay form.modal.verifier-fill-form > div.panel-head.case-details-heading.verifier-fill-form-heading p,
+html body div.overlay.verifier-fill-overlay form.modal.verifier-fill-form > div.panel-head.case-details-heading.verifier-fill-form-heading .case-details-eyebrow{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  opacity:1!important;
+}
+html body div.overlay.verifier-fill-overlay form.modal.verifier-fill-form{
+  background:#f5f8fb!important;
+}
