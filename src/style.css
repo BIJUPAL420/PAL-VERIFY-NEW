@@ -13685,3 +13685,78 @@ header>.mobile-menu,header>.role-chip,header>.notification-wrap{position:relativ
  #root .main>header .page-title h1,#root .main>header h1{font-size:17px!important}
  #root .main>header .page-title .muted{font-size:10px!important}
 }
+
+
+/* Verifier question-and-answer form: match the clean Verification Details
+   view used by Admin, Company and Supervisor. */
+html body .overlay.verifier-fill-overlay{
+  background:rgba(8,25,42,.68)!important;
+}
+html body .overlay.verifier-fill-overlay>form.modal.pal-verifier-form-v2{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbfd 100%)!important;
+  color:#17364b!important;border:1px solid #dce7ef!important;
+  border-radius:16px!important;box-shadow:0 20px 60px rgba(12,35,55,.22)!important;
+}
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2>.pal-verifier-header-v2{
+  background:linear-gradient(110deg,#102a43 0%,#174d70 65%,#176b72 100%)!important;
+  border:1px solid #c49a52!important;border-bottom:3px solid #c49a52!important;
+  border-radius:12px!important;box-shadow:0 5px 16px rgba(16,42,67,.14)!important;
+  color:#fff!important;
+}
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .case-identity-card{
+  background:#f2f7f8!important;border:1px solid #dce8ed!important;
+  border-left:3px solid #16877d!important;border-radius:10px!important;
+  color:#17364b!important;
+}
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .case-identity-card p,
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .case-identity-card strong{
+  color:#294b60!important;-webkit-text-fill-color:#294b60!important;
+}
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .verifier-report-section,
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .document-verification-card{
+  background:#fff!important;border:1px solid #dce7ef!important;
+  border-top:3px solid #16877d!important;border-radius:12px!important;
+  box-shadow:0 4px 13px rgba(23,54,75,.055)!important;
+  color:#17364b!important;
+}
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .verifier-report-section h2,
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .verifier-report-section h3,
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .document-verification-card h3{
+  color:#173b55!important;-webkit-text-fill-color:#173b55!important;font-weight:850!important;
+}
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 label{
+  color:#526b7c!important;-webkit-text-fill-color:#526b7c!important;font-weight:800!important;
+}
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .case-requested-fields{
+  background:#f7fafc!important;border:1px solid #e1eaf0!important;border-radius:10px!important;
+}
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 input:not([type=file]),
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 select,
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 textarea{
+  background:#fff!important;color:#19364b!important;border:1px solid #cbd8e1!important;
+  border-radius:8px!important;
+}
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .verifier-section-save-row,
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .modal-actions{
+  background:transparent!important;border-color:#e1eaf0!important;
+}
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .verifier-section-save-button,
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .modal-actions .primary{
+  background:linear-gradient(110deg,#137d70,#159b98)!important;color:#fff!important;
+  border:1px solid #137d70!important;border-radius:9px!important;
+}
+html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .modal-actions .secondary{
+  background:#eef3f6!important;color:#294b60!important;border:1px solid #d4e0e8!important;
+}
+@media(max-width:650px){
+ html body .overlay.verifier-fill-overlay>form.modal.pal-verifier-form-v2{
+  background:#f8fbfd!important;border-radius:0!important;
+ }
+ html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2>.pal-verifier-header-v2{
+  border-radius:0 0 12px 12px!important;
+ }
+ html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .verifier-report-section,
+ html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .document-verification-card{
+  border-radius:10px!important;margin-bottom:12px!important;
+ }
+}
