@@ -8969,3 +8969,42 @@ tbody tr:hover{background:#f0f5ff}
     border-radius:10px!important;
   }
 }
+
+
+/* Case Cards — larger, clearer professional card design */
+.company-case-card,.verification-case-card,.verifier-case-card,.dashboard-case-row{
+  padding:17px!important;
+  min-height:112px!important;
+  border-radius:14px!important;
+  border:1px solid #d9e2ec!important;
+  box-shadow:0 4px 14px rgba(15,23,42,.06)!important;
+}
+.company-case-card-head,.verification-case-card-head,.verifier-case-card-top{
+  padding-bottom:12px!important;
+  margin-bottom:10px!important;
+}
+.company-case-card-head>b,.verification-case-card-head>b,.verifier-case-card-top>b,
+.dashboard-case-copy>b{font-size:14px!important}
+.company-case-customer,.verification-case-card-customer,.verifier-case-customer,
+.dashboard-case-copy>strong{font-size:16px!important;line-height:1.45!important}
+.company-case-card-meta,.verification-case-card-meta,.verifier-case-meta{
+  font-size:13px!important;line-height:1.65!important
+}
+.company-case-card-actions button,.verification-case-card-actions button,
+.verifier-case-card-actions button,.table-actions button{
+  min-height:40px!important;padding:9px 14px!important;font-size:13px!important
+}
+.dashboard-case-row{gap:14px!important;padding:16px!important}
+.dashboard-case-icon{width:44px!important;height:44px!important;border-radius:11px!important}
+.dashboard-case-copy small{font-size:12px!important}
+@media(max-width:600px){
+ .company-case-card,.verification-case-card,.verifier-case-card,.dashboard-case-row{
+   padding:14px!important;min-height:104px!important;border-radius:12px!important
+ }
+ .company-case-card-head>b,.verification-case-card-head>b,.verifier-case-card-top>b,
+ .dashboard-case-copy>b{font-size:13px!important}
+ .company-case-customer,.verification-case-card-customer,.verifier-case-customer,
+ .dashboard-case-copy>strong{font-size:15px!important}
+ .company-case-card-meta,.verification-case-card-meta,.verifier-case-meta{font-size:12px!important}
+ .dashboard-case-row{gap:10px!important;padding:13px!important}
+}
