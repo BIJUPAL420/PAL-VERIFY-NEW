@@ -12742,3 +12742,23 @@ html,body,#root{width:100%;min-width:0;overflow-x:hidden}
     padding:8px 9px!important;font-size:13px!important;
   }
 }
+
+
+/* Keep the All Group Members Details panel full width on mobile and desktop. */
+.supervisor-review-fullscreen .case-requested-fields>.full:has(> .case-details-plain-list){
+  grid-column:1 / -1!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  justify-self:stretch!important;box-sizing:border-box!important;
+}
+.supervisor-review-fullscreen .case-requested-fields>.full>.case-details-plain-list{
+  display:block!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;box-sizing:border-box!important;
+  padding:12px!important;margin:0!important;
+  border:1px solid #d5dee6!important;border-radius:7px!important;
+  background:#fff!important;
+}
+.supervisor-review-fullscreen .case-requested-fields>.full>.case-details-plain-list>h3{
+  display:block!important;width:100%!important;
+  margin:0 0 10px!important;padding:9px 11px!important;
+  box-sizing:border-box!important;
+}
