@@ -12495,3 +12495,10 @@ body .attendance-dashboard .attendance-action-card small{
   .salary-workspace .salary-hero-mark{width:50px!important;height:50px!important;flex-basis:50px!important}
   .salary-workspace .salary-hero-mark svg{width:28px!important;height:28px!important}
 }
+
+
+/* Submitted report header: clear white text on navy header */
+.submitted-report-card-head{background:#102a43!important;color:#fff!important;padding:10px 12px!important;border-radius:9px!important}
+.submitted-report-card-head b,.submitted-report-card-head strong,.submitted-report-card-head small,.submitted-report-card-head span:not(.status){color:#fff!important;-webkit-text-fill-color:#fff!important}
+.submitted-report-card-meta{background:#f1f6f9!important;padding:8px 10px!important;border-radius:8px!important;color:#29465c!important}
+.submitted-report-card-meta span,.submitted-report-card-meta b{color:#29465c!important;-webkit-text-fill-color:#29465c!important}
