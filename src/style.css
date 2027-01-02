@@ -12797,3 +12797,50 @@ html,body,#root{width:100%;min-width:0;overflow-x:hidden}
     font-size:13px!important;line-height:1.5!important;
   }
 }
+
+
+/* Force SLI group member information into one full-width vertical column. */
+.supervisor-review-fullscreen .supervisor-case-type-sections .case-type-detail-card .case-requested-fields>.group-members-full-width{
+  display:block!important;
+  grid-column:1 / -1!important;
+  grid-row:auto!important;
+  float:none!important;
+  position:relative!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  justify-self:stretch!important;
+  box-sizing:border-box!important;
+}
+.supervisor-review-fullscreen .supervisor-case-type-sections .group-members-full-width>.group-members-details{
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+}
+.supervisor-review-fullscreen .supervisor-case-type-sections .group-members-details>div{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+}
+.supervisor-review-fullscreen .supervisor-case-type-sections .group-members-details>div>p{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:650px){
+ .supervisor-review-fullscreen .supervisor-case-type-sections .group-members-full-width,
+ .supervisor-review-fullscreen .supervisor-case-type-sections .group-members-full-width>.group-members-details{
+   width:100%!important;max-width:100%!important;min-width:0!important;
+ }
+ .supervisor-review-fullscreen .supervisor-case-type-sections .group-members-details>div>p{
+   font-size:13px!important;line-height:1.5!important;
+ }
+}
