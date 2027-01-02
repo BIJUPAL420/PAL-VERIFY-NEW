@@ -13376,3 +13376,38 @@ html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading
   }
   html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading h2{font-size:21px!important}
 }
+
+
+/* Verifier form heading matches the other PAL VERIFY detail-view headers. */
+html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading{
+  display:flex!important;align-items:center!important;
+  min-height:58px!important;margin:0 0 16px!important;padding:15px 17px!important;
+  background:linear-gradient(110deg,#102a43 0%,#1b536e 100%)!important;
+  color:#fff!important;border:1px solid #c49a52!important;
+  border-bottom:3px solid #c49a52!important;border-radius:12px!important;
+  box-shadow:none!important;
+}
+html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading .case-details-eyebrow{
+  display:block!important;margin:0 0 5px!important;padding:0!important;
+  background:transparent!important;border-radius:0!important;
+  color:#f0d9aa!important;-webkit-text-fill-color:#f0d9aa!important;
+  font-size:9px!important;font-weight:800!important;letter-spacing:1.1px!important;
+}
+html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading h2{
+  margin:0!important;padding:0!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important;font-size:22px!important;
+  font-weight:850!important;line-height:1.35!important;letter-spacing:.1px!important;
+  text-shadow:0 1px 2px #071b2d55!important;
+}
+html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading p,
+html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading p.muted{
+  margin:5px 0 0!important;color:#f4f7fa!important;
+  -webkit-text-fill-color:#f4f7fa!important;font-size:12px!important;
+  font-weight:650!important;opacity:1!important;
+}
+@media(max-width:650px){
+  html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading{
+    margin:0 0 12px!important;padding:12px 13px!important;border-radius:10px!important;
+  }
+  html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading h2{font-size:19px!important}
+}
