@@ -11155,3 +11155,67 @@ td{border-bottom:1px solid #edf1f5!important;color:#30485d!important}
   .verifier-case-card-actions button,
   .verifier-case-card-actions a{min-height:27px!important;padding:4px 7px!important;font-size:9px!important}
 }
+
+
+/* Mobile full-screen fit: dashboard panels and cards meet screen edges */
+@media(max-width:650px){
+  .main{
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+  }
+  .main>header,
+  .main>section,
+  .main>.stats,
+  .main>.dashboard-stats,
+  .main>.dashboard-stat-grid{
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+  .main .panel{
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    border-left:0!important;
+    border-right:0!important;
+    border-radius:0!important;
+    box-sizing:border-box!important;
+  }
+  .company-case-cards,
+  .verification-case-cards,
+  .verifier-case-list,
+  .verifier-case-grid,
+  .returned-cases-grid{
+    width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    gap:0!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    justify-items:stretch!important;
+  }
+  .company-case-card,
+  .verification-case-card,
+  .verifier-case-list .verifier-case-card,
+  .verifier-case-grid .verifier-case-card,
+  .returned-case-card{
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    justify-self:stretch!important;
+    border-left:0!important;
+    border-right:0!important;
+    border-radius:0!important;
+    box-sizing:border-box!important;
+  }
+  .main .stat,
+  .main .dashboard-stat-card,
+  .main .company-summary-card,
+  .main .company-summary-grid>article{
+    border-radius:0!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+}
