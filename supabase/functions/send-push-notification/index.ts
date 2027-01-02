@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
     if (!caseId || !["case_assigned_supervisor", "case_assigned_verifier", "case_returned", "report_submitted", "final_status"].includes(event)) {
       return Response.json({ error: "Invalid event or case_id" }, { status: 400, headers: cors });
     }
-    const { data: c, error: caseError } = await admin.from("cases").select("id,case_number,customer_name,employee_name,created_by,supervisor_id,verifier_id,status").eq("id", caseId).maybeSingle();
+    const { data: c, error: caseError } = await admin.from("cases").select("id,case_number,customer_name,employee_name,created_by,supervisor_id,verifier_id,status,verification_types,type").eq("id", caseId).maybeSingle();
     if (caseError || !c) return Response.json({ error: "Case not found" }, { status: 404, headers: cors });
 
     let recipientIds: string[] = [];
@@ -85,7 +85,7 @@ Deno.serve(async (req) => {
       recipientIds = [c.supervisor_id]; title = "New Case Assigned"; message = `Case ${c.case_number || ""} has been assigned to you.`;
     } else if (event === "case_assigned_verifier") {
       if (role !== "supervisor" || !c.verifier_id || c.supervisor_id !== caller.id) throw new Error("Not allowed to send this event.");
-      recipientIds = [c.verifier_id]; title = "New Case Assigned"; message = `Case ${c.case_number || ""} has been assigned to you.`;
+      const { data: assignedRows } = await admin.from("case_verification_assignments").select("verification_type").eq("case_id", caseId).eq("verifier_id", c.verifier_id).order("created_at", { ascending: false }).limit(1); const assignedType = assignedRows?.[0]?.verification_type || c.type || "Verification"; recipientIds = [c.verifier_id]; title = "New Verification Assigned"; message = `Case ${c.case_number || "—"} — ${assignedType} has been assigned to you.`;
     } else if (event === "case_returned") {
       if (role !== "verifier" || c.verifier_id !== caller.id || !c.supervisor_id) throw new Error("Not allowed to send this event.");
       recipientIds = [c.supervisor_id]; title = "Case Returned"; message = `Case ${c.case_number || ""} has been returned to you.`;
