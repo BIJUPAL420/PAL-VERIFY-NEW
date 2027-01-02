@@ -12423,3 +12423,25 @@ input[type=checkbox],input[type=radio]{min-height:auto!important;accent-color:#1
   font-size:13px!important;
   font-weight:650!important;
 }
+
+
+/* Attendance: force readable white text on the actual attendance panel */
+body .attendance-dashboard .attendance-action-card{
+  background:#123b63!important;
+  color:#ffffff!important;
+}
+body .attendance-dashboard .attendance-action-card b,
+body .attendance-dashboard .attendance-action-card small{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  opacity:1!important;
+  filter:none!important;
+}
+body .attendance-dashboard .attendance-action-card b{
+  font-size:16px!important;
+  font-weight:800!important;
+}
+body .attendance-dashboard .attendance-action-card small{
+  font-size:13px!important;
+  font-weight:700!important;
+}
