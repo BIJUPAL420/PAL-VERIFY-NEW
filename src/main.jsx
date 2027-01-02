@@ -440,6 +440,7 @@ function App(){
  const [reportSectionRemarks,setReportSectionRemarks]=useState({});
  const [savedReportSectionData,setSavedReportSectionData]=useState({});
  const [selectedTypeVerifierIds,setSelectedTypeVerifierIds]=useState({});
+  const reportDraftRestoredRef=useRef(false);
  const previousCasesRef=useRef(null);
  const previousReturnsRef=useRef(null);
  const previousReportsRef=useRef(null);
@@ -490,6 +491,35 @@ function App(){
  useEffect(()=>{if(!db){setAuthReady(true);return}let active=true;const{data:{subscription}}=db.auth.onAuthStateChange((event,s)=>{if(!active)return;if(event==='PASSWORD_RECOVERY')setRecovery(true);setSession(s);setAuthReady(true)});db.auth.getSession().then(({data,error})=>{if(!active)return;if(error){console.error('PAL VERIFY session restore error:',error);setError('Could not restore your login session. Please reload and sign in again.')}setSession(data?.session||null)}).catch(err=>{if(active){console.error('PAL VERIFY session restore failed:',err);setError('Could not restore your login session. Please reload and sign in again.')}}).finally(()=>{if(active)setAuthReady(true)});return()=>{active=false;subscription.unsubscribe()}},[]);
  useEffect(()=>{setMobile(false)},[session?.user?.id]);
   useEffect(()=>{if(!session?.user?.id)return;try{localStorage.setItem('pal-verify-current-page',page);sessionStorage.setItem('pal-verify-current-page',page)}catch{try{sessionStorage.setItem('pal-verify-current-page',page)}catch{}}},[session?.user?.id,page]);
+  useEffect(()=>{reportDraftRestoredRef.current=false},[session?.user?.id]);
+  useEffect(()=>{
+   if(!session?.user?.id||!profile?.id||loading||reportDraftRestoredRef.current)return;
+   reportDraftRestoredRef.current=true;
+   try{
+    const raw=localStorage.getItem('pal-verify-field-draft:'+session.user.id);
+    if(!raw)return;
+    const draft=JSON.parse(raw);
+    if(!draft?.case_id)return;
+    const found=cases.find(row=>row.id===draft.case_id);
+    if(!found)return;
+    const allowedTypes=(found.assigned_verification_types?.length?found.assigned_verification_types:(found.verification_types?.length?found.verification_types:[found.type])).filter(Boolean);
+    setSelectedReportCase({...found,verification_types:allowedTypes,assigned_verification_types:allowedTypes});
+    setReportFields(draft.reportFields||{});
+    setReportRemarks(draft.reportRemarks||'');
+    setSavedReportSections(draft.savedReportSections||{});
+    setReportSectionRemarks(draft.reportSectionRemarks||{});
+    setSavedReportSectionData(draft.savedReportSectionData||{});
+    setFieldReportMessage('Your unfinished verification form has been restored. Please check the photo selection and continue.');
+   }catch(err){console.warn('Could not restore local field report draft:',err)}
+  },[session?.user?.id,profile?.id,cases,loading]);
+  useEffect(()=>{
+   if(!session?.user?.id||!reportDraftRestoredRef.current)return;
+   const key='pal-verify-field-draft:'+session.user.id;
+   if(!selectedReportCase){try{localStorage.removeItem(key)}catch{};return}
+   try{
+    localStorage.setItem(key,JSON.stringify({case_id:selectedReportCase.id,reportFields,reportRemarks,savedReportSections,reportSectionRemarks,savedReportSectionData,updated_at:Date.now()}));
+   }catch(err){console.warn('Field report draft could not be stored on this device:',err)}
+  },[session?.user?.id,selectedReportCase,reportFields,reportRemarks,savedReportSections,reportSectionRemarks,savedReportSectionData]);
  useEffect(()=>{
   if(!session?.user?.id||String(profile?.role||'').toLowerCase()!=='verifier'||!db)return;
   let active=true,busy=false;
