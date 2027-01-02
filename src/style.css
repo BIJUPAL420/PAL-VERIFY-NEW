@@ -10857,3 +10857,31 @@ td{border-bottom:1px solid #edf1f5!important;color:#30485d!important}
   .case-details-overlay .case-extra-details-grid{grid-template-columns:minmax(0,1fr)!important}
   .case-details-overlay .case-view-bottom-actions{padding:10px 16px!important}
 }
+
+
+/* Verification Details compact header */
+.case-details-overlay .case-details-heading{
+  padding:12px 20px!important;
+  min-height:0!important;
+}
+.case-details-overlay .case-details-heading h2{
+  font-size:17px!important;
+  line-height:1.25!important;
+}
+.case-details-overlay .case-details-heading h2:before{
+  margin-bottom:4px!important;
+  font-size:8px!important;
+  letter-spacing:1.1px!important;
+}
+@media(max-width:650px){
+  .case-details-overlay .case-details-heading{
+    padding:10px 14px!important;
+  }
+  .case-details-overlay .case-details-heading h2{
+    font-size:16px!important;
+  }
+  .case-details-overlay .case-details-heading h2:before{
+    margin-bottom:3px!important;
+    font-size:8px!important;
+  }
+}
