@@ -9828,3 +9828,144 @@ tbody tr:hover{background:#f0f5ff}
   .supervisor-review-fullscreen .case-type-detail-card,
   .supervisor-review-fullscreen .supervisor-type-review{padding:11px!important}
 }
+
+
+/* Verification Details — one single card with spreadsheet-like mobile rows */
+.supervisor-review-fullscreen>.case-details-heading+*{
+  background:#f0f3f6!important;padding:16px!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet{
+  width:100%!important;max-width:920px!important;margin:0 auto!important;
+  padding:0!important;background:#fff!important;
+  border:1px solid #cbd5df!important;border-radius:8px!important;
+  box-shadow:0 2px 10px rgba(25,45,65,.07)!important;
+  overflow:hidden!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet>.case-details-plain-list,
+.supervisor-review-fullscreen .verification-report-sheet>.supervisor-case-type-sections,
+.supervisor-review-fullscreen .verification-report-sheet>.supervisor-verifier-review-area{
+  width:100%!important;max-width:none!important;margin:0!important;
+  padding:16px 18px!important;background:#fff!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet>.case-details-plain-list{
+  border-bottom:1px solid #dce3e9!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-type-detail-card,
+.supervisor-review-fullscreen .verification-report-sheet .supervisor-type-review{
+  margin:0 0 14px!important;padding:12px!important;
+  background:#fff!important;border:1px solid #d5dee6!important;
+  border-radius:5px!important;box-shadow:none!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-type-detail-heading{
+  margin:0 0 9px!important;padding:8px 10px!important;
+  background:#edf2f6!important;border:0!important;border-left:3px solid #58758d!important;
+  border-radius:2px!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-type-detail-heading h3{
+  color:#29465d!important;font-size:14px!important;font-weight:750!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-identity-card{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:0!important;border:1px solid #d9e1e8!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-identity-card p,
+.supervisor-review-fullscreen .verification-report-sheet .case-details-plain-list>p{
+  display:block!important;margin:0!important;padding:9px 10px!important;
+  border:1px solid #e0e6eb!important;border-top:0!important;border-left:0!important;
+  border-radius:0!important;background:#fff!important;color:#34495a!important;
+  font-size:12px!important;line-height:1.5!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-identity-card p strong,
+.supervisor-review-fullscreen .verification-report-sheet .case-details-plain-list>p strong{
+  color:#405a70!important;font-weight:700!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-requested-fields{
+  display:block!important;padding:0!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-requested-fields>div:not(.case-extra-details){
+  display:grid!important;grid-template-columns:minmax(145px,34%) minmax(0,1fr)!important;
+  gap:0!important;margin:0!important;padding:0!important;
+  border:0!important;border-bottom:1px solid #e0e6eb!important;
+  background:#fff!important;border-radius:0!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-requested-fields>div>label{
+  display:block!important;margin:0!important;padding:9px 10px!important;
+  background:#f3f6f8!important;border-right:1px solid #e0e6eb!important;
+  color:#40586c!important;font-size:11px!important;font-weight:700!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-requested-fields>div>p{
+  display:block!important;margin:0!important;padding:9px 10px!important;
+  color:#2e4050!important;font-size:12px!important;line-height:1.5!important;
+  overflow-wrap:anywhere!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-extra-details{
+  margin:0!important;padding:0!important;border:0!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-extra-details-heading{
+  padding:9px 10px!important;margin:0!important;background:#eaf0f4!important;
+  color:#34536b!important;border:0!important;font-size:11px!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-extra-detail-item{
+  display:grid!important;grid-template-columns:minmax(145px,34%) minmax(0,1fr)!important;
+  margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid #e0e6eb!important;
+  background:#fff!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-extra-detail-item label{
+  display:block!important;margin:0!important;padding:9px 10px!important;
+  background:#f3f6f8!important;border-right:1px solid #e0e6eb!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-extra-detail-item p{
+  display:block!important;margin:0!important;padding:9px 10px!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .supervisor-review-field-list>p{
+  display:grid!important;grid-template-columns:minmax(160px,36%) minmax(0,1fr)!important;
+  gap:0!important;margin:0!important;padding:8px 10px!important;
+  border-bottom:1px solid #e0e6eb!important;background:#fff!important;
+  color:#34495a!important;font-size:12px!important;line-height:1.5!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .supervisor-review-field-list>p strong{
+  margin:0!important;padding:0 8px 0 0!important;background:transparent!important;
+  border:0!important;color:#40586c!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .supervisor-review-controls{
+  padding:12px!important;margin-top:12px!important;
+  border:1px solid #dce3e9!important;border-radius:5px!important;
+  background:#f8fafb!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-details-plain-list h3{
+  padding-bottom:8px!important;margin-bottom:10px!important;
+  color:#29465d!important;font-size:15px!important;
+}
+@media(max-width:650px){
+  .supervisor-review-fullscreen>.case-details-heading+*{padding:9px!important}
+  .supervisor-review-fullscreen .verification-report-sheet{
+    border-radius:6px!important;border-color:#cbd5df!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet>.case-details-plain-list,
+  .supervisor-review-fullscreen .verification-report-sheet>.supervisor-case-type-sections,
+  .supervisor-review-fullscreen .verification-report-sheet>.supervisor-verifier-review-area{
+    padding:10px!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-identity-card{
+    grid-template-columns:1fr!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-identity-card p,
+  .supervisor-review-fullscreen .verification-report-sheet .case-details-plain-list>p{
+    padding:8px!important;font-size:11px!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-requested-fields>div:not(.case-extra-details),
+  .supervisor-review-fullscreen .verification-report-sheet .case-extra-detail-item,
+  .supervisor-review-fullscreen .verification-report-sheet .supervisor-review-field-list>p{
+    grid-template-columns:40% minmax(0,1fr)!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-requested-fields>div>label,
+  .supervisor-review-fullscreen .verification-report-sheet .case-extra-detail-item label{
+    padding:8px 6px!important;font-size:10px!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-requested-fields>div>p,
+  .supervisor-review-fullscreen .verification-report-sheet .case-extra-detail-item p,
+  .supervisor-review-fullscreen .verification-report-sheet .supervisor-review-field-list>p{
+    padding:8px 7px!important;font-size:11px!important;
+  }
+}
