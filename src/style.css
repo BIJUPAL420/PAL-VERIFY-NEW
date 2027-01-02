@@ -9199,3 +9199,69 @@ tbody tr:hover{background:#f0f5ff}
  .case-details-modal .case-requested-fields p{font-size:14px!important}
  .case-details-modal>.case-view-bottom-actions{padding:10px 13px!important}
 }
+
+
+/* CASE VIEW — spreadsheet / Excel-style rows and columns */
+.case-details-modal>.case-excel-content{
+ display:block!important;
+ overflow:auto!important;
+ padding:18px 22px!important;
+ background:#f4f7fa!important;
+}
+.case-excel-table{
+ width:100%!important;
+ border-collapse:collapse!important;
+ table-layout:fixed!important;
+ margin:0 0 16px!important;
+ background:#fff!important;
+ border:1px solid #cbd5e1!important;
+ font-size:14px!important;
+}
+.case-excel-table th,.case-excel-table td{
+ border:1px solid #d5dee8!important;
+ padding:11px 13px!important;
+ text-align:left!important;
+ vertical-align:top!important;
+ line-height:1.5!important;
+ overflow-wrap:anywhere!important;
+}
+.case-excel-table th{
+ width:30%!important;
+ color:#34495e!important;
+ background:#f1f5f9!important;
+ font-weight:700!important;
+}
+.case-excel-table td{
+ color:#172b40!important;
+ background:#fff!important;
+ font-weight:500!important;
+ white-space:pre-wrap!important;
+}
+.case-excel-table .case-excel-section th{
+ width:auto!important;
+ padding:12px 14px!important;
+ color:#fff!important;
+ background:#294b6b!important;
+ font-size:13px!important;
+ letter-spacing:.55px!important;
+}
+.case-excel-table .case-excel-subsection th{
+ color:#294b6b!important;
+ background:#e8eff6!important;
+ font-size:12px!important;
+}
+.case-excel-section-wrap{margin:0 0 18px!important}
+.case-excel-photos{
+ display:flex!important;flex-direction:column!important;gap:9px!important;
+ margin:0 0 18px!important;padding:13px!important;
+ border:1px solid #cbd5e1!important;background:#fff!important;
+}
+.case-excel-photos>strong{color:#294b6b!important;font-size:13px!important}
+.case-excel-photos>span{color:#718096!important;font-size:13px!important}
+@media(max-width:600px){
+ .case-details-modal>.case-excel-content{padding:10px!important}
+ .case-excel-table{font-size:12px!important}
+ .case-excel-table th,.case-excel-table td{padding:9px 8px!important}
+ .case-excel-table th{width:36%!important}
+ .case-excel-table .case-excel-section th{font-size:11px!important}
+}
