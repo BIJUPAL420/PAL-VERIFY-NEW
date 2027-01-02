@@ -12762,3 +12762,38 @@ html,body,#root{width:100%;min-width:0;overflow-x:hidden}
   margin:0 0 10px!important;padding:9px 11px!important;
   box-sizing:border-box!important;
 }
+
+
+/* SLI / Group member details: use the full report width on narrow phones. */
+.supervisor-review-fullscreen .verification-report-sheet .full:has(.case-details-plain-list > h3){
+  grid-column:1 / -1!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  justify-self:stretch!important;align-self:stretch!important;
+  box-sizing:border-box!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-details-plain-list:has(> h3){
+  display:flex!important;flex-direction:column!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  box-sizing:border-box!important;align-self:stretch!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-details-plain-list:has(> h3) > div{
+  display:block!important;width:100%!important;max-width:none!important;
+  min-width:0!important;box-sizing:border-box!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-details-plain-list:has(> h3) > div > p{
+  display:block!important;width:100%!important;max-width:none!important;
+  min-width:0!important;white-space:normal!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;
+}
+@media(max-width:650px){
+  .supervisor-review-fullscreen .verification-report-sheet .full:has(.case-details-plain-list > h3),
+  .supervisor-review-fullscreen .verification-report-sheet .case-details-plain-list:has(> h3){
+    width:100%!important;max-width:100%!important;min-width:0!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-details-plain-list:has(> h3) > div{
+    padding:10px 0!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-details-plain-list:has(> h3) > div > p{
+    font-size:13px!important;line-height:1.5!important;
+  }
+}
