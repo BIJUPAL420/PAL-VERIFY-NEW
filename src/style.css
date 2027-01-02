@@ -10969,3 +10969,16 @@ td{border-bottom:1px solid #edf1f5!important;color:#30485d!important}
     border-radius:0!important;box-shadow:none!important;
   }
 }
+
+
+/* Verification Details heading: show only the page title */
+.case-details-overlay .case-details-heading h2:before{
+  content:none!important;
+  display:none!important;
+}
+.case-details-overlay .case-details-heading{
+  padding:12px 20px!important;
+}
+@media(max-width:650px){
+  .case-details-overlay .case-details-heading{padding:10px 14px!important}
+}
