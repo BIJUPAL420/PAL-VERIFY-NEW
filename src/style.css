@@ -13232,3 +13232,93 @@ html,body,#root{width:100%;min-width:0;overflow-x:hidden}
   .verifier-fill-form .modal-actions{position:static!important;flex-direction:column-reverse!important}
   .verifier-fill-form .modal-actions button{width:100%!important;justify-content:center!important}
 }
+
+
+/* Strong visual override: verifier workspace uses the PAL VERIFY navy/teal surfaces,
+   not the previous near-white modal. Keep editable controls light for readability. */
+html body .overlay.verifier-fill-overlay{
+  background:linear-gradient(145deg,rgba(5,19,34,.94),rgba(10,54,72,.90))!important;
+}
+html body .overlay.verifier-fill-overlay>.modal.verifier-fill-form{
+  background:linear-gradient(155deg,#102a43 0%,#123b54 54%,#124d55 100%)!important;
+  color:#f4fbff!important;border:1px solid #2a7180!important;
+  box-shadow:0 22px 60px rgba(0,0,0,.38)!important;
+}
+html body .overlay.verifier-fill-overlay .verifier-fill-form-heading{
+  background:linear-gradient(105deg,#071d32 0%,#14516e 58%,#087f80 100%)!important;
+  border-bottom:1px solid #3a8490!important;
+}
+html body .overlay.verifier-fill-overlay .verifier-fill-form-heading h2,
+html body .overlay.verifier-fill-overlay .verifier-fill-form-heading p,
+html body .overlay.verifier-fill-overlay .verifier-fill-form-heading .case-details-eyebrow{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body .overlay.verifier-fill-overlay .case-identity-card,
+html body .overlay.verifier-fill-overlay .verifier-report-section,
+html body .overlay.verifier-fill-overlay .document-verification-card{
+  background:linear-gradient(135deg,#17445c 0%,#1a5964 100%)!important;
+  border:1px solid #367887!important;border-radius:11px!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.14)!important;
+  color:#f3fbff!important;
+}
+html body .overlay.verifier-fill-overlay .case-identity-card p,
+html body .overlay.verifier-fill-overlay .case-identity-card strong,
+html body .overlay.verifier-fill-overlay .verifier-report-section p,
+html body .overlay.verifier-fill-overlay .verifier-report-section strong,
+html body .overlay.verifier-fill-overlay .verifier-report-section h3,
+html body .overlay.verifier-fill-overlay .document-verification-card h3,
+html body .overlay.verifier-fill-overlay .verifier-report-section small,
+html body .overlay.verifier-fill-overlay .verifier-report-section .muted{
+  color:#f3fbff!important;-webkit-text-fill-color:#f3fbff!important;
+}
+html body .overlay.verifier-fill-overlay .case-requested-fields{
+  background:#12364b!important;border:1px solid #367080!important;border-radius:9px!important;
+}
+html body .overlay.verifier-fill-overlay .case-requested-fields label,
+html body .overlay.verifier-fill-overlay .verifier-report-section label{
+  color:#bce9e5!important;-webkit-text-fill-color:#bce9e5!important;
+}
+html body .overlay.verifier-fill-overlay .case-requested-fields p{
+  color:#f3fbff!important;-webkit-text-fill-color:#f3fbff!important;
+}
+html body .overlay.verifier-fill-overlay .verifier-report-section input:not([type=file]),
+html body .overlay.verifier-fill-overlay .verifier-report-section select,
+html body .overlay.verifier-fill-overlay .verifier-report-section textarea,
+html body .overlay.verifier-fill-overlay .document-verification-card input,
+html body .overlay.verifier-fill-overlay .document-verification-card select,
+html body .overlay.verifier-fill-overlay .document-verification-card textarea{
+  color:#132e43!important;background:#f7fbfd!important;
+  border:1px solid #6f9eaa!important;border-radius:8px!important;
+}
+html body .overlay.verifier-fill-overlay .verifier-report-section input::placeholder,
+html body .overlay.verifier-fill-overlay .verifier-report-section textarea::placeholder{
+  color:#60798a!important;opacity:1!important;
+}
+html body .overlay.verifier-fill-overlay .verifier-report-section input[type=file]{
+  color:#effaff!important;background:#12364b!important;border-color:#4a8993!important;
+}
+html body .overlay.verifier-fill-overlay .verifier-section-save-row{
+  border-top:1px solid #367080!important;
+}
+html body .overlay.verifier-fill-overlay .verifier-section-save-button,
+html body .overlay.verifier-fill-overlay .modal-actions .primary{
+  background:linear-gradient(105deg,#087f80,#18a6a0)!important;
+  color:#fff!important;border:1px solid #49b5ad!important;
+}
+html body .overlay.verifier-fill-overlay .modal-actions{
+  background:transparent!important;border-top:1px solid #367080!important;
+}
+html body .overlay.verifier-fill-overlay .modal-actions .secondary{
+  color:#e8f6fb!important;background:#21475b!important;border:1px solid #4a7788!important;
+}
+html body .overlay.verifier-fill-overlay .case-photo-preview{
+  background:#12364b!important;border:1px solid #367887!important;
+}
+html body .overlay.verifier-fill-overlay .case-photo-preview h3{
+  color:#c7f0eb!important;
+}
+@media(max-width:650px){
+  html body .overlay.verifier-fill-overlay>.modal.verifier-fill-form{
+    background:linear-gradient(155deg,#102a43 0%,#123b54 54%,#124d55 100%)!important;
+  }
+}
