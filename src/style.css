@@ -11317,3 +11317,71 @@ td{border-bottom:1px solid #edf1f5!important;color:#30485d!important}
     padding-right:12px!important;
   }
 }
+
+
+/* Final mobile edge-to-edge layout for Verification Details */
+@media(max-width:650px){
+  .overlay.case-details-overlay{
+    position:fixed!important;
+    inset:0!important;
+    width:100vw!important;
+    height:100dvh!important;
+    min-height:100dvh!important;
+    padding:0!important;
+    margin:0!important;
+    display:block!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+  }
+  .overlay.case-details-overlay .case-details-modal{
+    position:absolute!important;
+    inset:0!important;
+    width:100vw!important;
+    min-width:100vw!important;
+    max-width:100vw!important;
+    height:100dvh!important;
+    max-height:100dvh!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    box-sizing:border-box!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+  }
+  .overlay.case-details-overlay .case-details-heading{
+    width:100%!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+  }
+  .overlay.case-details-overlay .case-details-plain-list,
+  .overlay.case-details-overlay .case-identity-card,
+  .overlay.case-details-overlay .case-type-detail-card,
+  .overlay.case-details-overlay .case-requested-fields,
+  .overlay.case-details-overlay .case-extra-details,
+  .overlay.case-details-overlay .case-extra-details-grid,
+  .overlay.case-details-overlay .case-type-photos{
+    width:100%!important;
+    min-width:100%!important;
+    max-width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    box-sizing:border-box!important;
+  }
+  .overlay.case-details-overlay .case-details-plain-list{
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  .overlay.case-details-overlay .case-identity-card,
+  .overlay.case-details-overlay .case-requested-fields,
+  .overlay.case-details-overlay .case-extra-details-grid{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .overlay.case-details-overlay .case-view-bottom-actions{
+    width:100%!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+  }
+}
