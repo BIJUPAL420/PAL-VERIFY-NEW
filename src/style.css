@@ -13091,3 +13091,144 @@ html,body,#root{width:100%;min-width:0;overflow-x:hidden}
   .verifier-fill-form .verifier-fill-form-heading{padding:13px 12px!important;margin-bottom:14px!important}
   .verifier-fill-form .verifier-fill-form-heading h2{font-size:21px!important}
 }
+
+
+/* Verifier field form — unified PAL VERIFY navy/teal professional theme */
+.verifier-fill-overlay{
+  position:fixed!important;inset:0!important;z-index:1300!important;
+  display:block!important;width:100vw!important;height:100dvh!important;
+  max-height:100dvh!important;padding:0!important;overflow-x:hidden!important;
+  overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:contain!important;touch-action:pan-y pinch-zoom!important;
+  background:rgba(9,25,42,.62)!important;
+}
+.verifier-fill-overlay>.verifier-fill-form{
+  display:flex!important;flex-direction:column!important;gap:0!important;
+  width:min(940px,96vw)!important;max-width:940px!important;min-width:0!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  margin:18px auto!important;padding:0 16px 18px!important;overflow:visible!important;
+  box-sizing:border-box!important;background:#f7f9fc!important;
+  border:1px solid #dce5ef!important;border-radius:15px!important;
+  box-shadow:0 18px 48px rgba(8,27,45,.24)!important;color:#20364b!important;
+  touch-action:pan-y pinch-zoom!important;
+}
+.verifier-fill-form>.verifier-fill-form-heading{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  margin:0 -16px 14px!important;padding:16px 19px!important;
+  min-height:0!important;background:linear-gradient(110deg,#102a43 0%,#174d70 62%,#227b83 100%)!important;
+  border:0!important;border-radius:14px 14px 0 0!important;color:#fff!important;
+}
+.verifier-fill-form .verifier-fill-form-heading .case-details-eyebrow{
+  display:block!important;color:#bfece5!important;-webkit-text-fill-color:#bfece5!important;
+  font-size:9px!important;font-weight:850!important;letter-spacing:1.25px!important;
+}
+.verifier-fill-form .verifier-fill-form-heading h2{
+  margin:5px 0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:21px!important;line-height:1.25!important;font-weight:850!important;
+}
+.verifier-fill-form .verifier-fill-form-heading p,
+.verifier-fill-form .verifier-fill-form-heading p.muted{
+  margin:5px 0 0!important;color:#e2edf4!important;-webkit-text-fill-color:#e2edf4!important;
+  font-size:12px!important;font-weight:700!important;opacity:1!important;
+}
+.verifier-fill-form .case-identity-card{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:7px 16px!important;margin:0 0 14px!important;padding:12px 14px!important;
+  background:#fff!important;border:1px solid #dce5ed!important;border-left:3px solid #23818a!important;
+  border-radius:9px!important;box-shadow:none!important;
+}
+.verifier-fill-form .case-identity-card p{
+  min-width:0!important;margin:0!important;color:#344e63!important;
+  font-size:12px!important;line-height:1.55!important;overflow-wrap:anywhere!important;
+}
+.verifier-fill-form .case-identity-card strong{color:#183b55!important;font-weight:800!important}
+.verifier-fill-form .verifier-report-section{
+  min-width:0!important;margin:0 0 13px!important;padding:14px!important;
+  background:#fff!important;border:1px solid #dce5ed!important;border-radius:10px!important;
+  box-shadow:none!important;overflow:visible!important;
+}
+.verifier-fill-form .verifier-report-section h3,
+.verifier-fill-form .document-verification-card h3{
+  color:#173b55!important;font-size:14px!important;font-weight:850!important;
+}
+.verifier-fill-form .case-requested-fields{
+  gap:9px!important;margin:0 0 12px!important;padding:11px!important;
+  background:#f1f6f9!important;border:1px solid #e0e9ef!important;border-radius:8px!important;
+}
+.verifier-fill-form label{
+  display:block!important;margin:0 0 6px!important;color:#29445b!important;
+  font-size:11px!important;font-weight:800!important;letter-spacing:.12px!important;
+}
+.verifier-fill-form .case-requested-fields p{
+  margin:0!important;color:#203b52!important;font-size:12px!important;line-height:1.55!important;
+  overflow-wrap:anywhere!important;
+}
+.verifier-fill-form input:not([type=file]),.verifier-fill-form select,.verifier-fill-form textarea{
+  display:block!important;width:100%!important;min-width:0!important;min-height:40px!important;
+  padding:9px 10px!important;box-sizing:border-box!important;color:#1c3146!important;
+  background:#fbfcfe!important;border:1px solid #d4dee9!important;border-radius:8px!important;
+  font-size:13px!important;line-height:1.4!important;box-shadow:none!important;
+}
+.verifier-fill-form input[type=file]{
+  width:100%!important;max-width:100%!important;padding:9px!important;color:#29445b!important;
+  background:#f7fafc!important;border:1px dashed #aebfce!important;border-radius:8px!important;
+  font-size:12px!important;box-sizing:border-box!important;
+}
+.verifier-fill-form input:focus,.verifier-fill-form select:focus,.verifier-fill-form textarea:focus{
+  outline:none!important;border-color:#23818a!important;
+  box-shadow:0 0 0 3px rgba(35,129,138,.12)!important;
+}
+.verifier-fill-form textarea{min-height:76px!important;resize:vertical!important}
+.verifier-fill-form .gps-camera-button{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  width:100%!important;min-height:42px!important;margin:9px 0!important;padding:10px!important;
+  color:#17666b!important;background:#eaf5f4!important;border:1px solid #c9e3e0!important;
+  border-radius:8px!important;font-size:12px!important;font-weight:800!important;
+}
+.verifier-fill-form .gps-camera-button input{max-width:100%!important}
+.verifier-fill-form .verifier-section-save-row{
+  display:flex!important;justify-content:flex-end!important;margin-top:12px!important;
+  padding-top:11px!important;border-top:1px solid #e7edf2!important;
+}
+.verifier-fill-form .verifier-section-save-button{
+  min-width:105px!important;min-height:39px!important;padding:9px 15px!important;
+  color:#fff!important;background:linear-gradient(105deg,#174d70,#168f91)!important;
+  border-radius:8px!important;font-size:12px!important;font-weight:800!important;
+  box-shadow:0 4px 11px rgba(22,100,112,.18)!important;
+}
+.verifier-fill-form .modal-actions{
+  display:flex!important;justify-content:flex-end!important;flex-wrap:wrap!important;gap:9px!important;
+  margin:14px 0 0!important;padding:13px 0 0!important;
+  border-top:1px solid #dce5ed!important;background:#f7f9fc!important;
+}
+.verifier-fill-form .modal-actions button{
+  min-height:41px!important;padding:10px 16px!important;border-radius:8px!important;
+  font-size:12px!important;font-weight:800!important;
+}
+.verifier-fill-form .modal-actions .primary{
+  color:#fff!important;background:linear-gradient(105deg,#4f46e5,#168f91)!important;
+}
+.verifier-fill-form .modal-actions .secondary{
+  color:#314b61!important;background:#edf2f6!important;border:1px solid #dce5ed!important;
+}
+.verifier-fill-form .case-photo-preview{
+  min-width:0!important;padding:11px!important;background:#fff!important;
+  border:1px solid #e0e8ef!important;border-radius:9px!important;overflow:hidden!important;
+}
+@media(max-width:650px){
+  .verifier-fill-overlay{padding:0!important}
+  .verifier-fill-overlay>.verifier-fill-form{
+    width:100%!important;max-width:none!important;margin:0!important;padding:0 10px max(14px,env(safe-area-inset-bottom))!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;
+  }
+  .verifier-fill-form>.verifier-fill-form-heading{
+    margin:0 -10px 11px!important;padding:14px 13px!important;border-radius:0!important;
+  }
+  .verifier-fill-form .verifier-fill-form-heading h2{font-size:19px!important}
+  .verifier-fill-form .case-identity-card{grid-template-columns:1fr!important;gap:6px!important;padding:10px 11px!important}
+  .verifier-fill-form .verifier-report-section{padding:10px!important;margin-bottom:10px!important}
+  .verifier-fill-form .case-requested-fields{grid-template-columns:minmax(0,1fr)!important;padding:9px!important;gap:8px!important}
+  .verifier-fill-form .case-requested-fields>.full{grid-column:1!important}
+  .verifier-fill-form .modal-actions{position:static!important;flex-direction:column-reverse!important}
+  .verifier-fill-form .modal-actions button{width:100%!important;justify-content:center!important}
+}
