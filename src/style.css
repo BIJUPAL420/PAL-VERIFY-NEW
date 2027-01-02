@@ -12445,3 +12445,35 @@ body .attendance-dashboard .attendance-action-card small{
   font-size:13px!important;
   font-weight:700!important;
 }
+
+
+/* Salary page branding and icon alignment */
+.salary-workspace .salary-hero-mark{
+  width:54px!important;height:54px!important;flex:0 0 54px!important;
+  padding:3px!important;display:grid!important;place-items:center!important;
+  overflow:hidden!important;border-radius:12px!important;
+  background:#ffffff!important;border:1px solid #d7b66d!important;
+}
+.salary-workspace .salary-hero-mark img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;border-radius:8px!important;
+}
+.salary-workspace .salary-heading-icon,
+.salary-workspace .salary-employee-avatar,
+.salary-workspace .salary-slip-icon{
+  display:grid!important;place-items:center!important;
+  background:#f5efe3!important;color:#805f2e!important;
+  border:1px solid #e8d9b9!important;
+}
+.salary-workspace .salary-heading-icon svg,
+.salary-workspace .salary-employee-avatar svg,
+.salary-workspace .salary-slip-icon svg{
+  display:block!important;width:19px!important;height:19px!important;
+  stroke:currentColor!important;stroke-width:2!important;opacity:1!important;
+}
+.salary-workspace .salary-heading-icon{width:42px!important;height:42px!important;border-radius:10px!important}
+.salary-workspace .salary-employee-avatar,.salary-workspace .salary-slip-icon{width:42px!important;height:42px!important;border-radius:10px!important}
+.salary-workspace .salary-slip-icon{flex:0 0 42px!important}
+@media(max-width:650px){
+ .salary-workspace .salary-hero-mark{width:48px!important;height:48px!important;flex-basis:48px!important}
+}
