@@ -12345,3 +12345,31 @@ input[type=checkbox],input[type=radio]{min-height:auto!important;accent-color:#1
 .status,.status *,.role-chip,.role-chip *,.assigned-chip,.assigned-chip * {
   -webkit-text-fill-color:currentColor!important;
 }
+
+
+/* Verification Details title bar: force a dark header with readable white title */
+.case-details-overlay .modal .panel-head.case-details-heading,
+.case-details-overlay .case-details-modal .case-details-heading,
+.case-details-overlay .case-details-heading,
+.case-details-modal .panel-head.case-details-heading,
+.case-details-modal .case-details-heading{
+  background:#123b56!important;
+  background-image:linear-gradient(110deg,#102a43,#1b536e)!important;
+  color:#fff!important;
+  border:1px solid #c49a52!important;
+  border-bottom:3px solid #c49a52!important;
+  border-radius:11px!important;
+  padding:14px 16px!important;
+  min-height:56px!important;
+}
+.case-details-overlay .modal .panel-head.case-details-heading h2,
+.case-details-overlay .case-details-modal .case-details-heading h2,
+.case-details-overlay .case-details-heading h2,
+.case-details-modal .panel-head.case-details-heading h2,
+.case-details-modal .case-details-heading h2{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  visibility:visible!important;
+  opacity:1!important;
+  font-weight:850!important;
+}
