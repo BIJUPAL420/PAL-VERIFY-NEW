@@ -12373,3 +12373,30 @@ input[type=checkbox],input[type=radio]{min-height:auto!important;accent-color:#1
   opacity:1!important;
   font-weight:850!important;
 }
+
+
+/* Attendance check-in card: improve text contrast and readability */
+.attendance-action-card{
+  background:#ffffff!important;
+  border:1px solid #cbd9e5!important;
+  box-shadow:0 3px 12px rgba(24,55,80,.07);
+}
+.attendance-action-card>div:first-child{gap:6px}
+.attendance-action-card b{
+  color:#102f49!important;
+  font-size:15px!important;
+  font-weight:800!important;
+  line-height:1.35;
+}
+.attendance-action-card small{
+  color:#344e63!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  line-height:1.55;
+  opacity:1!important;
+}
+@media(max-width:560px){
+  .attendance-action-card{align-items:flex-start;flex-direction:column;gap:12px;padding:14px}
+  .attendance-action-card b{font-size:15px!important}
+  .attendance-action-card small{font-size:13px!important}
+}
