@@ -12708,3 +12708,37 @@ html,body,#root{width:100%;min-width:0;overflow-x:hidden}
     border-radius:8px!important;
   }
 }
+
+
+/* SLI / Group member details: stack every member field on its own readable line. */
+.supervisor-review-fullscreen .case-requested-fields .case-details-plain-list{
+  display:block!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;overflow:visible!important;
+}
+.supervisor-review-fullscreen .case-requested-fields .case-details-plain-list>div{
+  display:block!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;box-sizing:border-box!important;
+  padding:10px 0!important;margin:0!important;
+  border-bottom:1px solid #dce3e9!important;
+}
+.supervisor-review-fullscreen .case-requested-fields .case-details-plain-list>div>p{
+  display:block!important;width:100%!important;max-width:100%!important;
+  box-sizing:border-box!important;margin:0!important;padding:7px 10px!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+  word-break:normal!important;line-height:1.55!important;
+  font-size:13px!important;color:#263f52!important;
+  border:0!important;border-bottom:1px solid #edf0f3!important;
+  background:#fff!important;
+}
+.supervisor-review-fullscreen .case-requested-fields .case-details-plain-list>div>p:last-child{
+  border-bottom:0!important;
+}
+@media(max-width:650px){
+  .supervisor-review-fullscreen .case-requested-fields .case-details-plain-list,
+  .supervisor-review-fullscreen .case-requested-fields .case-details-plain-list>div{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+  }
+  .supervisor-review-fullscreen .case-requested-fields .case-details-plain-list>div>p{
+    padding:8px 9px!important;font-size:13px!important;
+  }
+}
