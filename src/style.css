@@ -11005,3 +11005,23 @@ td{border-bottom:1px solid #edf1f5!important;color:#30485d!important}
     margin-right:auto!important;
   }
 }
+
+
+/* Verification Details — slimmer title header */
+.case-details-overlay .case-details-heading{
+  padding:7px 16px!important;
+  min-height:0!important;
+}
+.case-details-overlay .case-details-heading h2{
+  font-size:14px!important;
+  line-height:1.2!important;
+  font-weight:700!important;
+}
+@media(max-width:650px){
+  .case-details-overlay .case-details-heading{
+    padding:6px 12px!important;
+  }
+  .case-details-overlay .case-details-heading h2{
+    font-size:13px!important;
+  }
+}
