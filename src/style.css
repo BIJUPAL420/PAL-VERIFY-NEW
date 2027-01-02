@@ -13411,3 +13411,62 @@ html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading
   }
   html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading h2{font-size:19px!important}
 }
+
+
+/* FIX: keep the verifier form surface light and make its header visibly separate. */
+html body .overlay.verifier-fill-overlay>.modal.verifier-fill-form{
+  background:#f5f8fb!important;
+  color:#20364b!important;
+  border:1px solid #d7e2eb!important;
+}
+html body .overlay.verifier-fill-overlay .verifier-fill-form-heading{
+  background:linear-gradient(110deg,#102a43 0%,#174d70 65%,#176b72 100%)!important;
+  border:1px solid #c49a52!important;
+  border-bottom:3px solid #c49a52!important;
+  border-radius:11px!important;
+  color:#fff!important;
+}
+html body .overlay.verifier-fill-overlay .case-identity-card,
+html body .overlay.verifier-fill-overlay .verifier-report-section,
+html body .overlay.verifier-fill-overlay .document-verification-card,
+html body .overlay.verifier-fill-overlay .case-photo-preview{
+  background:#fff!important;
+  border:1px solid #dce5ed!important;
+  box-shadow:0 2px 8px rgba(20,48,70,.05)!important;
+  color:#20364b!important;
+}
+html body .overlay.verifier-fill-overlay .case-identity-card p,
+html body .overlay.verifier-fill-overlay .case-identity-card strong,
+html body .overlay.verifier-fill-overlay .verifier-report-section p,
+html body .overlay.verifier-fill-overlay .verifier-report-section strong,
+html body .overlay.verifier-fill-overlay .verifier-report-section h3,
+html body .overlay.verifier-fill-overlay .verifier-report-section small,
+html body .overlay.verifier-fill-overlay .verifier-report-section .muted,
+html body .overlay.verifier-fill-overlay .document-verification-card h3{
+  color:#29465c!important;-webkit-text-fill-color:#29465c!important;
+}
+html body .overlay.verifier-fill-overlay .case-requested-fields{
+  background:#f0f5f8!important;border:1px solid #dce6ed!important;
+}
+html body .overlay.verifier-fill-overlay .case-requested-fields label,
+html body .overlay.verifier-fill-overlay .verifier-report-section label{
+  color:#36566d!important;-webkit-text-fill-color:#36566d!important;
+}
+html body .overlay.verifier-fill-overlay .case-requested-fields p{
+  color:#203b52!important;-webkit-text-fill-color:#203b52!important;
+}
+html body .overlay.verifier-fill-overlay .verifier-report-section input[type=file]{
+  color:#29445b!important;background:#f7fafc!important;border-color:#b8c9d5!important;
+}
+html body .overlay.verifier-fill-overlay .verifier-section-save-row,
+html body .overlay.verifier-fill-overlay .modal-actions{
+  border-color:#dce5ed!important;
+}
+html body .overlay.verifier-fill-overlay .modal-actions .secondary{
+  color:#314b61!important;background:#edf2f6!important;border:1px solid #dce5ed!important;
+}
+@media(max-width:650px){
+  html body .overlay.verifier-fill-overlay>.modal.verifier-fill-form{
+    background:#f5f8fb!important;
+  }
+}
