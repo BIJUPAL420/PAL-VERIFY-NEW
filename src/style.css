@@ -10912,3 +10912,60 @@ td{border-bottom:1px solid #edf1f5!important;color:#30485d!important}
 }
 .case-details-overlay .case-view-bottom-actions{background:#fff!important}
 .case-details-overlay .case-details-plain-list{background:#fff!important}
+
+
+/* Verification Details — remove every card/box treatment on this page only */
+.case-details-overlay .case-details-modal,
+.case-details-overlay .case-details-plain-list,
+.case-details-overlay .case-identity-card,
+.case-details-overlay .case-identity-card p,
+.case-details-overlay .case-type-detail-card,
+.case-details-overlay .case-type-detail-heading,
+.case-details-overlay .case-type-detail-icon,
+.case-details-overlay .case-requested-fields,
+.case-details-overlay .case-requested-fields>div,
+.case-details-overlay .case-extra-details,
+.case-details-overlay .case-extra-details-grid,
+.case-details-overlay .case-extra-detail-item,
+.case-details-overlay .case-type-photos,
+.case-details-overlay .case-view-bottom-actions{
+  background:transparent!important;
+  box-shadow:none!important;
+  outline:0!important;
+  border-radius:0!important;
+}
+.case-details-overlay .case-details-modal{
+  border:0!important;
+}
+.case-details-overlay .case-identity-card p,
+.case-details-overlay .case-requested-fields>div,
+.case-details-overlay .case-extra-detail-item{
+  border-left:0!important;
+  border-right:0!important;
+  border-top:0!important;
+}
+.case-details-overlay .case-type-detail-icon{
+  width:auto!important;height:auto!important;flex:0 0 auto!important;
+  display:inline-flex!important;padding:0!important;
+}
+.case-details-overlay .case-type-detail-card{
+  padding-left:0!important;padding-right:0!important;
+}
+.case-details-overlay .case-view-bottom-actions{
+  border-radius:0!important;box-shadow:none!important;
+}
+.case-details-overlay .case-details-modal button{
+  box-shadow:none!important;
+}
+@media(max-width:650px){
+  .case-details-overlay .case-details-modal,
+  .case-details-overlay .case-details-plain-list,
+  .case-details-overlay .case-identity-card,
+  .case-details-overlay .case-type-detail-card,
+  .case-details-overlay .case-requested-fields>div,
+  .case-details-overlay .case-extra-details,
+  .case-details-overlay .case-extra-detail-item,
+  .case-details-overlay .case-type-photos{
+    border-radius:0!important;box-shadow:none!important;
+  }
+}
