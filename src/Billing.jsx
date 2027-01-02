@@ -7,9 +7,9 @@ import {Share} from '@capacitor/share';
 const money=value=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(Number(value||0));
 const monthLabel=value=>new Date(value+'T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
 const dateTimeLabel=value=>value?new Date(value).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
-const BILLABLE_TYPES=['Address Verification','Residence Verification','Business Verification','Office Verification','Document Verification','Employee Verification','SLI / Group Verification'];
-// New verification categories start at zero until the Admin sets their agreed company rate.
-const DEFAULT_RATES={'Address Verification':0,'Residence Verification':450,'Business Verification':500,'Office Verification':550,'Document Verification':300,'Employee Verification':400,'SLI / Group Verification':0};
+const BILLABLE_TYPES=['Address Verification','Residence Verification','Identity / KYC Verification','Reference Verification','Guarantor Verification','Business Verification','Office Verification','Employee Verification','Education Verification','Document Verification','Income Verification','SLI / Group Verification','Tele Verification','Property Verification','Vehicle Verification','Loan / Asset Verification'];
+// Every verification type is billable. Newly added categories start at zero until the Admin sets a company rate.
+const DEFAULT_RATES={'Address Verification':0,'Residence Verification':450,'Identity / KYC Verification':0,'Reference Verification':0,'Guarantor Verification':0,'Business Verification':500,'Office Verification':550,'Employee Verification':400,'Education Verification':0,'Document Verification':300,'Income Verification':0,'SLI / Group Verification':0,'Tele Verification':0,'Property Verification':0,'Vehicle Verification':0,'Loan / Asset Verification':0};
 const caseTypes=c=>(Array.isArray(c.verification_types)&&c.verification_types.length?c.verification_types:[c.type].filter(Boolean));
 const caseDocumentTypes=c=>{const values=c?.verification_details?.['Document Verification']?.document_types;return Array.isArray(values)?values.filter(Boolean):String(c?.document_name||'').split(',').map(x=>x.trim()).filter(Boolean)};
 const chargeCountForType=(c,type)=>String(type).toLowerCase()==='document verification'?caseDocumentTypes(c).length:caseTypes(c).filter(t=>String(t).toLowerCase()===String(type).toLowerCase()).length;
