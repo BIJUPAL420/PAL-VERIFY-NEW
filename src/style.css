@@ -11451,3 +11451,51 @@ td{border-bottom:1px solid #edf1f5!important;color:#30485d!important}
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
+
+
+/* Verification Details: show ID, company and product-code in one compact row */
+.case-details-overlay .case-details-modal .case-identity-card{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:start!important;
+  gap:8px!important;
+  width:100%!important;
+  margin:0 0 12px!important;
+  padding:8px 10px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  box-sizing:border-box!important;
+}
+.case-details-overlay .case-details-modal .case-identity-card p{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:3px!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  font-size:12px!important;
+  line-height:1.25!important;
+  overflow-wrap:anywhere!important;
+}
+.case-details-overlay .case-details-modal .case-identity-card p strong{
+  display:block!important;
+  font-size:10px!important;
+  line-height:1.2!important;
+  font-weight:700!important;
+}
+@media(max-width:650px){
+  .case-details-overlay .case-details-modal .case-identity-card{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:6px!important;
+    padding:8px 7px!important;
+  }
+  .case-details-overlay .case-details-modal .case-identity-card p{
+    font-size:11px!important;
+  }
+  .case-details-overlay .case-details-modal .case-identity-card p strong{
+    font-size:9px!important;
+  }
+}
