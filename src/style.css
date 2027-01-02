@@ -11385,3 +11385,69 @@ td{border-bottom:1px solid #edf1f5!important;color:#30485d!important}
     box-sizing:border-box!important;
   }
 }
+
+
+/* Verification Details: outlined verification-type title, plain details without boxes */
+.case-details-modal .case-type-detail-card{
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  padding:12px 0!important;
+}
+.case-details-modal .case-type-detail-heading{
+  display:block!important;
+  width:100%!important;
+  padding:0 0 10px!important;
+  margin:0 0 12px!important;
+  border:0!important;
+  background:transparent!important;
+}
+.case-details-modal .case-type-detail-heading h3{
+  display:inline-flex!important;
+  align-items:center!important;
+  width:auto!important;
+  max-width:100%!important;
+  padding:6px 11px!important;
+  margin:0!important;
+  border:1px solid #8da6b5!important;
+  border-radius:6px!important;
+  background:transparent!important;
+  color:#173f53!important;
+  font-size:14px!important;
+  line-height:1.3!important;
+  font-weight:800!important;
+  overflow-wrap:anywhere!important;
+}
+.case-details-modal .case-requested-fields,
+.case-details-modal .case-requested-fields>div,
+.case-details-modal .case-extra-details,
+.case-details-modal .case-extra-details-grid,
+.case-details-modal .case-extra-detail-item,
+.case-details-modal .case-identity-card{
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.case-details-modal .case-requested-fields{
+  gap:12px 0!important;
+}
+.case-details-modal .case-requested-fields>div,
+.case-details-modal .case-extra-detail-item{
+  padding:5px 0!important;
+  border-bottom:1px solid #edf1f3!important;
+}
+.case-details-modal .case-requested-fields>div:last-child,
+.case-details-modal .case-extra-detail-item:last-child{
+  border-bottom:0!important;
+}
+@media(max-width:650px){
+  .case-details-modal .case-type-detail-heading h3{
+    font-size:13px!important;
+    padding:6px 10px!important;
+  }
+  .case-details-modal .case-requested-fields{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
