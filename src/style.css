@@ -8917,3 +8917,29 @@ tbody tr:hover{background:#f0f5ff}
   .case-details-modal .case-requested-fields,
   .case-details-modal .case-extra-details-grid{grid-template-columns:1fr!important}
 }
+
+
+/* Case View — improve readability with larger typography */
+.case-details-modal .case-details-heading h2{font-size:22px!important}
+.case-details-modal .case-details-plain-list>h3{font-size:17px!important}
+.case-details-modal .case-identity-card p{font-size:14px!important;line-height:1.65!important}
+.case-details-modal .case-identity-card strong{font-size:13px!important}
+.case-details-modal .case-type-detail-heading h3{font-size:17px!important}
+.case-details-modal .case-type-detail-heading small{font-size:11px!important}
+.case-details-modal .case-requested-fields label{font-size:12px!important}
+.case-details-modal .case-requested-fields p{font-size:15px!important;line-height:1.65!important}
+.case-details-modal .case-extra-details-heading{font-size:14px!important}
+.case-details-modal .case-extra-detail-item label{font-size:11px!important}
+.case-details-modal .case-extra-detail-item p{font-size:14px!important;line-height:1.65!important}
+.case-details-modal .case-view-bottom-actions button{font-size:14px!important}
+@media(max-width:600px){
+ .case-details-modal .case-details-heading h2{font-size:20px!important}
+ .case-details-modal .case-details-plain-list>h3{font-size:16px!important}
+ .case-details-modal .case-identity-card p{font-size:14px!important}
+ .case-details-modal .case-type-detail-heading h3{font-size:16px!important}
+ .case-details-modal .case-requested-fields label{font-size:11px!important}
+ .case-details-modal .case-requested-fields p{font-size:14px!important}
+ .case-details-modal .case-extra-details-heading{font-size:13px!important}
+ .case-details-modal .case-extra-detail-item label{font-size:11px!important}
+ .case-details-modal .case-extra-detail-item p{font-size:13px!important}
+}
