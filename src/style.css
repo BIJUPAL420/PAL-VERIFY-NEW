@@ -12477,3 +12477,21 @@ body .attendance-dashboard .attendance-action-card small{
 @media(max-width:650px){
  .salary-workspace .salary-hero-mark{width:48px!important;height:48px!important;flex-basis:48px!important}
 }
+
+
+/* Keep the original Salary wallet icon clear and easy to recognize */
+.salary-workspace .salary-hero-mark{
+  width:54px!important;height:54px!important;flex:0 0 54px!important;
+  padding:0!important;display:grid!important;place-items:center!important;
+  overflow:visible!important;border-radius:13px!important;
+  background:#f5efe3!important;border:1px solid #c9a45e!important;
+  color:#80551f!important;
+}
+.salary-workspace .salary-hero-mark svg{
+  display:block!important;width:29px!important;height:29px!important;
+  stroke:#80551f!important;stroke-width:2.5!important;opacity:1!important;
+}
+@media(max-width:650px){
+  .salary-workspace .salary-hero-mark{width:50px!important;height:50px!important;flex-basis:50px!important}
+  .salary-workspace .salary-hero-mark svg{width:28px!important;height:28px!important}
+}
