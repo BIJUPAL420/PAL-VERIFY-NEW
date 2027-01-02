@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import {jsPDF} from 'jspdf';
-import {FileDown,RefreshCw,Save,Wallet,CalendarDays,UserRound,Download,ChevronDown,ChevronUp} from 'lucide-react';
+import {FileDown,RefreshCw,Save,Wallet,CalendarDays,UserRound,Download,ChevronDown,ChevronUp,FileText} from 'lucide-react';
 
 export default function Salary({db,profile}){
  const [people,setPeople]=useState([]),[rates,setRates]=useState({}),[slips,setSlips]=useState([]),[month,setMonth]=useState(()=>new Date().toISOString().slice(0,7)),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[expanded,setExpanded]=useState({});
