@@ -12591,3 +12591,31 @@ html,body,#root{width:100%;min-width:0;overflow-x:hidden}
   .stat strong{font-size:18px!important}
   .primary,.secondary{padding:6px 7px!important;font-size:10px!important}
 }
+
+
+/* Verification Details report header — force all header text to white */
+.supervisor-review-modal .case-details-heading,
+.supervisor-review-modal .case-details-heading div,
+.supervisor-review-modal .case-details-heading span,
+.supervisor-review-modal .case-details-heading h2,
+.supervisor-review-modal .case-details-heading p,
+.supervisor-review-modal .case-details-heading p strong,
+.supervisor-review-modal .case-details-heading strong{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  opacity:1!important;
+}
+.supervisor-review-modal .case-details-heading .case-details-eyebrow{
+  color:#f0d9aa!important;
+  -webkit-text-fill-color:#f0d9aa!important;
+}
+.supervisor-review-modal .case-details-heading p{
+  font-size:12px!important;
+  font-weight:650!important;
+  line-height:1.45!important;
+  margin:5px 0 0!important;
+}
+.supervisor-review-modal .case-details-heading p.muted{
+  color:#f4f7fa!important;
+  -webkit-text-fill-color:#f4f7fa!important;
+}
