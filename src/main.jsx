@@ -4,6 +4,7 @@ import{createClient}from'@supabase/supabase-js';
 import{ShieldCheck,LayoutDashboard,ClipboardList,Users,MapPin,LogOut,Plus,Search,FileDown,Eye,FileText,CheckCircle,Clock,Menu,X,Building2,UserRound,KeyRound,Camera,RefreshCw,Wallet}from'lucide-react';
 import{jsPDF}from'jspdf';
 import{Capacitor}from'@capacitor/core';
+import{App}from'@capacitor/app';
 import{PushNotifications}from'@capacitor/push-notifications';
 import{Directory,Filesystem}from'@capacitor/filesystem';
 import{Share}from'@capacitor/share';
@@ -480,7 +481,9 @@ function App(){
    pushBackGuard();
   };
   window.addEventListener('popstate',handlePhoneBack);
-  return()=>window.removeEventListener('popstate',handlePhoneBack);
+  let appBackListener=null;
+  if(Capacitor.isNativePlatform())App.addListener('backButton',()=>handlePhoneBack()).then(listener=>{appBackListener=listener}).catch(err=>console.warn('Native back listener setup failed:',err));
+  return()=>{window.removeEventListener('popstate',handlePhoneBack);if(appBackListener)appBackListener.remove()};
  },[session?.user?.id]);
  useEffect(()=>{if(!showNotifications)return;const closeOutside=e=>{if(notificationWrapRef.current&&!notificationWrapRef.current.contains(e.target))setShowNotifications(false)};const closeEscape=e=>{if(e.key==='Escape')setShowNotifications(false)};document.addEventListener('pointerdown',closeOutside);document.addEventListener('keydown',closeEscape);return()=>{document.removeEventListener('pointerdown',closeOutside);document.removeEventListener('keydown',closeEscape)}},[showNotifications]);
  const pullRefreshStartRef=useRef(null);
