@@ -964,7 +964,39 @@ function App(){
   }catch(err){console.error('PAL VERIFY ID-card download failed:',err);setError('ID Card download failed: '+(err?.message||String(err)))}
   finally{setLoading(false)}
  }
- async function exportPDF(){const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});const rows=visible.map(c=>[c.case_number||'—',[c.product_name||c.organization_name,c.product_code].filter(Boolean).join(' - ')||'—',getGroupName(c)||c.customer_name||c.employee_name||'—',getCaseAddress(c)||'—',(c.verification_types?.length?c.verification_types:[c.type]).filter(Boolean).join(', ')||'—',users.find(u=>u.id===c.supervisor_id)?.full_name||users.find(u=>u.id===c.supervisor_id)?.email||'—',users.find(u=>u.id===c.verifier_id)?.full_name||users.find(u=>u.id===c.verifier_id)?.email|| (normalizedRole==='verifier'?(profile?.full_name||profile?.email):'—'),c.status||'Pending',c.verifier_completed_at||c.updated_at||c.created_at?new Date(c.verifier_completed_at||c.updated_at||c.created_at).toLocaleDateString():'—']);pdf.setFontSize(17);pdf.setTextColor(16,42,67);pdf.text('PAL VERIFY - MIS REPORT',14,15);pdf.setFontSize(8);pdf.setTextColor(90,105,120);pdf.text('Generated: '+new Date().toLocaleString()+'   |   Total Cases: '+rows.length,14,21);const headers=['Case Number','Company / Product','Customer Name','Full Address','Verification Type','Supervisor Name','Verifier Name','Status','Date'];let y=31;const widths=[20,35,35,55,32,30,30,18,12];let x=14;pdf.setFillColor(16,42,67);pdf.rect(14,25,267,9,'F');pdf.setTextColor(255,255,255);pdf.setFontSize(6.5);headers.forEach((h,i)=>{pdf.text(h,x+1,31);x+=widths[i]});y=39;rows.forEach(row=>{const cells=row.map((v,i)=>pdf.splitTextToSize(String(v),widths[i]-2));const height=Math.max(8,...cells.map(a=>a.length*3.3+2));if(y+height>195){pdf.addPage();y=18}if(Math.floor((y-39)/8)%2===0){pdf.setFillColor(244,248,249);pdf.rect(14,y-5,267,height,'F')}x=14;cells.forEach((parts,i)=>{pdf.setTextColor(35,54,70);pdf.setFontSize(6.2);pdf.text(parts,x+1,y);x+=widths[i]});pdf.setDrawColor(220,231,234);pdf.line(14,y+height-4,281,y+height-4);y+=height});await saveGeneratedPdf(pdf,'pal-verify-mis-report.pdf')}
+ async function exportPDF(){
+  const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  const W=297,left=14,right=14,tableW=W-left-right;
+  const rows=visible.map(c=>[c.case_number||'—',[c.product_name||c.organization_name,c.product_code].filter(Boolean).join(' - ')||'—',getGroupName(c)||c.customer_name||c.employee_name||'—',getCaseAddress(c)||'—',(c.verification_types?.length?c.verification_types:[c.type]).filter(Boolean).join(', ')||'—',users.find(u=>u.id===c.supervisor_id)?.full_name||users.find(u=>u.id===c.supervisor_id)?.email||'—',users.find(u=>u.id===c.verifier_id)?.full_name||users.find(u=>u.id===c.verifier_id)?.email||(normalizedRole==='verifier'?(profile?.full_name||profile?.email):'—'),c.status||'Pending',c.verifier_completed_at||c.updated_at||c.created_at?new Date(c.verifier_completed_at||c.updated_at||c.created_at).toLocaleDateString():'—']);
+  const headers=['Case Number','Company / Product','Customer Name','Full Address','Verification Type','Supervisor Name','Verifier Name','Status','Date'];
+  const widths=[23,34,34,53,32,31,31,17,14];
+  const drawHeader=()=>{
+   pdf.setFillColor(16,46,40);pdf.rect(0,0,W,30,'F');
+   pdf.setFillColor(23,107,85);pdf.rect(0,27,W,2.5,'F');
+   pdf.setFillColor(184,138,66);pdf.rect(W-54,0,54,2,'F');
+   pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(17);pdf.text('PAL VERIFY',left,13);
+   pdf.setFontSize(11);pdf.text('MIS REPORT',left,22);
+   pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(225,239,230);pdf.text('FIELD VERIFICATION MANAGEMENT',W-right,12,{align:'right'});
+   pdf.text('Generated: '+new Date().toLocaleString()+'   |   Total Cases: '+rows.length,W-right,21,{align:'right'});
+  };
+  const drawTableHead=(y)=>{
+   pdf.setFillColor(20,89,67);pdf.rect(left,y,tableW,9,'F');
+   pdf.setFont('helvetica','bold');pdf.setFontSize(6.5);pdf.setTextColor(255,255,255);
+   let x=left;headers.forEach((h,i)=>{pdf.text(h,x+1,y+5.8);x+=widths[i]});
+  };
+  drawHeader();let y=39;drawTableHead(y);y+=13;
+  rows.forEach((row,index)=>{
+   const cells=row.map((v,i)=>pdf.splitTextToSize(String(v),widths[i]-2));
+   const height=Math.max(8,...cells.map(a=>a.length*3.2+2));
+   if(y+height>190){pdf.addPage();drawHeader();y=39;drawTableHead(y);y+=13}
+   if(index%2===0){pdf.setFillColor(240,247,241);pdf.rect(left,y-5,tableW,height,'F')}
+   let x=left;cells.forEach((parts,i)=>{pdf.setTextColor(32,59,49);pdf.setFont('helvetica','normal');pdf.setFontSize(6.2);pdf.text(parts,x+1,y);x+=widths[i]});
+   pdf.setDrawColor(216,231,218);pdf.setLineWidth(.25);pdf.line(left,y+height-3,W-right,y+height-3);y+=height;
+  });
+  const pages=pdf.getNumberOfPages();
+  for(let p=1;p<=pages;p++){pdf.setPage(p);pdf.setDrawColor(220,232,223);pdf.line(left,199,W-right,199);pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(104,123,115);pdf.text('PAL VERIFY  |  System Generated MIS',left,204);pdf.text('Page '+p+' of '+pages,W-right,204,{align:'right'});}
+  await saveGeneratedPdf(pdf,'pal-verify-mis-report.pdf');
+ }
  async function downloadCustomerReportsPDF(customerName,caseId=null){
   const targetCaseId=caseId||visibleFieldReports.find(r=>(cases.find(c=>c.id===r.case_id)?.customer_name||'Unknown Customer')===customerName)?.case_id;
   const reports=visibleFieldReports.filter(r=>r.case_id===targetCaseId);
@@ -1018,21 +1050,24 @@ function App(){
    const companyName=String(supervisor.company_name||supervisor.company||verifier.company_name||verifier.company||'PAL VERIFICATION PRIVATE LIMITED').trim()||'PAL VERIFICATION PRIVATE LIMITED';
    const pageHeader=()=>{
     pdf.setFillColor(255,255,255);pdf.rect(0,0,pageW,pageH,'F');
-    pdf.setTextColor(25,35,45);pdf.setFont('helvetica','bold');pdf.setFontSize(12);
-    const companyLines=pdf.splitTextToSize(companyName,contentW-8).slice(0,2);pdf.text(companyLines,pageW/2,9,{align:'center'});
+    pdf.setFillColor(16,46,40);pdf.rect(0,0,pageW,31,'F');
+    pdf.setFillColor(...teal);pdf.rect(0,28,pageW,2.2,'F');
+    pdf.setFillColor(...gold);pdf.rect(pageW-36,0,36,1.6,'F');
+    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(10);
+    const companyLines=pdf.splitTextToSize(companyName,contentW-8).slice(0,1);pdf.text(companyLines,pageW/2,8,{align:'center'});
     pdf.setFontSize(15);pdf.text('PAL VERIFY',pageW/2,18,{align:'center'});
-    pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.text('Verification Management System',pageW/2,24,{align:'center'});
-    pdf.setDrawColor(145,155,165);pdf.setLineWidth(.45);pdf.rect(left,29,contentW,pageH-47,'S');y=33;
+    pdf.setFont('helvetica','normal');pdf.setFontSize(7.5);pdf.setTextColor(215,237,226);pdf.text('FIELD VERIFICATION REPORT',pageW/2,25,{align:'center'});
+    pdf.setDrawColor(211,224,216);pdf.setLineWidth(.35);pdf.rect(left,35,contentW,pageH-53,'S');y=39;
    };
    const ensureSpace=(height)=>{
     if(y+height>pageH-22){pdf.addPage();pageHeader()}
    };
    const section=(title)=>{
     ensureSpace(13);
-    pdf.setFillColor(238,242,245);pdf.setDrawColor(...line);pdf.setLineWidth(.3);
-    pdf.rect(left,y,contentW,9,'FD');
-    pdf.setTextColor(25,35,45);pdf.setFont('helvetica','bold');pdf.setFontSize(8.5);
-    pdf.text(title.toUpperCase(),left+4,y+6);y+=9;
+    pdf.setFillColor(...navy);pdf.setDrawColor(...line);pdf.setLineWidth(.25);
+    pdf.rect(left,y,contentW,9,'FD');pdf.setFillColor(...teal);pdf.rect(left,y,2.2,9,'F');
+    pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(8.2);
+    pdf.text(title.toUpperCase(),left+5,y+6);y+=9;
    };
    const drawGrid=(items)=>{
     for(let i=0;i<items.length;i+=2){
