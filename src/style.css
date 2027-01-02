@@ -10982,3 +10982,26 @@ td{border-bottom:1px solid #edf1f5!important;color:#30485d!important}
 @media(max-width:650px){
   .case-details-overlay .case-details-heading{padding:10px 14px!important}
 }
+
+
+/* Slightly narrower case cards across Company, Supervisor and Verifier dashboards */
+.company-case-card,
+.verification-case-card,
+.verifier-case-card,
+.returned-case-card{
+  width:96%!important;
+  max-width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:650px){
+  .company-case-card,
+  .verification-case-card,
+  .verifier-case-card,
+  .returned-case-card{
+    width:96%!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+}
