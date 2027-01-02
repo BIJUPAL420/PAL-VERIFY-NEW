@@ -12400,3 +12400,9 @@ input[type=checkbox],input[type=radio]{min-height:auto!important;accent-color:#1
   .attendance-action-card b{font-size:15px!important}
   .attendance-action-card small{font-size:13px!important}
 }
+
+
+/* Attendance message: high-contrast white text on a dark panel */
+.attendance-action-card{background:linear-gradient(110deg,#123b63,#174f78)!important;border:1px solid #245d86!important}
+.attendance-action-card b,.attendance-action-card small{color:#fff!important}
+.attendance-action-card small{font-size:12px!important;font-weight:600;opacity:1!important}
