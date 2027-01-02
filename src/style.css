@@ -12536,3 +12536,58 @@ body .attendance-dashboard .attendance-action-card small{
     -webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
   }
 }
+
+
+/* GLOBAL MOBILE FIT — compact spacing while keeping every page readable */
+html,body,#root{width:100%;min-width:0;overflow-x:hidden}
+.app{min-height:100dvh}
+.main{min-width:0;width:auto}
+@media(max-width:650px){
+  .main{padding:9px 8px 18px!important}
+  .main>header{gap:8px!important;margin:0 0 9px!important;padding:8px 10px!important;min-height:50px!important}
+  .main>header h1,header h1{font-size:17px!important;line-height:1.25!important;letter-spacing:-.2px!important}
+  .main>header .muted{font-size:9px!important;line-height:1.35!important}
+  .main>header .primary,.main>header .secondary{min-height:32px!important;padding:6px 8px!important}
+  .panel,.stat{min-width:0}
+  .panel{padding:9px!important;margin-bottom:9px!important}
+  .panel-head{gap:7px!important;margin-bottom:8px!important}
+  .panel-head h2{font-size:14px!important}
+  .stats{gap:7px!important;margin-bottom:9px!important}
+  .stat{padding:9px!important;min-height:66px!important}
+  .stat strong{font-size:19px!important;margin-top:4px!important}
+  .stat span{font-size:9px!important;line-height:1.25!important}
+  .search{max-width:100%;margin-bottom:9px!important;min-height:36px!important}
+  .search input{min-width:0;padding:8px 0!important;font-size:12px!important}
+  .table-wrap{max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  td,th{padding:7px 8px!important;font-size:10px!important}
+  .form-grid{gap:7px!important}
+  .form-grid>div,.modal .form-grid>div{padding:8px!important}
+  .form-grid label,.modal label{font-size:11px!important}
+  input,select,textarea{max-width:100%;font-size:13px!important}
+  .primary,.secondary{min-height:33px!important;padding:7px 9px!important;font-size:10px!important}
+  .actions{gap:6px!important}
+  .overlay{padding:7px!important}
+  .modal{padding:11px!important;border-radius:11px!important}
+  .profile-hero{padding:10px!important;gap:9px!important}
+  .profile-avatar{width:48px!important;height:48px!important;flex-basis:48px!important;font-size:20px!important}
+  .profile-heading h2{font-size:16px!important}
+  .profile-heading p{font-size:10px!important}
+  .profile-toolbar{margin:9px 0 11px!important;gap:6px!important}
+  .profile-detail{padding:8px!important}
+  .profile-detail label{font-size:9px!important;margin-bottom:4px!important}
+  .profile-detail strong{font-size:11px!important}
+  .salary-hero{padding:11px!important}
+  .salary-panel{padding:9px!important}
+  .billing-rate-grid,.billing-kpis,.field-report-kpis,.customer-pdf-cards,
+  .submitted-report-cards,.team-users-grid,.returned-cases-grid{gap:8px!important}
+  .case-details-overlay>.case-details-modal{padding:8px!important}
+}
+@media(max-width:380px){
+  .main{padding-left:6px!important;padding-right:6px!important}
+  .main>header{padding:7px 8px!important}
+  .main>header h1,header h1{font-size:16px!important}
+  .panel{padding:8px!important}
+  .stat{padding:8px!important}
+  .stat strong{font-size:18px!important}
+  .primary,.secondary{padding:6px 7px!important;font-size:10px!important}
+}
