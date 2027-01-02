@@ -12873,3 +12873,50 @@ html,body,#root{width:100%;min-width:0;overflow-x:hidden}
     flex:0 0 auto!important;overflow:visible!important;min-height:0!important;
   }
 }
+
+
+/* Shared detail-page scrolling: make the full overlay the scroll surface so a
+   vertical swipe works from the centre, edges, headings, fields or blank space. */
+.case-details-overlay,
+.verifier-fill-overlay,
+.overlay:has(>.supervisor-review-modal.supervisor-review-fullscreen){
+  position:fixed!important;inset:0!important;display:block!important;
+  width:100vw!important;height:100dvh!important;max-height:100dvh!important;
+  padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:contain!important;touch-action:pan-y pinch-zoom!important;
+}
+.case-details-overlay>.case-details-modal,
+.verifier-fill-overlay>.verifier-fill-form,
+.overlay>.supervisor-review-modal.supervisor-review-fullscreen{
+  position:relative!important;inset:auto!important;
+  display:flex!important;flex-direction:column!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:auto!important;min-height:100dvh!important;max-height:none!important;
+  margin:0!important;overflow:visible!important;
+  box-sizing:border-box!important;touch-action:pan-y pinch-zoom!important;
+}
+.case-details-overlay .case-details-plain-list,
+.verifier-fill-overlay .case-details-plain-list,
+.supervisor-review-fullscreen>.verification-report-sheet{
+  flex:0 0 auto!important;min-height:0!important;
+  overflow:visible!important;touch-action:pan-y pinch-zoom!important;
+}
+.case-details-overlay .case-view-bottom-actions,
+.verifier-fill-overlay .modal-actions,
+.supervisor-review-fullscreen>.modal-actions{
+  position:relative!important;top:auto!important;bottom:auto!important;
+}
+.case-details-overlay *,
+.verifier-fill-overlay *,
+.supervisor-review-fullscreen *{
+  touch-action:pan-y pinch-zoom!important;
+}
+@media(max-width:650px){
+  .case-details-overlay>.case-details-modal,
+  .verifier-fill-overlay>.verifier-fill-form,
+  .overlay>.supervisor-review-modal.supervisor-review-fullscreen{
+    padding:8px 9px max(12px,env(safe-area-inset-bottom))!important;
+    border-radius:0!important;
+  }
+}
