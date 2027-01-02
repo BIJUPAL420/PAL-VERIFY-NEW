@@ -8943,3 +8943,29 @@ tbody tr:hover{background:#f0f5ff}
  .case-details-modal .case-extra-detail-item label{font-size:11px!important}
  .case-details-modal .case-extra-detail-item p{font-size:13px!important}
 }
+
+
+/* Case View — enlarge the overall page area */
+.case-details-overlay{
+  padding:4px!important;
+}
+.case-details-overlay .case-details-modal{
+  width:min(1200px,100%)!important;
+  max-width:1200px!important;
+  height:min(98dvh,1100px)!important;
+  max-height:98dvh!important;
+}
+.supervisor-review-fullscreen{
+  width:min(1100px,98vw)!important;
+  max-height:98dvh!important;
+}
+@media(max-width:600px){
+  .case-details-overlay{padding:0!important}
+  .case-details-overlay .case-details-modal{
+    width:100%!important;
+    max-width:100%!important;
+    height:99dvh!important;
+    max-height:99dvh!important;
+    border-radius:10px!important;
+  }
+}
