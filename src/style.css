@@ -8661,3 +8661,102 @@ tbody tr:hover{background:#f0f5ff}
   .add-case-modal>.panel-head h2{font-size:18px!important}
   .add-case-modal>.form-grid{padding:0 11px 3px!important}
 }
+
+
+/* PAL VERIFY — unified simple, professional case views */
+.case-details-overlay .case-details-modal,
+.case-details-overlay .supervisor-review-modal{
+  width:min(940px,96vw)!important;max-height:94dvh!important;
+  padding:0!important;overflow:auto!important;background:#fff!important;
+  border:1px solid #e2e8f0!important;border-radius:14px!important;
+  box-shadow:0 18px 55px rgba(15,23,42,.14)!important;
+}
+.case-details-heading{
+  position:sticky;top:0;z-index:8;padding:16px 20px!important;
+  background:#fff!important;color:#172b43!important;
+  border-bottom:1px solid #e8edf3!important;
+}
+.case-details-heading h2{margin:0!important;color:#172b43!important;font-size:19px!important;font-weight:750!important;letter-spacing:-.25px!important}
+.case-details-eyebrow{display:block;margin-bottom:5px;color:#64748b!important;font-size:9px!important;font-weight:800!important;letter-spacing:1.1px!important}
+.case-details-plain-list{display:grid;gap:12px;padding:16px 20px!important;color:#334155!important}
+.case-details-plain-list>h3{margin:2px 0 4px!important;color:#1e293b!important;font-size:14px!important;font-weight:750!important}
+.case-identity-card{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 18px!important;
+  padding:12px 14px!important;border:1px solid #e2e8f0!important;border-radius:10px!important;
+  background:#f8fafc!important;
+}
+.case-identity-card p{margin:5px 0!important;color:#475569!important;font-size:12px!important;line-height:1.55!important}
+.case-identity-card strong{color:#64748b!important;font-weight:650!important}
+.case-type-detail-card{
+  margin:0!important;padding:14px!important;border:1px solid #e2e8f0!important;
+  border-radius:11px!important;background:#fff!important;box-shadow:none!important;
+}
+.case-type-detail-heading{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  margin:0 0 12px!important;padding:0 0 10px!important;
+  border-bottom:1px solid #edf1f5!important;
+}
+.case-type-detail-icon{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;flex:0 0 34px!important;border:1px solid #dbe5ef!important;border-radius:9px!important;background:#f1f5f9!important;color:#475569!important}
+.case-type-detail-heading small{color:#94a3b8!important;font-size:9px!important;font-weight:800!important;letter-spacing:1px!important}
+.case-type-detail-heading h3{margin:2px 0 0!important;color:#1e293b!important;font-size:14px!important;font-weight:750!important}
+.case-requested-fields{gap:9px!important}
+.case-requested-fields>div{min-width:0;padding:10px 11px!important;border:1px solid #edf1f5!important;border-radius:8px!important;background:#fff!important}
+.case-requested-fields label{display:block;margin:0 0 5px!important;color:#64748b!important;font-size:10px!important;font-weight:700!important}
+.case-requested-fields p{margin:0!important;color:#26384d!important;font-size:12px!important;line-height:1.55!important;overflow-wrap:anywhere}
+.case-requested-fields a,.case-identity-card a{color:#315f83!important;text-decoration:none!important}
+.case-type-photos{background:#f8fafc!important}
+.case-view-bottom-actions{
+  position:sticky;bottom:0;z-index:7;margin:0!important;padding:12px 20px!important;
+  border-top:1px solid #e8edf3!important;background:#fff!important;
+}
+.case-view-bottom-actions button{min-height:38px!important;padding:8px 16px!important;border:1px solid #cbd5e1!important;border-radius:8px!important;background:#fff!important;color:#334155!important;font-size:12px!important;font-weight:700!important;box-shadow:none!important}
+.supervisor-review-fullscreen{
+  width:min(980px,96vw)!important;max-height:94dvh!important;padding:0!important;
+  overflow:auto!important;border:1px solid #e2e8f0!important;border-radius:14px!important;
+  background:#fff!important;box-shadow:0 18px 55px rgba(15,23,42,.14)!important;
+}
+.supervisor-review-fullscreen>.case-details-plain-list{padding:16px 20px!important}
+.company-case-card,.verification-case-card,.verifier-case-card,.dashboard-case-row{
+  border:1px solid #e2e8f0!important;border-radius:11px!important;
+  background:#fff!important;box-shadow:0 2px 8px rgba(15,23,42,.035)!important;
+}
+.company-case-card-head,.verification-case-card-head,.verifier-case-card-top{
+  padding-bottom:9px!important;border-bottom:1px solid #edf1f5!important;
+}
+.company-case-card-head>b,.verification-case-card-head>b,.verifier-case-card-top>b,
+.dashboard-case-copy>b{color:#334155!important;font-size:12px!important;font-weight:800!important;letter-spacing:.2px!important}
+.company-case-customer,.verification-case-card-customer,.verifier-case-customer,
+.dashboard-case-copy>strong{color:#172b43!important;font-size:14px!important;font-weight:750!important}
+.company-case-card-meta,.verification-case-card-meta,.verifier-case-meta{
+  color:#64748b!important;font-size:11px!important;line-height:1.5!important;
+}
+.company-case-card-actions button,.verification-case-card-actions button,
+.verifier-case-card-actions button,.table-actions button{
+  min-height:34px!important;padding:7px 11px!important;border-radius:7px!important;
+  font-size:11px!important;font-weight:700!important;box-shadow:none!important;
+}
+.company-case-card-actions button.secondary,.verification-case-card-actions button.secondary,
+.verifier-case-card-actions button.secondary,.table-actions button.secondary{
+  border:1px solid #cbd5e1!important;background:#fff!important;color:#334155!important;
+}
+.dashboard-case-row{gap:12px!important;padding:12px!important}
+.dashboard-case-icon{border:1px solid #e2e8f0!important;border-radius:9px!important;background:#f8fafc!important;color:#64748b!important}
+.dashboard-case-copy small{color:#718096!important;font-size:10px!important}
+.dashboard-case-side .secondary{border:1px solid #cbd5e1!important;border-radius:7px!important;background:#fff!important;color:#334155!important}
+.table-wrap{border:1px solid #e2e8f0!important;border-radius:10px!important;box-shadow:none!important}
+.table-wrap table thead th{background:#f8fafc!important;color:#64748b!important;font-size:10px!important;font-weight:750!important;letter-spacing:.35px!important}
+.table-wrap table tbody td{color:#475569!important;font-size:11px!important;border-bottom:1px solid #edf1f5!important}
+@media(max-width:600px){
+ .case-details-overlay .case-details-modal,.case-details-overlay .supervisor-review-modal,
+ .supervisor-review-fullscreen{width:100%!important;max-width:100%!important;max-height:96dvh!important;border-radius:12px!important}
+ .case-details-heading{padding:13px 14px!important}
+ .case-details-heading h2{font-size:17px!important}
+ .case-details-plain-list{gap:9px!important;padding:12px 13px!important}
+ .case-identity-card{grid-template-columns:1fr!important;gap:2px!important;padding:10px!important}
+ .case-type-detail-card{padding:11px!important}
+ .case-requested-fields{grid-template-columns:1fr 1fr!important;gap:7px!important}
+ .case-requested-fields>div{padding:8px!important}
+ .case-requested-fields>div.full{grid-column:1/-1!important}
+ .case-view-bottom-actions{padding:10px 13px!important}
+ .dashboard-case-row{padding:10px!important;gap:8px!important}
+}
