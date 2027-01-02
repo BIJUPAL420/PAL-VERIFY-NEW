@@ -13616,3 +13616,24 @@ html body .overlay.verifier-fill-overlay > form.modal.pal-verifier-form-v2 > .pa
     max-width:calc(100vw - 24px)!important;
   }
 }
+
+
+/* Header alignment fix: keep the page heading truly centered. */
+header{position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:68px!important}
+header>.page-title{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(58%,680px)!important;min-width:0!important;display:flex!important;justify-content:center!important;text-align:center!important;pointer-events:none!important}
+header>.page-title>div{width:100%!important;min-width:0!important;text-align:center!important}
+header>.page-title h1,header>.page-title .muted{width:100%!important;text-align:center!important}
+header>.mobile-menu,header>.role-chip,header>.notification-wrap{position:relative!important;z-index:1!important;flex:0 0 auto!important}
+@media(max-width:900px){
+ header{display:grid!important;grid-template-columns:42px minmax(0,1fr) auto!important;column-gap:8px!important;align-items:center!important}
+ header>.mobile-menu{grid-column:1!important;grid-row:1!important;margin:0!important}
+ header>.page-title{position:static!important;grid-column:2!important;grid-row:1!important;transform:none!important;width:100%!important;max-width:100%!important;pointer-events:auto!important}
+ header>.page-title>div,header>.page-title h1,header>.page-title .muted{text-align:center!important}
+ header>.notification-wrap{grid-column:3!important;grid-row:1!important}
+ header>.role-chip{display:none!important}
+}
+@media(max-width:420px){
+ header{grid-template-columns:36px minmax(0,1fr) 38px!important;padding-left:9px!important;padding-right:9px!important}
+ header>.page-title h1{font-size:18px!important;letter-spacing:-.2px!important}
+ header>.page-title .muted{font-size:10px!important}
+}
