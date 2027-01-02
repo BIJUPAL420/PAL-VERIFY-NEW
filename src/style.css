@@ -11096,3 +11096,62 @@ td{border-bottom:1px solid #edf1f5!important;color:#30485d!important}
     letter-spacing:-.25px!important;
   }
 }
+
+
+/* Compact dashboard case cards vertically */
+.company-case-card,
+.verification-case-card,
+.verifier-case-card,
+.returned-case-card{
+  padding:9px 12px!important;
+  gap:4px!important;
+}
+.company-case-card-head,
+.verification-case-card-head,
+.verifier-case-card-top{
+  margin-bottom:2px!important;
+  min-height:0!important;
+}
+.company-case-customer,
+.verification-case-card-customer,
+.verifier-case-customer{
+  display:block!important;
+  margin:1px 0!important;
+  line-height:1.15!important;
+}
+.company-case-card-meta,
+.verification-case-card-meta,
+.verifier-case-meta{
+  margin:0!important;
+  padding:0!important;
+  line-height:1.2!important;
+  font-size:10px!important;
+}
+.company-case-card-actions,
+.verifier-case-card-actions{
+  margin-top:4px!important;
+  gap:5px!important;
+}
+.company-case-card-actions button,
+.verifier-case-card-actions button,
+.verifier-case-card-actions a{
+  min-height:29px!important;
+  padding:5px 8px!important;
+  font-size:10px!important;
+}
+.verifier-case-open-hint{margin-top:3px!important;line-height:1.15!important}
+.returned-case-card summary{padding:8px 10px!important}
+.returned-case-summary-reason{margin-top:3px!important;line-height:1.2!important}
+.returned-case-details{padding:8px 10px!important}
+@media(max-width:650px){
+  .company-case-card,
+  .verification-case-card,
+  .verifier-case-card,
+  .returned-case-card{padding:8px 10px!important;gap:3px!important}
+  .company-case-card-meta,
+  .verification-case-card-meta,
+  .verifier-case-meta{font-size:9px!important;line-height:1.15!important}
+  .company-case-card-actions button,
+  .verifier-case-card-actions button,
+  .verifier-case-card-actions a{min-height:27px!important;padding:4px 7px!important;font-size:9px!important}
+}
