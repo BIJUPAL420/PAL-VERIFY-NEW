@@ -13322,3 +13322,57 @@ html body .overlay.verifier-fill-overlay .case-photo-preview h3{
     background:linear-gradient(155deg,#102a43 0%,#123b54 54%,#124d55 100%)!important;
   }
 }
+
+
+/* Verifier case form: make the title banner clearly distinct from the navy form surface. */
+html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading{
+  position:relative!important;
+  display:block!important;
+  margin:0 -16px 16px!important;
+  padding:18px 20px 17px!important;
+  min-height:0!important;
+  background:linear-gradient(115deg,#fff4d8 0%,#ffe7b3 48%,#f5d28b 100%)!important;
+  border:0!important;
+  border-bottom:4px solid #c18a36!important;
+  border-radius:14px 14px 10px 10px!important;
+  box-shadow:0 7px 18px rgba(4,20,35,.22)!important;
+  color:#17344b!important;
+}
+html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading .case-details-eyebrow{
+  display:inline-block!important;
+  margin:0 0 5px!important;
+  padding:4px 8px!important;
+  border-radius:4px!important;
+  background:#173e55!important;
+  color:#fff4d8!important;
+  -webkit-text-fill-color:#fff4d8!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:1.3px!important;
+}
+html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading h2{
+  margin:2px 0 4px!important;
+  color:#142f45!important;
+  -webkit-text-fill-color:#142f45!important;
+  font-size:clamp(21px,3vw,27px)!important;
+  font-weight:900!important;
+  line-height:1.22!important;
+  letter-spacing:-.35px!important;
+}
+html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading p,
+html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading p.muted{
+  margin:4px 0 0!important;
+  color:#36566b!important;
+  -webkit-text-fill-color:#36566b!important;
+  font-size:13px!important;
+  font-weight:800!important;
+  opacity:1!important;
+}
+@media(max-width:650px){
+  html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading{
+    margin:0 -10px 13px!important;
+    padding:15px 13px 14px!important;
+    border-radius:0 0 10px 10px!important;
+  }
+  html body .verifier-fill-overlay .verifier-fill-form>.verifier-fill-form-heading h2{font-size:21px!important}
+}
