@@ -12406,3 +12406,20 @@ input[type=checkbox],input[type=radio]{min-height:auto!important;accent-color:#1
 .attendance-action-card{background:linear-gradient(110deg,#123b63,#174f78)!important;border:1px solid #245d86!important}
 .attendance-action-card b,.attendance-action-card small{color:#fff!important}
 .attendance-action-card small{font-size:12px!important;font-weight:600;opacity:1!important}
+
+
+/* Final override for Attendance text: keep both lines white on navy */
+.main.page-attendance .attendance-action-card{
+  background:linear-gradient(112deg,#123b63 0%,#174f78 100%)!important;
+  border:1px solid #245d86!important;
+}
+.main.page-attendance .attendance-action-card b,
+.main.page-attendance .attendance-action-card small{
+  color:#ffffff!important;
+  opacity:1!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.18)!important;
+}
+.main.page-attendance .attendance-action-card small{
+  font-size:13px!important;
+  font-weight:650!important;
+}
