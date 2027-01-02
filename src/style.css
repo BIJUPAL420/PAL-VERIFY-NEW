@@ -10885,3 +10885,30 @@ td{border-bottom:1px solid #edf1f5!important;color:#30485d!important}
     font-size:8px!important;
   }
 }
+
+
+/* Verification Details — plain layout, no cards */
+.case-details-overlay .case-details-modal{
+  border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;
+}
+.case-details-overlay .case-details-heading{
+  background:#fff!important;color:#17384f!important;
+  border-bottom:1px solid #e5ebef!important;
+}
+.case-details-overlay .case-details-heading h2{color:#17384f!important}
+.case-details-overlay .case-details-heading h2:before{color:#7b8d9b!important}
+.case-details-overlay .case-identity-card,
+.case-details-overlay .case-type-detail-card,
+.case-details-overlay .case-extra-details,
+.case-details-overlay .case-type-photos,
+.case-details-overlay .case-requested-fields>div,
+.case-details-overlay .case-extra-detail-item{
+  background:transparent!important;border-radius:0!important;
+  box-shadow:none!important;outline:0!important;
+}
+.case-details-overlay .case-type-detail-icon{
+  background:transparent!important;color:#416477!important;
+  border:0!important;border-radius:0!important;
+}
+.case-details-overlay .case-view-bottom-actions{background:#fff!important}
+.case-details-overlay .case-details-plain-list{background:#fff!important}
