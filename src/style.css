@@ -13581,3 +13581,38 @@ html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .modal-action
   html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .modal-actions button{width:100%!important;min-height:48px!important;}
   html body .overlay.verifier-fill-overlay form.pal-verifier-form-v2 .modal-actions{display:flex!important;flex-direction:column-reverse!important;gap:9px!important;}
 }
+
+
+/* Fix verifier form title alignment: keep the heading visually centered
+   independently from the left navigation/back control and right-side actions. */
+html body .overlay.verifier-fill-overlay > form.modal.pal-verifier-form-v2 > .pal-verifier-header-v2{
+  position:relative!important;
+  justify-content:center!important;
+  width:auto!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+}
+html body .overlay.verifier-fill-overlay > form.modal.pal-verifier-form-v2 > .pal-verifier-header-v2 > div{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  flex:1 1 100%!important;
+  margin-inline:auto!important;
+  text-align:center!important;
+}
+html body .overlay.verifier-fill-overlay > form.modal.pal-verifier-form-v2 > .pal-verifier-header-v2 h2,
+html body .overlay.verifier-fill-overlay > form.modal.pal-verifier-form-v2 > .pal-verifier-header-v2 p,
+html body .overlay.verifier-fill-overlay > form.modal.pal-verifier-form-v2 > .pal-verifier-header-v2 .case-details-eyebrow{
+  width:100%!important;
+  text-align:center!important;
+  margin-inline:auto!important;
+}
+@media(max-width:700px){
+  html body .overlay.verifier-fill-overlay > form.modal.pal-verifier-form-v2 > .pal-verifier-header-v2{
+    justify-content:center!important;
+    padding-inline:12px!important;
+  }
+  html body .overlay.verifier-fill-overlay > form.modal.pal-verifier-form-v2 > .pal-verifier-header-v2 > div{
+    max-width:calc(100vw - 24px)!important;
+  }
+}
