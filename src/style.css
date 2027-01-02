@@ -11025,3 +11025,36 @@ td{border-bottom:1px solid #edf1f5!important;color:#30485d!important}
     font-size:13px!important;
   }
 }
+
+
+/* Visible narrowing for all dashboard case cards (all roles) */
+.company-case-cards,
+.verification-case-cards{
+  justify-items:center!important;
+}
+.company-case-card,
+.verification-case-card,
+.verifier-case-list .verifier-case-card,
+.verifier-case-grid .verifier-case-card,
+.returned-case-card{
+  width:90%!important;
+  max-width:560px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  justify-self:center!important;
+  box-sizing:border-box!important;
+}
+.verifier-case-list,
+.verifier-case-grid{
+  justify-items:center!important;
+}
+@media(max-width:650px){
+  .company-case-card,
+  .verification-case-card,
+  .verifier-case-list .verifier-case-card,
+  .verifier-case-grid .verifier-case-card,
+  .returned-case-card{
+    width:90%!important;
+    max-width:560px!important;
+  }
+}
