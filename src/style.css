@@ -10364,3 +10364,116 @@ tbody tr:hover{background:#f0f5ff}
     grid-template-columns:minmax(92px,38%) minmax(0,1fr)!important;gap:5px!important;
   }
 }
+
+
+/* Verification Details — modern field-report interface (not document/spreadsheet) */
+.supervisor-review-fullscreen{
+  background:#f4f7fb!important;
+}
+.supervisor-review-fullscreen>.case-details-heading{
+  background:linear-gradient(120deg,#12334b,#1c5267)!important;
+  color:#fff!important;border:0!important;
+}
+.supervisor-review-fullscreen>.case-details-heading h2,
+.supervisor-review-fullscreen>.case-details-heading p,
+.supervisor-review-fullscreen>.case-details-heading .muted{
+  color:#fff!important;
+}
+.supervisor-review-fullscreen>.case-details-heading .case-details-eyebrow{
+  color:#b9dce5!important;letter-spacing:1.2px!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet>.case-details-plain-list,
+.supervisor-review-fullscreen .verification-report-sheet>.supervisor-case-type-sections,
+.supervisor-review-fullscreen .verification-report-sheet>.supervisor-verifier-review-area{
+  margin:0 0 14px!important;padding:17px!important;
+  background:#fff!important;border:1px solid #e5ebf1!important;
+  border-radius:14px!important;box-shadow:0 5px 18px rgba(25,49,72,.055)!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-details-plain-list h3,
+.supervisor-review-fullscreen .verification-report-sheet .case-type-detail-heading h3{
+  color:#173d55!important;font-size:15px!important;font-weight:750!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-identity-card p,
+.supervisor-review-fullscreen .verification-report-sheet .case-details-plain-list>p{
+  background:#f5f8fb!important;border:1px solid #e8eef4!important;
+  border-radius:10px!important;padding:11px 12px!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-identity-card p strong,
+.supervisor-review-fullscreen .verification-report-sheet .case-details-plain-list>p strong{
+  color:#7a8b9b!important;font-size:10px!important;letter-spacing:.55px!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-type-detail-card{
+  margin:0 0 13px!important;padding:15px!important;
+  background:#f8fafc!important;border:1px solid #e6edf3!important;
+  border-radius:12px!important;box-shadow:none!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-type-detail-heading{
+  padding:0 0 10px!important;border-bottom:1px solid #e5edf3!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-type-detail-icon{
+  border-radius:10px!important;background:#e8f2f7!important;color:#1e6177!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-requested-fields>div:not(.case-extra-details),
+.supervisor-review-fullscreen .verification-report-sheet .case-extra-detail-item{
+  padding:9px 3px!important;border-bottom:1px solid #edf1f5!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-requested-fields>div>label,
+.supervisor-review-fullscreen .verification-report-sheet .case-extra-detail-item label{
+  color:#74869a!important;font-size:11px!important;font-weight:650!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .case-requested-fields>div>p,
+.supervisor-review-fullscreen .verification-report-sheet .case-extra-detail-item p{
+  color:#243d52!important;font-size:12px!important;font-weight:550!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .supervisor-type-review{
+  padding:15px!important;background:#fff!important;border:1px solid #e5ebf1!important;
+  border-radius:12px!important;box-shadow:none!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .supervisor-review-controls{
+  background:#f1f6f9!important;border:1px solid #dce8ee!important;border-radius:11px!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .supervisor-review-field-list>p{
+  border-bottom:1px solid #edf1f5!important;color:#294257!important;
+}
+.supervisor-review-fullscreen .verification-report-sheet .supervisor-review-field-list>p strong{
+  color:#75879a!important;
+}
+@media(max-width:650px){
+  .supervisor-review-fullscreen{
+    background:#f2f6fa!important;
+  }
+  .supervisor-review-fullscreen>.case-details-heading{
+    padding:11px 13px!important;
+    background:linear-gradient(120deg,#12334b,#1c5267)!important;
+  }
+  .supervisor-review-fullscreen>.case-details-heading h2{font-size:16px!important}
+  .supervisor-review-fullscreen>.case-details-heading+*{
+    padding:9px 8px 22px!important;background:#f2f6fa!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet>.case-details-plain-list,
+  .supervisor-review-fullscreen .verification-report-sheet>.supervisor-case-type-sections,
+  .supervisor-review-fullscreen .verification-report-sheet>.supervisor-verifier-review-area{
+    padding:11px!important;margin:0 0 9px!important;
+    border-radius:12px!important;box-shadow:0 3px 11px rgba(25,49,72,.045)!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-identity-card p,
+  .supervisor-review-fullscreen .verification-report-sheet .case-details-plain-list>p{
+    padding:8px 9px!important;border-radius:8px!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-type-detail-card,
+  .supervisor-review-fullscreen .verification-report-sheet .supervisor-type-review{
+    padding:10px!important;margin-bottom:8px!important;border-radius:10px!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-type-detail-heading h3{
+    font-size:12px!important;
+  }
+  .supervisor-review-fullscreen .verification-report-sheet .case-requested-fields>div:not(.case-extra-details),
+  .supervisor-review-fullscreen .verification-report-sheet .case-extra-detail-item,
+  .supervisor-review-fullscreen .verification-report-sheet .supervisor-review-field-list>p{
+    grid-template-columns:minmax(100px,39%) minmax(0,1fr)!important;
+    gap:6px!important;padding:6px 1px!important;
+  }
+}
