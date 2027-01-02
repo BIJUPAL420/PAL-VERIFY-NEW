@@ -444,6 +444,43 @@ function App(){
  const previousReturnsRef=useRef(null);
  const previousReportsRef=useRef(null);
  const notificationWrapRef=useRef(null);
+ const pageHistoryRef=useRef([]);
+ const previousPageRef=useRef(page);
+ const backStateRef=useRef({});
+ backStateRef.current={session,page,mobile,showNotifications,showForm,assignTarget,assignSupervisorTarget,showUserForm,selectedReportCase,selectedCaseDetails,selectedViewReport,returningCase,showProfileForm,showIdCardPreview};
+ useEffect(()=>{
+  if(!session?.user?.id){pageHistoryRef.current=[];previousPageRef.current=page;return}
+  if(previousPageRef.current!==page){
+   if(previousPageRef.current&&previousPageRef.current!==page)pageHistoryRef.current.push(previousPageRef.current);
+   previousPageRef.current=page;
+  }
+ },[page,session?.user?.id]);
+ useEffect(()=>{
+  if(!session?.user?.id)return;
+  const pushBackGuard=()=>{try{window.history.pushState({palVerifyBackGuard:true},'','')}catch{}};
+  pushBackGuard();
+  const handlePhoneBack=()=>{
+   const s=backStateRef.current;
+   if(!s.session?.user?.id)return;
+   if(s.mobile){setMobile(false)}
+   else if(s.showNotifications){setShowNotifications(false)}
+   else if(s.showIdCardPreview){setShowIdCardPreview(false)}
+   else if(s.showProfileForm){setShowProfileForm(false)}
+   else if(s.returningCase){setReturningCase(null);setReturningVerificationType('');setReturnReasonDraft('')}
+   else if(s.selectedViewReport){setSelectedViewReport(null);setSupervisorReviewDrafts({})}
+   else if(s.selectedReportCase){setSelectedReportCase(null);setReportFields({});setReportRemarks('');setReportPhotos([]);setSavedReportSections({});setReportSectionPhotos({});setReportSectionRemarks({});setSavedReportSectionData({})}
+   else if(s.selectedCaseDetails){setSelectedCaseDetails(null);setSelectedCasePhotoUrls([])}
+   else if(s.assignTarget){setAssignTarget(null);setSelectedTypeVerifierIds({});setSelectedVerifierId('')}
+   else if(s.assignSupervisorTarget){setAssignSupervisorTarget(null);setSelectedSupervisorId('')}
+   else if(s.showUserForm){setShowUserForm(false)}
+   else if(s.showForm){setShowForm(false)}
+   else if(pageHistoryRef.current.length){const previous=pageHistoryRef.current.pop();previousPageRef.current=previous;setPage(previous)}
+   else if(s.page!=='Dashboard'){previousPageRef.current='Dashboard';setPage('Dashboard')}
+   pushBackGuard();
+  };
+  window.addEventListener('popstate',handlePhoneBack);
+  return()=>window.removeEventListener('popstate',handlePhoneBack);
+ },[session?.user?.id]);
  useEffect(()=>{if(!showNotifications)return;const closeOutside=e=>{if(notificationWrapRef.current&&!notificationWrapRef.current.contains(e.target))setShowNotifications(false)};const closeEscape=e=>{if(e.key==='Escape')setShowNotifications(false)};document.addEventListener('pointerdown',closeOutside);document.addEventListener('keydown',closeEscape);return()=>{document.removeEventListener('pointerdown',closeOutside);document.removeEventListener('keydown',closeEscape)}},[showNotifications]);
  const pullRefreshStartRef=useRef(null);
  const [pullRefreshing,setPullRefreshing]=useState(false);
